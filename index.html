@@ -1182,7 +1182,7 @@ async batch(id){
  const T=mo?[['mocks','Mocks',mf]]:[['videos','Videos',vf],['pdfs','PDFs',pf],['mocks','Mocks',mf]];
  let cur=ls.get('bt_'+id);if(!T.some(t=>t[0]==cur))cur=(T.find(t=>t[2].length)||T[0])[0];
  const opened=btOpenSet(id);
- const fold=(k,ic,arr,nm)=>arr.length?arr.map(x=>`<details class="bx" data-k="${k}" data-id="${esc(x.id)}"${opened.includes(k+x.id)?' open':''} ontoggle="btOpen(this,'${esc(id)}')"><summary><span class="i">${ic}</span><span class="t">${esc(nm(x))}</span><span class="material-icons ch">expand_more</span></summary><div class="bxb"><p class="mu" style="margin:8px 6px">Loading…</p></div></details>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">'+({videos:'Is batch mein abhi koi video folder nahi hai',pdfs:'Is batch mein abhi koi PDF folder nahi hai',mocks:'Is batch mein abhi koi mock test folder nahi hai'})[k]+'</p>';
+ const fold=(k,ic,arr,nm)=>arr.length?arr.map(x=>`<details class="bx" data-k="${k}" data-id="${esc(x.id)}"${opened.includes(k+x.id)?' open':''} ontoggle="btOpen(this,'${esc(id)}')"><summary><span class="i">${ic}</span><span class="t">${esc(nm(x))}</span><span class="material-icons ch">expand_more</span></summary><div class="bxb"><p class="mu" style="margin:8px 6px">Loading…</p></div></details>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">'+({v:'Is batch mein abhi koi video folder nahi hai',p:'Is batch mein abhi koi PDF folder nahi hai',m:'Is batch mein abhi koi mock test folder nahi hai'})[k]+'</p>';
  const panel={videos:()=>fold('v','📁',vf,x=>x.name),pdfs:()=>fold('p','📁',pf,x=>x.name),mocks:()=>fold('m','📝',mf,x=>x.examName||x.name)};
  let valid='';if(exp){const dl=Math.floor((exp-new Date())/864e5),soon=dl<=7,left=dl<=0?'ends today':dl==1?'1 day left':dl+' days left';valid=`<small class="${soon?'btsoon':'mu'}">Valid till ${exp.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${left}${soon?' — contact admin to renew / रिन्यू के लिए एडमिन से बात करें':''}</small>`}
  return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2><div class="bthd"><b>✅ Access granted</b>${valid}</div>`
@@ -1212,11 +1212,17 @@ async quiz(day){
  const days=[...Array(7)].map((_,i)=>dayKey(new Date(Date.now()-i*DAY)));let d=day||days[0],Q=[];
  const loadDay=async k=>{const dq=await db.doc('dailyCA/quiz_'+k).get().then(x=>x.data()?.questions||[]).catch(()=>[]);return dq.filter(q=>q&&q.text&&Array.isArray(q.options)&&q.options.length==4&&q.correctIndex>=0&&q.correctIndex<=3)};
  if(day){Q=await loadDay(d)}else{for(const k of days.slice(0,3)){const qs=await loadDay(k);if(qs.length){d=k;Q=qs;break}}}
+ Q=Q.slice(0,Math.max(1,goalVal()));
  window.QZ={day:d,Q};
- const done=J.get('quizDone',{})[d],fbNote=(!day&&d!=days[0]&&Q.length)?`<p class="mu">Today’s quiz is not ready yet — showing ${qzLbl(days.indexOf(d),d)} / आज का क्विज़ अभी तैयार नहीं है — ${qzLbl(days.indexOf(d),d)} का दिखा रहे हैं</p>`:'';
- return wrap(`<div class="row" style="justify-content:space-between;align-items:center"><h2 class="pageTitle" style="margin:12px 0 6px">${qzTitle(days.indexOf(d),d)}</h2><button class="s" onclick="lang=lang=='hi'?'en':'hi';route()">${lang=='hi'?'English':'हिंदी'}</button></div><div class="days">${days.map((x,i)=>`<a class="${x==d?'on':''}" href="#/quiz/${x}">${qzLbl(i,x)}${J.get('quizDone',{})[x]?' ✓':''}</a>`).join('')}</div>`+fbNote
- +(done?`<div class="card">✅ Done! Your score / पूरा हुआ! आपका स्कोर: <b>${done.score} / ${done.total}</b><br><small class="mu">You can play again — but only the first attempt counts for score and goal.<br>आप दोबारा खेल सकते हैं — पर स्कोर और गोल में केवल पहला प्रयास गिना जाता है।</small></div>`:'')
- +(Q.length?`<p class="mu">${Q.length} questions • from PIB Current Affairs • Hindi + English<br>${Q.length} सवाल • PIB करेंट अफेयर्स से • हिंदी + अंग्रेज़ी</p>`+qHtml(Q,'z',lang=='hi')+`<button class="p" onclick="submitQuiz()">Submit</button><div id="res"></div><p class="mu" style="font-size:12px">Wrong questions are saved to Smart Revision automatically. Daily Quiz has up to 10 questions a day — complete the rest of your Daily goal with Mock Tests. Quizzes of the last 7 days stay available.<br>गलत सवाल अपने आप Smart Revision में चले जाते हैं। डेली क्विज़ में रोज़ अधिकतम 10 सवाल होते हैं — बाकी Daily goal Mock Tests से पूरा करें। पिछले 7 दिनों के क्विज़ उपलब्ध रहते हैं।</p>`:(days.indexOf(d)==0?'<p class="mu" style="text-align:center">Today’s quiz is not ready yet.<br>Please check back a little later.<br><br>आज का क्विज़ अभी तैयार नहीं है।<br>कृपया थोड़ी देर बाद देखें।</p>':'<p class="mu" style="text-align:center">No quiz is available for this day.<br><br>इस दिन का क्विज़ उपलब्ध नहीं है।</p>')))},
+ const done=J.get('quizDone',{})[d],fbNote=(!day&&d!=days[0]&&Q.length)?`<p class="mu" style="text-align:center">Today’s quiz is not ready yet — showing ${qzLbl(days.indexOf(d),d)} / आज का क्विज़ अभी तैयार नहीं है — ${qzLbl(days.indexOf(d),d)} का दिखा रहे हैं</p>`:'';
+ return wrap(`<div class="days">${days.map((x,i)=>`<a class="${x==d?'on':''}" href="#/quiz/${x}">${qzLbl(i,x)}${J.get('quizDone',{})[x]?' ✓':''}</a>`).join('')}</div>`
+ +(Q.length?`<div class="q" style="background:var(--gold);color:#081136;text-align:center;padding:20px"><div style="font-size:40px">🧠</div><div style="font-weight:800;font-size:20px;margin:6px 0 4px">${qzTitle(days.indexOf(d),d)}</div><div style="font-size:12.5px">${Q.length} questions • from PIB Current Affairs • Hindi + English<br>${Q.length} सवाल • PIB करेंट अफेयर्स से • हिंदी + अंग्रेज़ी</div></div>`+fbNote
+ +(done?`<div class="card">✅ <b>Done! Your score / पूरा हुआ! आपका स्कोर: ${done.score} / ${done.total}</b></div><p class="mu" style="text-align:center;font-size:11.5px">You can play again — but only the first attempt counts for score and goal.<br>आप दोबारा खेल सकते हैं — पर स्कोर और गोल में केवल पहला प्रयास गिना जाता है।</p>`:'')
+ +`<button class="p" style="width:100%;margin-top:14px" onclick="dqStart()">${done?'Play again / दोबारा खेलें':'Start quiz / क्विज़ शुरू करें'}</button>`
+ +`<p class="mu" style="text-align:center;font-size:12px;margin-top:14px">After every answer you instantly see right/wrong and the explanation. Wrong questions are saved to Smart Revision automatically.<br>हर जवाब के बाद सही/गलत और व्याख्या तुरंत दिखती है। गलत सवाल अपने आप Smart Revision में सेव हो जाते हैं।</p>`
+ +`<p class="mu" style="text-align:center;font-size:12px">Daily Quiz has up to 10 questions a day. Complete the rest of your Daily goal with Mock Tests.<br>डेली क्विज़ में रोज़ अधिकतम 10 सवाल होते हैं — बाकी Daily goal Mock Tests से पूरा करें।</p>`
+ +`<p class="mu" style="text-align:center;font-size:12px">Quizzes of the last 7 days stay available. Older ones are removed automatically.<br>पिछले 7 दिनों के क्विज़ उपलब्ध रहते हैं। पुराने अपने आप हट जाते हैं।</p>`
+ :(days.indexOf(d)==0?'<p class="mu" style="text-align:center">Today’s quiz is not ready yet.<br>Please check back a little later.<br><br>आज का क्विज़ अभी तैयार नहीं है।<br>कृपया थोड़ी देर बाद देखें।</p>':'<p class="mu" style="text-align:center">No quiz is available for this day.<br><br>इस दिन का क्विज़ उपलब्ध नहीं है।</p>')))},
 async progress(){const h=J.get('history',[]),m=J.get('mistakes',[]);
  const sm=h.reduce((a,x)=>a+x.marks,0),sx=h.reduce((a,x)=>a+x.maxMarks,0),sc=h.reduce((a,x)=>a+x.correct,0),sw=h.reduce((a,x)=>a+x.wrong,0);
  const avg=sx?Math.round(sm/sx*100):0,acc=(sc+sw)?Math.round(sc/(sc+sw)*100):0;
@@ -1864,7 +1870,7 @@ async function fmInfo(id,en){const box=document.getElementById('finfo');box.inne
 function initFq(){drawFq()}
 function drawFq(){const s=FQ,el=document.getElementById('fq');if(!el)return;
  if(s.done){const c=s.ans.filter((a,i)=>a!==null&&a==s.Q[i].correctIndex).length,t=s.Q.length;
-  el.innerHTML=`<div class="q" style="background:var(--gold);color:#081136;text-align:center"><div style="font-size:40px;font-weight:800">${c} / ${t}</div><div>Correct answers / सही जवाब</div></div><div class="row"><a class="btnlink" href="${s.mode=='rev'||s.mode=='extra'?'#/revision':'javascript:history.back()'}">Done</a><button class="s" onclick="ssQuiz()">Share Score Card / स्कोर कार्ड शेयर करें</button></div>`;return}
+  el.innerHTML=`<div class="q" style="background:var(--gold);color:#081136;text-align:center"><div style="font-size:40px;font-weight:800">${c} / ${t}</div><div>Correct answers / सही जवाब</div>${s.mode=='dq'?`<div style="font-size:13px;font-weight:600;margin-top:10px">${t&&c*100/t>=80?'Excellent! 🔥 / शानदार!':t&&c*100/t>=50?'Good, a little more! 💪 / अच्छा है, थोड़ा और!':'No worries, practice daily 🚀 / कोई बात नहीं, रोज़ अभ्यास करो'}</div>`:''}</div>${s.mode=='dq'?'<p class="mu" style="text-align:center;font-size:12px">Wrong questions were added to the "Smart Revision" automatically. / गलत सवाल अपने आप Smart Revision में चले गए हैं।</p>':''}<div class="row"><a class="btnlink" href="${s.mode=='rev'||s.mode=='extra'?'#/revision':'javascript:history.back()'}">Done</a><button class="s" onclick="ssQuiz()">Share Score Card / स्कोर कार्ड शेयर करें</button></div>`;return}
  const q=s.Q[s.i],hi=s.hi,opts=qOpts(q,hi),p=s.picked,ex=qt(q,'explanation',hi);(window.QS=window.QS||{}).fq=s.Q;(window.BMSRC=window.BMSRC||{}).fq=s.title||'';
  el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="mu">Question ${s.i+1} / ${s.Q.length}</span><span>${p!==null?bmBtn('fq',s.i)+' ':''}<button class="s" onclick="fqLang()">${hi?'English':'हिंदी'}</button></span></div>
  <div class="q">${passageHtml(q,hi)}<div class="qtext">${mathHtml(qt(q,'text',hi))}</div>
@@ -1874,6 +1880,10 @@ function drawFq(){const s=FQ,el=document.getElementById('fq');if(!el)return;
 function fqPick(j){if(FQ.picked!==null)return;FQ.picked=j;FQ.ans[FQ.i]=j;drawFq()}
 function fqLang(){lang=lang=='hi'?'en':'hi';FQ.hi=lang=='hi';drawFq()}
 function fqNext(){const s=FQ;if(s.i<s.Q.length-1){s.i++;s.picked=null;drawFq();scrollTo(0,0);return}
+ if(s.mode=='dq'){s.done=true;const wr=[];let c=0,w=0;s.Q.forEach((q,i)=>{const a=s.ans[i];if(a===null)return;if(a==q.correctIndex)c++;else{w++;wr.push(q)}});
+  const dn=J.get('quizDone',{});
+  if(!dn[s.day]){dn[s.day]={score:c,total:s.Q.length};J.set('quizDone',dn);addGoal(c+w);if(c+w>0)xpAdd(15);lifeTest(c,w,c,s.Q.length);const hh=J.get('history',[]);hh.unshift({title:'Daily Quiz',subject:'Daily Quiz',marks:c,maxMarks:s.Q.length,correct:c,wrong:w,skipped:s.Q.length-c-w,at:Date.now()});J.set('history',hh.slice(0,60))}
+  addMistakes(wr,'Daily Quiz','Daily Quiz '+s.day);drawFq();scrollTo(0,0);return}
  if(s.mode=='rd'){s.done=true;const wr=[];let an=0,co=0;s.Q.forEach((q,i)=>{const a=s.ans[i];if(a===null)return;an++;if(a==q.correctIndex)co++;else wr.push(q)});addMistakes(wr,'Reasoning',s.title);addGoal(Math.floor(an/2));if(an>0){xpAdd(10);const B=J.get('rdBest',{}),b=B[s.dtype];if(!b||co>b.c){B[s.dtype]={c:co,t:s.Q.length};J.set('rdBest',B)}const S=J.get('rdSess',{n:0,days:{}});S.n++;S.days[dayKey()]=(S.days[dayKey()]||0)+1;J.set('rdSess',S)}drawFq();scrollTo(0,0);return}
  if(s.mode=='gk'){s.done=true;const wr=[];let an=0,co=0;s.Q.forEach((q,i)=>{const a=s.ans[i];if(a===null)return;an++;if(a==q.correctIndex)co++;else wr.push(q)});addMistakes(wr,'GK','GK Flash Quiz');addGoal(Math.floor(an/2));if(an>0)xpAdd(10);if(an>0){const b=J.get('gkBest',null),p=Math.round(co*100/s.Q.length);if(!b||p>b.p||(p==b.p&&co>b.c))J.set('gkBest',{c:co,t:s.Q.length,p})}drawFq();scrollTo(0,0);return}
  if(s.mode=='sv'){s.done=true;const wr=[];let an=0;s.Q.forEach((q,i)=>{const a=s.ans[i];if(a===null)return;an++;if(a!=q.correctIndex)wr.push(q)});addMistakes(wr,'Saved Questions','Saved Questions');addGoal(an);drawFq();scrollTo(0,0);return}
@@ -2226,10 +2236,7 @@ function submitTest(){if(!T||T.done)return;const auto=!!T.t.durationMinutes&&T.l
  scrollTo(0,0)}
 
 
-function submitQuiz(){const{day,Q}=window.QZ;const hi=lang=='hi';const r=grade(Q,'z',1,0,hi);
- const done=J.get('quizDone',{});
- if(!done[day]){done[day]={score:r.c,total:Q.length};J.set('quizDone',done);addGoal(r.c+r.w);if(r.c+r.w>0)xpAdd(15);lifeTest(r.c,r.w,r.c,Q.length);const h=J.get('history',[]);h.unshift({title:'Daily Quiz',subject:'Daily Quiz',marks:r.c,maxMarks:Q.length,correct:r.c,wrong:r.w,skipped:Q.length-r.c-r.w,at:Date.now()});J.set('history',h.slice(0,60));addMistakes(Q.filter((q,i)=>r.ans[i]!==null&&r.ans[i]!=q.correctIndex),'Daily Quiz','Daily Quiz')}
- document.getElementById('res').innerHTML=`<div class="q"><h2>Score: ${r.c} / ${Q.length}</h2>${done[day].score==r.c&&done[day].total==Q.length?'':'<p class="mu">Pehla prayas hi count hota hai.</p>'}</div><button class="s" onclick="ssDaily()">Share Score Card / स्कोर कार्ड शेयर करें</button>`;window.QR={c:r.c,w:r.w,t:Q.length};scrollTo(0,document.body.scrollHeight)}
+function dqStart(){const z=window.QZ;if(!z||!z.Q||!z.Q.length)return;(window.QS=window.QS||{}).fq=z.Q;window.FQ={m:null,Q:z.Q,i:0,picked:null,ans:Array(z.Q.length).fill(null),hi:lang=='hi',done:false,title:'Daily Quiz',mode:'dq',day:z.day};location.hash='#/revq'}
 
 function initHome(){
  const trk=document.getElementById('trk');
@@ -2437,7 +2444,17 @@ async function route(){
  /* Landscape me pehle tap par browser ki top bar + status bar chhupa do (fullscreen). Portrait me wapas normal. */
  document.addEventListener('click',()=>{if(tried||!d.classList.contains('land')||document.fullscreenElement||!d.requestFullscreen)return;tried=1;d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})},true);
  try{if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'||location.hostname=='127.0.0.1'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){}})();
-window.addEventListener('hashchange',()=>auth.currentUser&&route());
+function dqLive(){const s=window.FQ;return !!(s&&s.mode=='dq'&&!s.done&&(s.i>0||s.picked!==null)&&document.getElementById('fq'))}
+function mtLive(){const m=document.getElementById('mtest');return !!(window.T&&!T.done&&m&&m.classList.contains('live'))}
+window.addEventListener('beforeunload',e=>{if(dqLive()||mtLive()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('hashchange',e=>{
+ if(window.__hashKeep){window.__hashKeep=0;return}
+ try{const o=String(e.oldURL||'').split('#')[1]||'',n=(location.hash||'').slice(1),r0=o.split('/')[1]||'',r1=n.split('/')[1]||'';
+  let msg='';
+  if(r0=='revq'&&r1!='revq'&&dqLive())msg='Leave the quiz? / क्विज़ बीच में छोड़ना है?\nYour progress so far will not be saved. / अभी तक का प्रोग्रेस सेव नहीं होगा।';
+  else if(['test','revmock','fmq'].includes(r0)&&r1!=r0&&mtLive())msg='Leave the test? / टेस्ट बीच में छोड़ना है?\nYour answers will be lost. / आपके जवाब सेव नहीं होंगे।';
+  if(msg&&!confirm(msg)){window.__hashKeep=1;location.replace('#'+o);return}}catch(_){}
+ auth.currentUser&&route()});
 auth.onAuthStateChanged(async u=>{
  if(!u){clearT();window.NEEDSETUP=false;return loginView();}
  if(window.SIGNING){try{await window.SIGNING}catch(e){}}
