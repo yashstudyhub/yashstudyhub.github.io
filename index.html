@@ -431,6 +431,8 @@ html.land main.content>*{animation:none;transform:none}
 .mr>.msym .mcube{font-size:.58em;line-height:1;align-self:flex-start;margin-right:-3px;margin-top:1px;font-weight:700}
 .mr>.mrad{border-top:1.3px solid currentColor;padding:0 3px 0 2px;line-height:1.15}
 </style><style id="yread">
+.caimg{float:right;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px;background:var(--card2)}
+.cacard:has(.caimg){display:flow-root}
 :root{--yz:1}
 .wrap{zoom:var(--yz)}
 body.intest .wrap{zoom:1}
@@ -1036,7 +1038,7 @@ const CA_TOPICS={"national": ["National", "राष्ट्रीय"], "inter
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function caLbl(k,lang){const p=CA_TOPICS[k]||CA_TOPICS.misc;return lang=='hi'?p[1]:p[0]}
 function caCard(x,lang){const en=lang!='hi'&&x.en,hi=lang!='en'&&x.hi;
- return `<div class="card cacard"><div class="tp">${esc(caLbl(x.topic,lang))}</div>${en?`<p>${esc(x.en)}</p>`:''}${en&&hi?'<hr>':''}${hi?`<p class="hiT">${esc(x.hi)}</p>`:''}<a class="src" ${x.link?`href="${esc(x.link)}" target="_blank" rel="noopener"`:''}>Source: ${esc(x.source||'')}${x.link?' ›':''}</a></div>`}
+ return `<div class="card cacard"${yCaAttr(x)}><div class="tp">${esc(caLbl(x.topic,lang))}</div>${yCaOwn(x)}${en?`<p>${esc(x.en)}</p>`:''}${en&&hi?'<hr>':''}${hi?`<p class="hiT">${esc(x.hi)}</p>`:''}<a class="src" ${x.link?`href="${esc(x.link)}" target="_blank" rel="noopener"`:''}>Source: ${esc(x.source||'')}${x.link?' ›':''}</a></div>`}
 function caSet(k,v){const C=window.CAS=window.CAS||{mode:'daily',day:-1,topic:'all',lang:'both'};
  if(k=='day'){C.day=+v;C.topic='all'}else if(k=='mode')C.mode=v;else if(k=='topic')C.topic=v;else if(k=='lang')C.lang=v;route()}
 
@@ -1139,6 +1141,21 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
 const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['mistakebook','📕','Mistake Book / गलती नोटबुक','Galat sawal print ya PDF mein'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Study Heatmap / हीटमैप','Pichle 35 din ki padhai'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Mistake Book…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
+// ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
+const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
+const yCaOn=()=>J.get('caPics',true)!==false;
+function yCaCand(t){t=String(t||'');const re=/[A-Z][\w.&'-]*(?:\s+(?:of|for|and|the|in|de)\s+[A-Z][\w.&'-]*|\s+[A-Z][\w.&'-]*){0,4}/g;let best='',bn=0,m;while((m=re.exec(t))){const c=m[0].trim(),w=c.split(/\s+/);if(w.length==1&&(YCA_STOP.has(c)||c.length<3))continue;if(w.every(z=>YCA_STOP.has(z)))continue;if(w.length>bn){best=c;bn=w.length}}return best.slice(0,60)}
+function yCaOwnUrl(x){const u=String(x.image||x.imageUrl||x.img||x.thumb||'');return /^https:\/\//.test(u)?u:''}
+function yCaOwn(x){const u=yCaOn()&&yCaOwnUrl(x);return u?`<img class="caimg" loading="lazy" alt="" src="${esc(u)}" onerror="this.remove()">`:''}
+function yCaAttr(x){if(!yCaOn()||yCaOwnUrl(x))return '';const q=yCaCand(x.en);return q?` data-cq="${esc(q)}"`:''}
+function yCaChip(){return `<a class="chip ${yCaOn()?'on':''}" onclick="J.set('caPics',${!yCaOn()});route()">🖼️ Pictures</a>`}
+async function yCaFetch(q){const C=J.get('caImg',{}),k=q.toLowerCase();if(k in C)return C[k]||'';let u='';try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=1&gsrnamespace=0&prop=pageimages&piprop=thumbnail&pithumbsize=300&gsrsearch='+encodeURIComponent(q)),d=await r.json(),p=Object.values((d.query||{}).pages||{})[0];if(p&&p.thumbnail&&/^https:\/\//.test(p.thumbnail.source||'')){const tw=String(p.title).toLowerCase();if(/^[A-Z]{2,8}$/.test(q)||k.split(/\W+/).filter(w=>w.length>2).some(w=>tw.includes(w)))u=p.thumbnail.source}}catch(e){return ''}
+ C[k]=u;const ks=Object.keys(C);if(ks.length>500)ks.slice(0,100).forEach(z=>delete C[z]);J.set('caImg',C);return u}
+let YCQ=0;
+function yCaLoad(el){if(el.dataset.cdone)return;el.dataset.cdone='1';const go=async()=>{if(YCQ>=3)return setTimeout(go,300);YCQ++;const u=await yCaFetch(el.dataset.cq);YCQ--;if(u&&document.body.contains(el)&&!el.querySelector('.caimg')){const i=new Image();i.className='caimg';i.alt='';i.onload=()=>{const tp=el.querySelector('.tp');tp?tp.after(i):el.prepend(i)};i.src=u}};go()}
+function yCaInit(){if(!window.IntersectionObserver)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);yCaLoad(e.target)}}),{rootMargin:'200px'});const scan=()=>{if(location.hash!='#/ca')return;document.querySelectorAll('.cacard[data-cq]:not([data-cdone])').forEach(c=>{if(!c.__o){c.__o=1;io.observe(c)}})};new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()}
+setTimeout(yCaInit,500);
+// ===== END YSH PLUS 4 =====
 // ===== END YSH PLUS =====
 
 const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeat(),vocab:()=>yVocab(),pomodoro:()=>yPomo(),admin:()=>adminPage(),
@@ -1363,7 +1380,7 @@ async ca(){
  return wrap(head
   +`<div class="chips">${days.map((d,i)=>`<a class="chip ${i==idx?'on':''}" onclick="caSet('day',${i})">${d.label}</a>`).join('')}</div>`
   +`<div class="chips">${topics.map(k=>`<a class="chip ${k==sel?'on':''}" onclick="caSet('topic','${k}')">${k=='all'?(CAS.lang=='hi'?'सभी':'All'):esc(caLbl(k,CAS.lang))}</a>`).join('')}</div>`
-  +`<div class="chips">${[['both','Both'],['hi','हिंदी'],['en','English']].map(([k,t])=>`<a class="chip ${CAS.lang==k?'on':''}" onclick="caSet('lang','${k}')">${t}</a>`).join('')}</div>`
+  +`<div class="chips">${[['both','Both'],['hi','हिंदी'],['en','English']].map(([k,t])=>`<a class="chip ${CAS.lang==k?'on':''}" onclick="caSet('lang','${k}')">${t}</a>`).join('')}${yCaChip()}</div>`
   +note+(shown.length?shown.map(x=>caCard(x,CAS.lang)).join(''):empty))},
 async mocks(){const f=(await cl('mfall',db.collection('mockTestFolders'),6,['newMocksAt','newBatchesAt'])).filter(x=>!(x.batchIds||[]).length).sort(ord);return wrap(`<h2 class="pageTitle">Mock Tests</h2>`+(f.length?'<div>'+f.map(x=>lrow('mf/'+x.id,'📝',x.examName)).join('')+'</div>':empty))},
 async mf(id,st){const t=(await cl('mtin_'+id,db.collection('mockTests').where('folderId','==',id),6,['newMocksAt','newBatchesAt'])).sort(ord);if(!t.length)return wrap(back+empty);
