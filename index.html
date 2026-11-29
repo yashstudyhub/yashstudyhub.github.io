@@ -242,8 +242,7 @@ details.bx>summary .bico{width:36px;height:36px;border-radius:8px;font-size:18px
 .sbtn.tg{background:#229ED9}.sbtn.gm{background:#EA4335}.sbtn .material-icons{font-size:18px}
 .who{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:10px;padding:12px 14px;margin-top:20px}
 .lkm{color:#e65100;font-size:12px;white-space:pre-line;margin:10px 0 0}
-/* News / queries / profile (App-style) */
-.nimg{width:50px;height:50px;border-radius:6px;object-fit:cover;background:var(--card2);display:grid;place-items:center;font-size:24px;flex:none}
+/* queries / profile (App-style) */
 .qrep{margin-top:10px;padding:10px;border-radius:10px;background:#fff9d6;border:1px solid #1a3bcc4d}
 .qrep>b{color:var(--ac);font-size:11px;display:block;margin-bottom:4px}
 .pfm label{display:block;margin-top:12px;font-size:12.5px;color:var(--mu)}
@@ -616,7 +615,7 @@ const empty='<p class="mu">Abhi kuch nahi hai / अभी कुछ नहीं
 const topBar=()=>`<div class="topbar"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div class="nm"><b>${esc(cfg.appName)}</b><small>${esc(cfg.tagline)}</small></div><a id="thm" class="bell material-icons" onclick="toggleTheme()" title="${themeDark()?'Light theme':'Dark theme'}" style="cursor:pointer;color:var(--yel);padding:6px 2px">${themeDark()?'light_mode':'dark_mode'}</a><a id="bell" class="bell material-icons" href="#/notifications" title="Notifications">notifications</a></div>`;
 const wrap=h=>`<div class="wrap">${h}</div>`;
 const TILES=[['mocks','📝','Mock Tests'],['pdfs','📚','PDF Library'],['fmcq','✅','Free MCQs'],['batches','🎓','Paid Batches'],['mycourse','📖','My Course'],['queries','💬','Queries'],['quiz','🧠','Daily Quiz'],['revision','🔁','Smart Revision'],['progress','📊','Progress']];
-const BN=[['home','home','Home'],['news','newspaper','News'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
+const BN=[['home','home','Home'],['videos','play_circle','Videos'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
 
 // ---------- local study data (phone-saved, same idea as the app) ----------
 function goalToday(){const g=J.get('goalDay',{day:'',n:0});return g.day===dayKey()?g.n:0}
@@ -1358,18 +1357,10 @@ async progress(){const h=J.get('history',[]),m=J.get('mistakes',[]);
  <div class="sec">Recent tests (%)</div>`+(recent.length?recent.map(x=>`<div class="card"><div>${esc(x.title)}</div><div class="bar"><i style="width:${x.maxMarks?Math.max(0,x.marks/x.maxMarks*100):0}%"></i></div><small class="mu">${x.marks} / ${x.maxMarks}</small></div>`).join(''):empty)
  +`<div class="sec">Subject-wise accuracy</div>`+(Object.keys(subj).length?Object.entries(subj).map(([k,v])=>{const p=(v.c+v.w)?Math.round(v.c/(v.c+v.w)*100):0;return `<div class="card"><b>${esc(k)}</b> — ${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''):'<p class="mu">Abhi subject ka data nahi hai.</p>')
  +(()=>{const w=Object.entries(subj).map(([k,v])=>({k,a:v.c+v.w,p:(v.c+v.w)?v.c/(v.c+v.w)*100:0})).filter(x=>x.a>=5).sort((a,b)=>a.p-b.p)[0];return w?`<div class="card">💡 Weakest: <b>${esc(w.k)}</b> (${Math.round(w.p)}%). Practice this more.<br><span class="mu">सबसे कमज़ोर: ${esc(w.k)}। इसमें ज़्यादा अभ्यास करें।</span></div>`:''})())},
-async news(c){const all=['banking','ssc','up_state','sports','technology','space','defence'];
- const n=await list(db.collection('newsItems').where('category','in',c?[c]:all).orderBy('pubDate','desc').limit(30));
- const lb=x=>({up_state:'UP State',ssc:'SSC'})[x]||x[0].toUpperCase()+x.slice(1);
- return wrap(`<h2 class="pageTitle">News</h2><div class="chips"><a class="chip ${c?'':'on'}" href="#/news">All</a>${all.map(x=>`<a class="chip ${c==x?'on':''}" href="#/news/${x}">${lb(x)}</a>`).join('')}</div>`+(n.length?n.map(nrow).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No news yet — please check back later</p>'))},
 async ca(){
  const CAS=window.CAS=window.CAS||{mode:'daily',day:-1,topic:'all',lang:'both'};
- const head=`<h2 class="pageTitle">Current Affairs / करेंट अफेयर्स</h2><div class="modes"><button class="${CAS.mode=='daily'?'p':'s'}" onclick="caSet('mode','daily')">Daily One-Liners</button><button class="${CAS.mode=='news'?'p':'s'}" onclick="caSet('mode','news')">News</button></div>`;
- if(CAS.mode=='news'){
-  const n=await list(db.collection('newsItems').where('category','in',['national','hindi_news','hindi_ca']).orderBy('pubDate','desc').limit(30));
-  return wrap(head+(n.length?n.map(nrow).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No news yet — please check back later</p>'));
- }
- const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()+19800000-i*DAY);const key=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;return {key,label:i==0?'Today':i==1?'Yesterday':`${String(d.getUTCDate()).padStart(2,'0')} ${MON[d.getUTCMonth()]}`}});
+ const head=`<h2 class="pageTitle">Current Affairs / करेंट अफेयर्स</h2>`;
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()+19800000-i*DAY);const key=`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;return {key,label:i==0?'Today':i==1?'Yesterday':`${String(d.getUTCDate()).padStart(2,'0')} ${MON[d.getUTCMonth()]}`}});
  const datas=await Promise.all(days.map(d=>db.doc('dailyCA/'+d.key).get().then(x=>x.data()?.items||[]).catch(()=>[])));
  let idx=CAS.day>=0?CAS.day:datas.findIndex(a=>a.length);if(idx<0)idx=0;
  const items=datas[idx]||[];
@@ -2486,12 +2477,11 @@ function spaceSync(){
  const r=(location.hash.slice(2)||'home').split('/')[0],still=(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||['test','revmock','fmq','pdf','pdfb','dlview','play','playb','playv','playvb'].includes(r)||document.hidden;
  SP.run=!still;if(SP.run){if(!SP.raf)SP.raf=requestAnimationFrame(spaceLoop)}else spaceDraw(0)}
 addEventListener('hashchange',spaceSync);document.addEventListener('visibilitychange',spaceSync);
-/* ---- Profile / news / notification helpers (same data as the app) ---- */
+/* ---- Profile / notification helpers (same data as the app) ---- */
 const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi (NCT)','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
 const QUALS=['10th Pass','12th Pass','Graduate','Post Graduate','Other'];
 // NOTE: never change an id (it is the notification topic + what students already chose) — only the names.
 const EXAMT=[['exam_bank_po','🏦','Banking/Insurance PO/Clerk','बैंकिंग/इंश्योरेंस पीओ/क्लर्क'],['exam_uppsc','🏛️','UPPCS','यूपीपीसीएस'],['exam_upsssc','📋','UPSSSC','यूपीएसएसएससी'],['exam_ahc_ro','⚖️','AHC RO/ARO/GroupC','एएचसी आरओ/एआरओ/ग्रुप सी'],['exam_rrb_ntpc','🚆','RRB NTPC/Station Master','आरआरबी एनटीपीसी/स्टेशन मास्टर'],['exam_ssc_cgl','🧾','SSC CGL/CHSL','एसएससी सीजीएल/सीएचएसएल']];
-const nrow=x=>`<a class="card cr" href="${esc(x.link)}" target="_blank" rel="noopener">${x.image?`<img class="nimg" loading="lazy" src="${esc(x.image)}" alt="" onerror="this.outerHTML='<span class=&quot;nimg&quot;>📰</span>'">`:'<span class="nimg">📰</span>'}<span style="flex:1;min-width:0"><b style="font-size:13px">${esc(x.title)}</b><br><small class="cat" style="margin-top:2px;font-size:10.5px">${esc(x.categoryLabel)}</small></span></a>`;
 async function saveProfile(){
  const v=i=>document.getElementById(i).value.trim(),e=document.getElementById('pe'),btn=document.getElementById('psb');
  const name=v('pn'),st=v('pst'),di=v('pdi'),ge=v('pge'),qu=v('pqu'),qx=v('pqx');
