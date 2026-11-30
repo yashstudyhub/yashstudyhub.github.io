@@ -1140,6 +1140,9 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
 const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['mistakebook','📕','Mistake Book / गलती नोटबुक','Galat sawal print ya PDF mein'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Study Heatmap / हीटमैप','Pichle 35 din ki padhai'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Mistake Book…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
+const yCompactGridsCard=()=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><a class="card" href="#/smartstudy" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🚀</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Smart Study</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Plan, Maths, Syllabus, GK, Drill…</small></a><a class="card" href="#/studytools" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🛠️</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Study Tools</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Timer, Badges, Notes, Calculators…</small></a></div>`;
+async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+(rfOn('feature_exam_boost')?boostCard():''))}
+async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+moreCard())}
 // ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
 const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
 const yCaOn=()=>J.get('caPics',true)!==false;
@@ -1157,7 +1160,7 @@ setTimeout(yCaInit,500);
 // ===== END YSH PLUS 4 =====
 // ===== END YSH PLUS =====
 
-const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeat(),vocab:()=>yVocab(),pomodoro:()=>yPomo(),admin:()=>adminPage(),
+const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeat(),vocab:()=>yVocab(),pomodoro:()=>yPomo(),admin:()=>adminPage(),
 async revmock(){const tp=window.RMK;if(!tp||!tp.items.length)return wrap(back+'<p class="mu">Open <a href="#/revision">Smart Revision</a> to start.</p>');const Q=tp.items,t={title:'Revision Mock: '+tp.name,questions:Q,durationMinutes:Q.length<5?5:Q.length,marksPerQuestion:1,negativeMarks:0,subject:tp.name};
  window.T={t,Q,id:'',start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi',rev:true};return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
 async notes(){const L=notesSorted();return wrap(back+`<h2 class="pageTitle">My Notes / मेरे नोट्स</h2><div class="row"><input id="nq" placeholder="Search notes / नोट्स खोजें" oninput="notesFilter(this.value)" style="flex:1;min-width:160px;margin:0"><a class="btnlink" href="#/note/new" style="margin:0">+ New note</a></div>`+(L.length?'<div id="nl">'+L.map(noteCard).join('')+'</div>':'<div class="card">No notes yet. Tap “New note”.<br><span class="mu">अभी कोई नोट नहीं। “New note” दबाएँ।</span></div>')+`<p class="mu">Notes are saved on this browser (max 200). / नोट्स इसी ब्राउज़र में सेव होते हैं (अधिकतम 200)।</p>`)},
@@ -1827,9 +1830,14 @@ async function admBrand(){const d={};BRF.forEach(f=>d[f[0]]=$v('br_'+f[0]).trim(
 const HSIDS=['study_tools','smart_study','exam_boost','more_tools','daily_gyan','youtube'],HSTITLE={study_tools:'🛠️ Study Tools',smart_study:'🚀 Smart Study',exam_boost:'🎯 Exam Boost',more_tools:'🧰 More Tools',daily_gyan:'📖 Word of the Day',youtube:'▶️ YouTube Videos'};
 function hsNorm(a){const o=[];(Array.isArray(a)?a:[]).forEach(k=>{if(HSIDS.includes(k)&&!o.includes(k))o.push(k)});HSIDS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
 function hsRender(tools,more,boost,gyan,yt){
- const p=tools.split(/\n\s*(?=<div class="card"><b>🚀)/);
- const M={study_tools:p[0],smart_study:p.slice(1).join('\n'),exam_boost:boost,more_tools:more,daily_gyan:gyan,youtube:yt};
- return hsNorm(window.HSO).map(k=>M[k]).join('')}
+ let hubDone=false;
+ const M={daily_gyan:gyan,youtube:yt};
+ return hsNorm(window.HSO).map(k=>{
+  if(k==='study_tools'||k==='smart_study'||k==='exam_boost'||k==='more_tools'){
+   if(hubDone)return '';hubDone=true;return yCompactGridsCard();
+  }
+  return M[k]||'';
+ }).join('')}
 async function admOrder(){
  const c=(await db.doc('appConfig/main').get().then(d=>d.data()).catch(()=>null))||{};
  if(!window.ADO||!window.ADOK)window.ADO=hsNorm(c.homeSectionOrder);window.ADOK=1;
