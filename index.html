@@ -433,10 +433,15 @@ html.land main.content>*{animation:none;transform:none}
 .caimg{float:right;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px;background:var(--card2)}
 .cacard:has(.caimg){display:flow-root}
 :root{--yz:1}
-/* Safe font scaling: text scales cleanly without breaking 3-col grids on 360px phones */
-.wrap p,.wrap .card,.wrap .cacard,.wrap .passage{font-size:calc(1em * var(--yz))}
+/* Safe font scaling: absolute px base avoids 1em compounding inside nested cards/paragraphs */
+.wrap .card,.wrap .cacard,.wrap .passage{font-size:calc(15px * var(--yz))}
 body.intest #mtest .qtext,body.intest #mtest .opt{font-size:calc(15px * var(--yz))}
-/* Desktop banner cap so Quick Access tiles stay above the fold */
+/* Prevent horizontal overflow/fluctuation across all phone/tablet/laptop widths */
+main.content,.wrap{overflow-x:hidden}
+/* Narrow phone (320px-360px) 4-button Mock Test bottom bar fit */
+.mbar{gap:6px;padding:8px}
+.mbar button{flex:1;min-width:0;padding:8px 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Desktop banner cap (exact 16:9 ratio = 560x315) so Quick Access stays above the fold */
 @media(min-width:900px){.ban{max-width:560px;max-height:315px}}
 /* Keep floating Study Timer pill clear of Mock Test bottom buttons */
 body.intest #tsPill{bottom:54px}
@@ -444,20 +449,30 @@ body.intest #tsPill{bottom:54px}
 .pn.mrk{background:#7c3aed!important;color:#fff!important;border-color:#7c3aed!important}
 .pn.ans.mrk{box-shadow:inset 0 0 0 2.5px #22c55e}
 .mbtn-rev.on{background:#7c3aed!important;color:#fff!important;border-color:#7c3aed!important}
-/* Laptop / Desktop CBT Exam Mode (>=1024px, non-touch landscape): Split-pane Question + Options + Permanent Palette */
+/* Laptop / Desktop CBT Exam Mode (>=1024px, non-touch landscape): Split-pane + Scrollable 4-col Palette */
 .cbt-pal{display:none}
 @media(min-width:1024px){
+ html:not(.land) #mtest.live .mpalbtn,html:not(.land) #mtest.live .pal{display:none!important}
  html:not(.land) #mtest.live .mq{display:flex;gap:14px;align-items:flex-start}
  html:not(.land) #mtest.live .qcol{flex:1;min-width:0}
  html:not(.land) #mtest.live .ocol{flex:none;width:330px;border-left:1px solid var(--line);padding-left:14px}
- html:not(.land) #mtest.live .cbt-pal{display:block;flex:none;width:215px;border-left:1px solid var(--line);padding-left:14px}
- html:not(.land) #mtest.live .cbt-pal .pgrid{grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+ html:not(.land) #mtest.live .cbt-pal{display:block;flex:none;width:215px;max-height:calc(100vh - 150px);overflow-y:auto;border-left:1px solid var(--line);padding-left:14px}
+ html:not(.land) #mtest.live .cbt-pal .pgrid{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+ html:not(.land) #mtest.live .cbt-pal .pn{width:100%!important;height:34px;font-size:12px}
  html:not(.land) #mtest.live .mbar{max-width:100%}
 }
 html:root[data-read=sepia]{color-scheme:light;--bg:#f4ecd8;--card:#ece0c3;--card2:#e3d4b0;--tile:#f8f1de;--tx:#3b2f1e;--tx70:#5a4a33;--mu:#7a6a52;--line:#d3c19a;--ac:#8a4b08;--yw:#fff1c4;--okbg:#e2efd5;--sel:#5a3a10;--onsel:#fff}
 html:root[data-read=night]{color-scheme:dark;--bg:#16130f;--card:#201b15;--card2:#2a231a;--tile:#1c1712;--tx:#e6dcc8;--tx70:#c9bda5;--mu:#9a8e78;--line:#3a3124;--ac:#f0c36a;--gold:#f0c36a;--yel:#f0c36a;--sel:#f0c36a;--onsel:#16130f;--okc:#8fd18a;--okbg:rgba(143,209,138,.12);--yw:rgba(240,195,106,.12);--bad:#ff7a6b;--navy:#1e1912}
 html:root[data-read] body{background:var(--bg)!important;background-color:var(--bg)!important}
 html:root[data-read] #space{display:none!important}
+/* Palette filter tabs (All / Left / Review) */
+.pftabs{display:flex;gap:4px;margin:6px 0 4px;flex-wrap:wrap}
+.pftab{flex:1;min-width:52px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.pftab.on{background:var(--navy);color:var(--yel);border-color:var(--navy)}
+/* Lightweight confetti celebration burst */
+.yconf{position:fixed;inset:0;pointer-events:none;z-index:260;overflow:hidden}
+.yconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;opacity:.95;animation:ycfall 2.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ycfall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(640deg);opacity:0}}
 </style>
 <script>try{var h=document.documentElement,f=JSON.parse(localStorage.getItem('ysh_readFont')||'100'),m=JSON.parse(localStorage.getItem('ysh_readMode')||'"normal"');h.style.setProperty('--yz',f/100);if(m!='normal')h.setAttribute('data-read',m)}catch(e){}</script>
 </head><body>
@@ -1512,12 +1527,14 @@ function updTimer(){const e=document.getElementById('mtime');if(!e||!window.T)re
 function drawTest(){const s=T,Q=s.Q;if(s.done)return;const box=document.getElementById('mtest');if(!box)return;
  if(!Q.length){box.innerHTML='<div class="card"><p class="mu">Is test mein abhi koi question nahi hai.</p></div>';return}
  if(!Array.isArray(s.revMark)||s.revMark.length!=Q.length)s.revMark=Array(Q.length).fill(false);
- const q=Q[s.i],hi=s.hi,mp=s.t.marksPerQuestion||1,ng=s.t.negativeMarks||0,answered=s.ans.filter(a=>a!==null).length,marked=s.revMark.filter(Boolean).length,left=Q.length-answered,opts=qOpts(q,hi);
- const palGrid=`<div class="pgrid">${Q.map((_,k)=>`<button class="pn ${s.ans[k]!==null?'ans':''} ${s.revMark[k]?'mrk':''} ${k==s.i?'cur':''}" onclick="jumpTo(${k})">${k+1}</button>`).join('')}</div>`;
- const palLegend=`<small class="mu" style="display:block;margin-top:2px">🟢 ${answered} · 🟣 ${marked} · ⚪ ${left}</small>`;
+ const q=Q[s.i],hi=s.hi,mp=s.t.marksPerQuestion||1,ng=s.t.negativeMarks||0,answered=s.ans.filter(a=>a!==null).length,marked=s.revMark.filter(Boolean).length,left=Q.length-answered,opts=qOpts(q,hi),pf=s.pf||'all';
+ const pfIdx=Q.map((_,k)=>k).filter(k=>pf=='all'?true:(pf=='left'?s.ans[k]===null:!!s.revMark[k]));
+ const palTabs=`<div class="pftabs"><button class="pftab ${pf=='all'?'on':''}" onclick="setPalFilter('all')">All (${Q.length})</button><button class="pftab ${pf=='left'?'on':''}" onclick="setPalFilter('left')">⚪ ${left}</button><button class="pftab ${pf=='mrk'?'on':''}" onclick="setPalFilter('mrk')">🟣 ${marked}</button></div>`;
+ const palGrid=pfIdx.length?`<div class="pgrid">${pfIdx.map(k=>`<button class="pn ${s.ans[k]!==null?'ans':''} ${s.revMark[k]?'mrk':''} ${k==s.i?'cur':''}" onclick="jumpTo(${k})">${k+1}</button>`).join('')}</div>`:`<p class="mu" style="font-size:12px;margin:8px 0">Is filter mein koi sawal nahi. / कोई सवाल नहीं।</p>`;
+ const palLegend=`<small class="mu" style="display:block;margin-top:2px">🟢 ${answered} · 🟣 ${marked} · ⚪ ${left}</small>${palTabs}`;
  box.classList.add('live');document.body.classList.add('intest');
  box.innerHTML=`<div class="mtop"><span class="mttl">${esc(s.t.title||'')}</span><span class="mqn">Q ${s.i+1}/${Q.length} • +${mp}${ng?' / −'+ng:''}<span class="mans"> • ${answered}/${Q.length} ans${marked?' · 🟣'+marked:''}</span></span><span id="mtime" class="mtime"></span>
- <button class="s" onclick="togglePal()" title="Questions"><span class="material-icons">grid_view</span></button>
+ <button class="s mpalbtn" onclick="togglePal()" title="Questions"><span class="material-icons">grid_view</span></button>
  <button class="s" onclick="toggleLang()">${hi?'English':'हिंदी'}</button>
  <button class="p" onclick="confirmSubmit()">Submit</button></div>
  <div class="row mu mmeta" style="justify-content:space-between"><span>Q ${s.i+1} / ${Q.length}</span><span>+${mp}${ng?' / −'+ng:''} · 🟢${answered} 🟣${marked}</span></div>
@@ -1532,6 +1549,9 @@ function drawTest(){const s=T,Q=s.Q;if(s.done)return;const box=document.getEleme
 function pickAns(j){T.ans[T.i]=j;yMockSave();drawTest()}
 function clearAns(){T.ans[T.i]=null;yMockSave();drawTest()}
 function toggleMark(){if(!window.T||T.done)return;if(!Array.isArray(T.revMark))T.revMark=Array(T.Q.length).fill(false);T.revMark[T.i]=!T.revMark[T.i];yMockSave();drawTest()}
+function setPalFilter(f){if(!window.T||T.done)return;T.pf=f;drawTest()}
+function yRetryWrong(){const d=window.YQT;if(!d||!Array.isArray(d.Q))return;const wrong=d.Q.filter((q,i)=>d.ans[i]!==null&&d.ans[i]!=q.correctIndex);if(!wrong.length)return toast('Koi galat sawal nahi hai!');window.RMK={name:'Wrong Qs'+(window.MR&&MR.title?' · '+String(MR.title).slice(0,28):''),items:wrong};if(location.hash=='#/revmock')route();else location.hash='#/revmock'}
+function yCelebrate(msg){try{if(msg)toast(msg);if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;const w=document.createElement('div');w.className='yconf';const cols=['#ffff29','#22c55e','#3b82f6','#ec4899','#a855f7','#f97316'];for(let i=0;i<28;i++){const c=document.createElement('i');c.style.left=(Math.random()*98)+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*0.55)+'s';c.style.animationDuration=(1.6+Math.random()*0.8)+'s';w.appendChild(c)}document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}catch(e){}}
 if(!window._yshKb){window._yshKb=1;document.addEventListener('keydown',e=>{if(!window.T||T.done||!document.getElementById('mtest'))return;const tg=(e.target&&e.target.tagName)||'';if(/INPUT|TEXTAREA|SELECT/.test(tg))return;const k=String(e.key||'').toLowerCase();if(k=='arrowright'){e.preventDefault();if(T.i<T.Q.length-1)stepQ(1)}else if(k=='arrowleft'){e.preventDefault();if(T.i>0)stepQ(-1)}else if(k=='m'){e.preventDefault();toggleMark()}else if(k=='c'){e.preventDefault();clearAns()}else if('abcd1234'.includes(k)){const idx='abcd'.includes(k)?'abcd'.indexOf(k):'1234'.indexOf(k);const opts=qOpts(T.Q[T.i],T.hi);if(idx>=0&&idx<opts.length){e.preventDefault();pickAns(idx)}}})}
 function stepQ(d){yQT();T.i=Math.min(Math.max(0,T.i+d),T.Q.length-1);yMockSave();drawTest();scrollTo(0,0)}
 function jumpTo(k){yQT();T.i=k;T.pal=false;yMockSave();drawTest();scrollTo(0,0)}
@@ -2341,7 +2361,7 @@ function creditStreak(){const t=dayKey(),x=SX();if(x.credit==t)return;x.credit=t
  if(days%7==0){const y=SX();if(y.fr<2){y.fr++;J.set('streakX',y)}}xpAdd(10+Math.min(days,30))}
 function streakInfo(){alert('How the streak works / स्ट्रीक कैसे चलती है\n\n🔥 Finish your daily goal every day → streak +1.\n❄️ Missed a day? A Streak Freeze saves your streak automatically.\n🎁 Every 7 days you earn 1 Streak Freeze (keep up to 2).\n\n🔥 रोज़ का लक्ष्य पूरा करें → स्ट्रीक +1।\n❄️ एक दिन छूट गया? स्ट्रीक फ्रीज़ अपने आप स्ट्रीक बचा लेता है।\n🎁 हर 7 दिन पर 1 स्ट्रीक फ्रीज़ मिलता है (ज़्यादा से ज़्यादा 2)।')}
 function addGoal(n){if(!n)return;lifeAdd('q',n);actAdd(n);const t=dayKey(),g=J.get('goalDay',{day:'',n:0}),done=g.day===t?g.n:0;J.set('goalDay',{day:t,n:done+n});xpAdd(n*2);
- if(done+n>=goalVal()){if(J.get('goalBonusDay','')!=t){J.set('goalBonusDay',t);xpAdd(25)}creditStreak()}}
+ if(done+n>=goalVal()){if(J.get('goalBonusDay','')!=t){J.set('goalBonusDay',t);xpAdd(25);yCelebrate('🎉 Daily Goal Complete! +25 XP')}creditStreak()}}
 function studyCard(){const s=touchStreak(),g=goalVal(),gd=goalToday(),ex=J.get('exam',null),d=examDays(),wk=Math.floor(s.days/7),fill=s.days==0?0:(s.days%7==0?7:s.days%7),just=s.doneToday&&s.days>0&&s.days%7==0,risk=s.days>0&&!s.doneToday;
  const t1=s.days==0?'Start your streak! / स्ट्रीक शुरू करें!':just?`${s.days}-day streak complete! 🎉 / ${s.days} दिन की स्ट्रीक पूरी!`:`${s.days}-day streak / ${s.days} दिन की स्ट्रीक`;
  const t2=s.days==0?'Finish your daily goal to start. / शुरू करने के लिए रोज़ का लक्ष्य पूरा करें':s.doneToday?'Today’s goal done ✓ / आज का लक्ष्य पूरा ✓':'Finish today’s goal to keep your streak! / स्ट्रीक बचाने के लिए आज का लक्ष्य पूरा करें';
@@ -2388,8 +2408,8 @@ function submitTest(){if(!T||T.done)return;yQT();window.YQT={qt:(T.qt||[]).slice
  let attP=Promise.resolve({first:true,counted:marks});
  if(s.rev){revRecord(Q.slice(),s.ans,true,true);revMockDone(Q);window.MR={title:t.title,id:'',marks,total,c,w}}else{addMistakes(Q.filter((q,i)=>s.ans[i]!==null&&s.ans[i]!=q.correctIndex),sub,t.title);
  addGoal(c+w);if(c+w>0)xpAdd((total>0?marks/total*100:0)>=80?30:20);lifeTest(c,w,marks,total);attP=saveAttempt(t,s.id,c,Q.length,marks,s.ans);window.MR={title:t.title,id:s.id,marks,total,c,w}}
- document.getElementById('mtest').innerHTML=`${auto?'<p class="mu" style="text-align:center">⏰ Time is up — your test was submitted automatically.<br>समय समाप्त — टेस्ट अपने आप सबमिट हो गया।</p>':''}<div class="bigm"><small>${esc(t.title||'Result')}</small><b>${fmM(marks)} / ${fmM(total)}</b><small>Marks</small>${ng>0?`<small style="margin-top:4px">+${fmM(plus)}  −${fmM(minus)} (negative)</small>`:''}</div><div class="sg"><div class="st"><small>Accuracy</small><b>${c+w?(c/(c+w)*100).toFixed(1):'0.0'}%</b></div><div class="st"><small>Correct</small><b style="color:var(--okc)">${c}</b></div><div class="st"><small>Wrong</small><b style="color:var(--bad)">${w}</b></div><div class="st"><small>Unattempted</small><b>${skipped}</b></div><div class="st"><small>Time</small><b>${fmtT(secs)}</b></div><div class="st"><small>Rank</small><b id="rk">—</b></div></div><p id="rknote" class="mu" style="text-align:center;font-size:11.5px;display:none"></p>${s.rev?'<p class="mu">Revision Mock: right answers move up your revision steps, wrong ones come back tomorrow.<br>रिवीज़न मॉक: सही जवाब अगले स्टेप पर जाते हैं, गलत कल फिर आएँगे।</p>':''}${s.id?`<a class="card" href="#/board/${s.id}">🏆 Leaderboard</a>`:''}<div id="yqt"></div><div class="row"><button class="p" onclick="ssMock()">Share Score Card / स्कोर कार्ड शेयर करें</button></div><div class="row"><a class="btnlink" href="#/${s.rev?'revision':'home'}">${s.rev?'Back to Smart Revision / वापस रिवीज़न':'Back to Home'}</a></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:16px"><h2 class="pageTitle" style="margin:0">Review / समीक्षा</h2><button class="s" id="mrevl" onclick="revLang()">${hi?'English':'हिंदी'}</button></div><div id="mrev"></div>`;
- drawReview();
+ document.getElementById('mtest').innerHTML=`${auto?'<p class="mu" style="text-align:center">⏰ Time is up — your test was submitted automatically.<br>समय समाप्त — टेस्ट अपने आप सबमिट हो गया।</p>':''}<div class="bigm"><small>${esc(t.title||'Result')}</small><b>${fmM(marks)} / ${fmM(total)}</b><small>Marks</small>${ng>0?`<small style="margin-top:4px">+${fmM(plus)}  −${fmM(minus)} (negative)</small>`:''}</div><div class="sg"><div class="st"><small>Accuracy</small><b>${c+w?(c/(c+w)*100).toFixed(1):'0.0'}%</b></div><div class="st"><small>Correct</small><b style="color:var(--okc)">${c}</b></div><div class="st"><small>Wrong</small><b style="color:var(--bad)">${w}</b></div><div class="st"><small>Unattempted</small><b>${skipped}</b></div><div class="st"><small>Time</small><b>${fmtT(secs)}</b></div><div class="st"><small>Rank</small><b id="rk">—</b></div></div><p id="rknote" class="mu" style="text-align:center;font-size:11.5px;display:none"></p>${s.rev?'<p class="mu">Revision Mock: right answers move up your revision steps, wrong ones come back tomorrow.<br>रिवीज़न मॉक: सही जवाब अगले स्टेप पर जाते हैं, गलत कल फिर आएँगे।</p>':''}${s.id?`<a class="card" href="#/board/${s.id}">🏆 Leaderboard</a>`:''}<div id="yqt"></div><div class="row"><button class="p" onclick="ssMock()">Share Score Card / स्कोर कार्ड शेयर करें</button>${w>0?`<button class="s" onclick="yRetryWrong()">🔁 Re-attempt Wrong (${w}) / गलत सवाल फिर करें</button>`:''}</div><div class="row"><a class="btnlink" href="#/${s.rev?'revision':'home'}">${s.rev?'Back to Smart Revision / वापस रिवीज़न':'Back to Home'}</a></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:16px"><h2 class="pageTitle" style="margin:0">Review / समीक्षा</h2><button class="s" id="mrevl" onclick="revLang()">${hi?'English':'हिंदी'}</button></div><div id="mrev"></div>`;
+ drawReview();if(total>0&&(marks/total*100)>=80)yCelebrate('🎉 Shaandar score! '+Math.round(marks/total*100)+'%');
  if(s.id)attP.then(info=>ssRank(s.id).then(r=>({info,r}))).then(({info,r})=>{const e=document.getElementById('rk'),nt=document.getElementById('rknote');if(e&&r)e.textContent=r.replace(/^.*#/,'#').replace(' of ',' / ');if(nt&&info&&!info.first){nt.style.display='block';nt.textContent=`Retake: your rank is based on your first attempt (${fmM(info.counted)} marks). / रीटेक: आपकी रैंक पहले प्रयास (${fmM(info.counted)} अंक) पर आधारित है।`}});
  scrollTo(0,0)}
 
@@ -2566,7 +2586,7 @@ async function btOpen(el,bid,silent){
 async function route(){
  clearT();document.body.classList.remove('intest');const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
- tsInit();TS.screenOpen=location.hash.startsWith('#/timer');tsPill();
+ tsInit();TS.screenOpen=location.hash.startsWith('#/timer')||location.hash.startsWith('#/pomodoro');tsPill();
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
  const _hp=(location.hash.slice(2)||'home').split('/'),p=_hp[0],a=_hp[1],b=_hp.length>2?_hp.slice(2).join('/'):undefined;
  if(!V[p]){location.hash='#/home';return}
