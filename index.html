@@ -661,7 +661,7 @@ function toggleFS(){try{if(document.fullscreenElement){document.exitFullscreen()
 document.addEventListener('fullscreenchange',()=>{const b=document.getElementById('fsb');if(b)b.textContent=document.fullscreenElement?'fullscreen_exit':'fullscreen'});
 const topBar=()=>`<div class="topbar"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div class="nm"><b>${esc(cfg.appName)}</b><small>${esc(cfg.tagline)}</small></div><a id="fsb" class="bell material-icons" onclick="toggleFS()" title="Fullscreen" style="cursor:pointer;color:var(--yel);padding:6px 2px">${document.fullscreenElement?'fullscreen_exit':'fullscreen'}</a><a id="thm" class="bell material-icons" onclick="toggleTheme()" title="${themeDark()?'Light theme':'Dark theme'}" style="cursor:pointer;color:var(--yel);padding:6px 2px">${themeDark()?'light_mode':'dark_mode'}</a><a id="bell" class="bell material-icons" href="#/notifications" title="Notifications">notifications</a></div>`;
 const wrap=h=>`<div class="wrap">${h}</div>`;
-const TILES=[['mocks','📝','Mock Tests'],['pdfs','📚','PDF Library'],['fmcq','✅','Free MCQs'],['batches','🎓','Paid Batches'],['mycourse','📖','My Course'],['queries','💬','Queries'],['quiz','🧠','Daily Quiz'],['revision','🔁','Smart Revision'],['progress','📊','Progress']];
+const TILES=[['mocks','📝','Mock Tests'],['pdfs','📚','PDF Library'],['fmcq','✅','Free MCQs'],['batches','🎓','Paid Batches'],['mycourse','📖','My Course'],['queries','💬','Queries'],['quiz','🧠','Daily Quiz'],['revision','🔁','Smart Revision'],['progress','📊','Progress'],['downloads','📥','Downloads'],['mistakebook','📕','Mistake Book'],['formulas','⚡','Pocket Formulas'],['tools','🧰','More Tools'],['smartstudy','🚀','Smart Study'],['studytools','🛠️','Study Tools']];
 const BN=[['home','home','Home'],['videos','play_circle','Videos'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
 
 // ---------- local study data (phone-saved, same idea as the app) ----------
@@ -1561,8 +1561,11 @@ async home(){
  const name=String(st.name||'').trim();J.set('stuName',name);
  const bn=banners.length?`<div class="ban"><div class="track" id="trk">${banners.map(b=>`<img src="${esc(b.imageUrl)}" data-b="${esc(b.batchId||'')}" data-l="${esc(b.linkUrl||'')}" alt="">`).join('')}</div></div><div class="dots">${banners.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'';
  return topBar()+`<div class="wrap">`+(name?`<p class="hi">Hello! Welcome <span>${esc(name)}</span></p>`:'')+bn
- +yResumeBanner()+yRecentBar()+`<div class="tiles">${TILES.filter(tileOn).map(t=>`<a class="tile" id="tl_${t[0]}" href="#/${t[0]}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`
- +`<a class="card cr" href="#/downloads" style="margin-top:14px;border:1.5px solid var(--ac);background:var(--card)"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">📥</span><span style="flex:1;min-width:0"><b>Downloads / मेरे डाउनलोड्स</b><br><small class="mu" id="dlHomeSub">Web mein download ki gayi PDFs yahan milengi</small></span><span class="material-icons mu">chevron_right</span></a>`+yHomeQuickPair()+yToolsCard()+`<div id="soc" class="soc"></div>`+studyCard()+hsRender(toolsCards(),moreCard(),rfOn('feature_exam_boost')?boostCard():'',gyanCard(),
+ +yResumeBanner()+yRecentBar()+hsRender(
+ `<div class="tiles">${TILES.filter(tileOn).map(t=>`<a class="tile" id="tl_${t[0]}" href="#/${t[0]}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`,
+ `<div id="soc" class="soc"></div>`,
+ studyCard(),
+ gyanCard(),
  `<div class="sec">YouTube Videos <a href="${esc(cfg.youtubeUrl)}" target="_blank" rel="noopener">Channel</a></div>`
  +(vids.length?`<div class="strip">${vids.map(v=>{const id=yid(v.youtubeLink);return `<a class="vc" href="#/play/${id}/${encodeURIComponent(v.title||'')}"><img loading="lazy" src="${esc(v.thumbUrl||'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg')}" alt=""><div>${esc(v.title)}</div></a>`}).join('')}</div>`:'<p class="mu">New videos will show up here.</p>'))
  +`</div>`},
@@ -2144,27 +2147,15 @@ async function admLogo(){const u=$v('lg').trim();if(!/^https:\/\//.test(u))retur
 async function admBrand(){const d={};BRF.forEach(f=>d[f[0]]=$v('br_'+f[0]).trim());
  try{await db.doc('appConfig/main').set(d,{merge:true});toast('Saved ✅ — page reload karein')}catch(e){alert('Save nahi hua: '+e.message)}}
 
-const HSIDS=['smart_study','study_tools','daily_gyan','youtube'],HSTITLE={smart_study:'🚀 Smart Study (Grid 1)',study_tools:'🛠️ Study Tools (Grid 2)',daily_gyan:'📖 Word of the Day',youtube:'▶️ YouTube Videos'};
+const HSIDS=['grid_tiles','social','streak','daily_gyan','youtube'],HSTITLE={grid_tiles:'🔲 Home Grids (15 Tiles)',social:'📣 Social Banner',streak:'🔥 XP & Streak Card',daily_gyan:'📖 Word of the Day',youtube:'▶️ YouTube Videos'};
 function hsNorm(a){const o=[];(Array.isArray(a)?a:[]).forEach(k=>{if(HSIDS.includes(k)&&!o.includes(k))o.push(k)});HSIDS.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
-function hsRender(tools,more,boost,gyan,yt){
- const ord=hsNorm(window.HSO),isG=k=>k==='smart_study'||k==='study_tools',gHtml=k=>k==='smart_study'?yGridTileSmart():yGridTileTools();
- const M={daily_gyan:gyan,youtube:yt},out=[];
- for(let i=0;i<ord.length;i++){
-  const k=ord[i];
-  if(isG(k)&&i+1<ord.length&&isG(ord[i+1])){
-   out.push(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">${gHtml(k)}${gHtml(ord[i+1])}</div>`);
-   i++;
-  }else if(isG(k)){
-   out.push(`<div style="margin-top:12px">${gHtml(k)}</div>`);
-  }else{
-   out.push(M[k]||'');
-  }
- }
- return out.join('')}
+function hsRender(grids,soc,streak,gyan,yt){
+ const M={grid_tiles:grids,social:soc,streak:streak,daily_gyan:gyan,youtube:yt};
+ return hsNorm(window.HSO).map(k=>M[k]||'').join('')}
 async function admOrder(){
  const c=(await db.doc('appConfig/main').get().then(d=>d.data()).catch(()=>null))||{};
  if(!window.ADO||!window.ADOK)window.ADO=hsNorm(c.homeSectionOrder);window.ADOK=1;
- return `<div class="sec">Home sections order</div><p class="mu">Streak/goal card hamesha sabse upar rehta hai. Neeche ke 4 sections (2 Grids + Word of the Day + YouTube) ka order yahan badlein.</p>`
+ return `<div class="sec">Home sections order</div><p class="mu">Home screen ke sabhi sections (Grids, Social, XP &amp; Streak, Word of the Day, YouTube) ka order yahan badlein.</p>`
  +window.ADO.map((k,i)=>`<div class="card row" style="justify-content:space-between"><b>${i+1}. ${esc(HSTITLE[k])}</b><span><button class="s" ${i?'':'disabled'} onclick="admMove(${i},-1)">↑</button> <button class="s" ${i<window.ADO.length-1?'':'disabled'} onclick="admMove(${i},1)">↓</button></span></div>`).join('')
  +`<div class="row"><button class="p" onclick="admOrdSave()">Save order</button><button class="s" onclick="admOrdReset()">Reset default</button></div>`;
 }
