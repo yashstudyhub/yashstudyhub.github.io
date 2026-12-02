@@ -435,6 +435,11 @@ html.land main.content>*{animation:none;transform:none}
 .topbar img{box-shadow:0 4px 0 rgba(0,0,0,.22),0 8px 16px rgba(0,0,0,.25);animation:y3dFloat 3.4s ease-in-out infinite}
 @keyframes y3dFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
 
+/* Uniform equal-height 15 Home Grids (1-line & 2-line labels stay identical size, zero clipping) */
+.tiles{grid-auto-rows:1fr;align-items:stretch}
+.tile{height:100%;min-height:110px;padding:10px 6px;justify-content:center;gap:6px}
+.tile .e{flex:none}
+.tile .l{line-height:1.22;text-align:center;overflow-wrap:break-word;word-break:normal}
 /* 1. 3D Clay Push-Button Home Tiles (Zero layout shift) */
 .tile{
   box-shadow:0 5px 0 #d4b233,0 9px 18px rgba(0,0,102,.12),inset 0 1.5px 0 rgba(255,255,255,.9);
