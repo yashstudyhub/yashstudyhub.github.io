@@ -429,6 +429,50 @@ html.land main.content>*{animation:none;transform:none}
 .mr>.msym{display:inline-flex;align-items:flex-end;line-height:1;font-size:1.08em;padding-right:1px}
 .mr>.msym .mcube{font-size:.58em;line-height:1;align-self:flex-start;margin-right:-3px;margin-top:1px;font-weight:700}
 .mr>.mrad{border-top:1.3px solid currentColor;padding:0 3px 0 2px;line-height:1.15}
+
+/* ===== YSH 3D UI SYSTEM (GPU-Isolated, Zero Neighbor Glitch, 0 DB Cost) ===== */
+.tile,.stool,.card,nav.bn a,.topbar img,.xpl{isolation:isolate;contain:layout style}
+.topbar img{box-shadow:0 4px 0 rgba(0,0,0,.22),0 8px 16px rgba(0,0,0,.25);animation:y3dFloat 3.4s ease-in-out infinite}
+@keyframes y3dFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+
+/* 1. 3D Clay Push-Button Home Tiles (Zero layout shift) */
+.tile{
+  box-shadow:0 5px 0 #d4b233,0 9px 18px rgba(0,0,102,.12),inset 0 1.5px 0 rgba(255,255,255,.9);
+  transition:transform .12s ease,box-shadow .12s ease;
+  will-change:transform;
+}
+.tile .e{box-shadow:0 3px 0 rgba(212,178,51,.35),inset 0 1px 0 rgba(255,255,255,.8);filter:drop-shadow(0 2px 2px rgba(0,0,0,.14))}
+.tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d4b233,0 13px 22px rgba(0,0,102,.16),inset 0 1.5px 0 rgba(255,255,255,.95)}
+.tile:active{transform:translateY(3.5px)!important;box-shadow:0 1px 0 #d4b233,0 2px 5px rgba(0,0,102,.12)!important}
+:root[data-theme=dark] .tile{box-shadow:0 5px 0 #6e5910,0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
+:root[data-theme=dark] .tile:hover{box-shadow:0 7px 0 #6e5910,0 14px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)}
+:root[data-theme=dark] .tile:active{box-shadow:0 1px 0 #6e5910,0 2px 6px rgba(0,0,0,.4)!important}
+
+/* 2. 3D Tactile Cards & Study Tool Tiles */
+.card{box-shadow:0 4px 0 rgba(16,28,90,.09),0 8px 18px rgba(16,28,90,.07)}
+:root[data-theme=dark] .card{box-shadow:0 4px 0 rgba(0,0,0,.42),0 8px 20px rgba(0,0,0,.35)}
+a.card,.stool{transition:transform .12s ease,box-shadow .12s ease;will-change:transform}
+.stool{box-shadow:0 3px 0 rgba(16,28,90,.1),inset 0 1px 0 rgba(255,255,255,.7)}
+:root[data-theme=dark] .stool{box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+a.card:active,.stool:active{transform:translateY(2.5px)!important;box-shadow:0 1px 0 rgba(16,28,90,.08)!important}
+
+/* 3. 3D Depth & Holographic Glare on XP & Word of the Day Cards */
+.xpl{box-shadow:0 4px 0 #b89400,0 7px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.75)}
+.xpc,.card.gyan{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .16s ease-out,box-shadow .16s ease-out;will-change:transform}
+.xpc::after,.card.gyan::after{content:"";position:absolute;inset:-35%;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.26),transparent 52%)}
+.xpc.y3d-on::after,.card.gyan.y3d-on::after{opacity:1}
+
+/* 4. 3D Bottom Navigation Bar (Isolated active lift + tactile press) */
+nav.bn{box-shadow:0 -6px 20px rgba(0,0,60,.26),inset 0 1px 0 rgba(255,255,255,.16)}
+nav.bn a{margin:0 3px;padding:4px 2px;transition:transform .14s ease,box-shadow .14s ease,background .15s ease,color .15s ease;will-change:transform}
+nav.bn a.on{transform:translateY(-2px);background:rgba(255,255,255,.14);box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+nav.bn a:active{transform:translateY(1px)!important;box-shadow:0 1px 0 rgba(0,0,0,.28)!important}
+
+/* Keep Mock Tests & Reduced Motion completely flat & distraction-free */
+body.intest .card,#mtest.live .card{box-shadow:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.topbar img{animation:none!important}.xpc,.card.gyan,.tile,.stool,nav.bn a{transition:none!important;transform:none!important}}
+/* ===== END YSH 3D UI SYSTEM ===== */
+
 </style><style id="yread">
 .caimg{float:right;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px;background:var(--card2)}
 .cacard:has(.caimg){display:flow-root}
@@ -1816,6 +1860,41 @@ async function zStudyCard(){
   +`<div class="card" style="padding:10px;text-align:center"><canvas id="zscC" width="1080" height="1000" style="width:100%;max-width:380px;border-radius:14px;display:block;margin:auto"></canvas>`
   +`<div class="row" style="justify-content:center;margin-top:12px"><button class="p" onclick="zScDownload()">⬇️ Download PNG</button><button class="s" onclick="zScShare()">📤 Share Card</button></div></div>`);
 }
+
+// ===== YSH 3D TILT CONTROLLER (Lightweight, Delegated, Zero-Glitch) =====
+(function(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let active=null;
+ const reset=()=>{if(!active)return;active.style.transform='';active.classList.remove('y3d-on');active=null};
+ const move=(el,cx,cy)=>{
+  if(document.body.classList.contains('intest'))return;
+  const r=el.getBoundingClientRect();if(!r.width||!r.height)return;
+  const x=Math.max(0,Math.min(1,(cx-r.left)/r.width)),y=Math.max(0,Math.min(1,(cy-r.top)/r.height));
+  const rx=(0.5-y)*8,ry=(x-0.5)*10;
+  el.style.transform=`perspective(900px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+  el.style.setProperty('--gx',(x*100).toFixed(0)+'%');
+  el.style.setProperty('--gy',(y*100).toFixed(0)+'%');
+  el.classList.add('y3d-on');active=el;
+ };
+ document.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  const el=e.target&&e.target.closest?e.target.closest('.xpc,.card.gyan'):null;
+  if(el!==active)reset();
+  if(el)move(el,e.clientX,e.clientY);
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  const t=e.touches&&e.touches[0];if(!t)return;
+  const el=e.target&&e.target.closest?e.target.closest('.xpc,.card.gyan'):null;
+  if(el)move(el,t.clientX,t.clientY);else reset();
+ },{passive:true});
+ document.addEventListener('touchend',reset,{passive:true});
+ document.addEventListener('touchcancel',reset,{passive:true});
+ document.addEventListener('pointerleave',reset,{passive:true});
+ window.addEventListener('scroll',reset,{passive:true});
+ window.addEventListener('hashchange',reset);
+})();
+// ===== END YSH 3D TILT CONTROLLER =====
+
 // ===== END YSH ZERO-DB 7 FEATURES =====
 
 const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
