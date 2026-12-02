@@ -1185,14 +1185,14 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
  return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Mock test ke sawal aur options par bhi lagta hai. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: kagaz jaisa halka peela, aankhon par aaram. <b>Night</b>: kam roshni mein, neeli roshni kam wala garam dark mode. Normal mein upar wala Dark/Light theme chalta hai.</p></div>`)}
 // ===== END YSH PLUS 3 =====
 
-const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Study Heatmap / हीटमैप','Pichle 35 din ki padhai'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
+const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Typing Test…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width:100%"><a class="card" href="#/mistakebook" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">📕</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mistake Book</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">गलती नोटबुक</small></span></a><a class="card" href="#/formulas" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">⚡</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pocket Formulas</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8 Tabs • Daily</small></span></a></div>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
 const yGridTileSmart=()=>`<a class="card" href="#/smartstudy" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🚀</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Smart Study</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Plan, Maths, Syllabus, GK, Drill…</small></a>`;
 const yGridTileTools=()=>`<a class="card" href="#/studytools" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🛠️</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Study Tools</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Timer, Badges, Notes, Calculators…</small></a>`;
-async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+(rfOn('feature_exam_boost')?boostCard():''))}
-async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+moreCard())}
+async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Trends</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('heatmap','🟩','84d Heatmap & Trend','Consistency & graph')}${mk('audio','🔊','Audio Revision','Hands-free listen')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
+async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('audio','🔊','Audio Revision','Listen hands-free')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
 // ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
 const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
 const yCaOn=()=>J.get('caPics',true)!==false;
@@ -1466,7 +1466,359 @@ async function yWarmup(){yWStart(false);setTimeout(yWDraw,0);return wrap(back+`<
 
 // ===== END YSH PLUS =====
 
-const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeat(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
+
+// ===== YSH ZERO-DB 7 FEATURES (0 Firestore reads/writes, 100% localStorage/Web APIs) =====
+
+// --- 1. EXAM-PATTERN RAPID DRILLS (Number Series, Quadratic Equations x vs y, % <-> Fraction & Squares/Cubes) ---
+const ZED={tab:'series',q:null,ans:null,ok:0,tot:0,stk:0};
+function zedGenSeries(){
+ const tp=Math.floor(Math.random()*5);let arr=[],exp='';
+ if(tp===0){const a=4+Math.floor(Math.random()*15),d=3+Math.floor(Math.random()*9),dd=2+Math.floor(Math.random()*5);let cur=a,step=d;for(let i=0;i<6;i++){arr.push(cur);cur+=step;step+=dd}exp=`Difference increases by +${dd} each step (${d}, ${d+dd}, ${d+2*dd}…)`;}
+ else if(tp===1){const a=2+Math.floor(Math.random()*6),m=2+Math.floor(Math.random()*2),add=1+Math.floor(Math.random()*5);let cur=a;for(let i=0;i<6;i++){arr.push(cur);cur=cur*m+add}exp=`Pattern: ×${m} + ${add} at each step`;}
+ else if(tp===2){const a=5+Math.floor(Math.random()*12),s=2+Math.floor(Math.random()*4);let cur=a;for(let i=0;i<6;i++){arr.push(cur);cur+=(s+i)*(s+i)}exp=`Add consecutive squares: +${s}², +${s+1}², +${s+2}²…`;}
+ else if(tp===3){const a=10+Math.floor(Math.random()*20),b=15+Math.floor(Math.random()*20),d1=4+Math.floor(Math.random()*6),d2=3+Math.floor(Math.random()*6);for(let i=0;i<6;i++)arr.push(i%2===0?a+Math.floor(i/2)*d1:b+Math.floor(i/2)*d2);exp=`Alternating series: odd terms +${d1}, even terms +${d2}`;}
+ else{const a=3+Math.floor(Math.random()*10);let cur=a;for(let i=0;i<6;i++){arr.push(cur);cur+=(i+1)*(i+2)}exp=`Add n(n+1): +2, +6, +12, +20, +30`;}
+ const ans=arr[5],shown=arr.slice(0,5).join(', ')+', ?';
+ const set=new Set([ans]);
+ while(set.size<4){const off=(Math.floor(Math.random()*7)+1)*(Math.random()<.5?1:-1);if(ans+off>0)set.add(ans+off)}
+ const opts=[...set].sort(()=>Math.random()-.5);
+ return {prompt:`Find the missing number / लुप्त संख्या खोजें:\n${shown}`,opts:opts.map(String),ci:opts.indexOf(ans),exp};
+}
+function zedGenQuad(){
+ const r=()=>Math.floor(Math.random()*13)-6;
+ let x1=r(),x2=r(),y1=r(),y2=r();
+ if(x1===0&&x2===0)x1=2; if(y1===0&&y2===0)y1=3;
+ const eq=(v,r1,r2)=>{const b=-(r1+r2),c=r1*r2;return `${v}²${b===0?'':(b>0?' + '+b+v:' − '+Math.abs(b)+v)}${c===0?'':(c>0?' + '+c:' − '+Math.abs(c))} = 0`};
+ const allGt=[x1>y1,x1>y2,x2>y1,x2>y2].every(Boolean),
+       allGe=[x1>=y1,x1>=y2,x2>=y1,x2>=y2].every(Boolean),
+       allLt=[x1<y1,x1<y2,x2<y1,x2<y2].every(Boolean),
+       allLe=[x1<=y1,x1<=y2,x2<=y1,x2<=y2].every(Boolean);
+ const ci=allGt?0:allGe?1:allLt?2:allLe?3:4;
+ const opts=['x > y','x ≥ y','x < y','x ≤ y','x = y or CND (No relation)'];
+ return {prompt:`Compare roots / मूलों की तुलना करें:\nI.  ${eq('x',x1,x2)}\nII. ${eq('y',y1,y2)}`,opts,ci,exp:`Roots of x = (${x1}, ${x2}) | Roots of y = (${y1}, ${y2}) → ${opts[ci]}`};
+}
+const ZED_FRAC=[['1/2','50%'],['1/3','33.33%'],['1/4','25%'],['1/5','20%'],['1/6','16.67%'],['1/7','14.28%'],['1/8','12.5%'],['1/9','11.11%'],['1/11','9.09%'],['1/12','8.33%'],['2/3','66.67%'],['3/4','75%'],['3/8','37.5%'],['5/8','62.5%'],['7/8','87.5%'],['4/7','57.14%'],['5/6','83.33%'],['1/15','6.67%'],['1/16','6.25%'],['1/20','5%']];
+function zedGenTable(){
+ const m=Math.floor(Math.random()*3);
+ if(m===0){const p=ZED_FRAC[Math.floor(Math.random()*ZED_FRAC.length)],ans=p[1],pool=new Set([ans]);while(pool.size<4)pool.add(ZED_FRAC[Math.floor(Math.random()*ZED_FRAC.length)][1]);const opts=[...pool].sort(()=>Math.random()-.5);return {prompt:`Fraction to Percentage:\n${p[0]} = ?`,opts,ci:opts.indexOf(ans),exp:`${p[0]} = ${p[1]}`}}
+ if(m===1){const n=11+Math.floor(Math.random()*29),ans=n*n,pool=new Set([ans]);while(pool.size<4){const o=(Math.floor(Math.random()*4)+1)*(Math.random()<.5?1:-1);pool.add((n+o)*(n+o))}const opts=[...pool].sort(()=>Math.random()-.5).map(String);return {prompt:`Quick Square:\n${n}² = ?`,opts,ci:opts.indexOf(String(ans)),exp:`${n} × ${n} = ${ans}`}}
+ const n=6+Math.floor(Math.random()*15),ans=n*n*n,pool=new Set([ans]);while(pool.size<4){const o=(Math.floor(Math.random()*3)+1)*(Math.random()<.5?1:-1);if(n+o>1)pool.add((n+o)*(n+o)*(n+o))}const opts=[...pool].sort(()=>Math.random()-.5).map(String);return {prompt:`Quick Cube:\n${n}³ = ?`,opts,ci:opts.indexOf(String(ans)),exp:`${n} × ${n} × ${n} = ${ans}`};
+}
+function zedNext(){ZED.ans=null;ZED.q=ZED.tab=='quad'?zedGenQuad():ZED.tab=='tbl'?zedGenTable():zedGenSeries();zedDraw()}
+function zedTab(t){ZED.tab=t;zedNext()}
+function zedPick(i){
+ if(ZED.ans!==null||!ZED.q)return;ZED.ans=i;ZED.tot++;
+ if(i===ZED.q.ci){ZED.ok++;ZED.stk++;const b=J.get('edrillBest',0);if(ZED.stk>b)J.set('edrillBest',ZED.stk);try{addGoal(1);xpAdd(2)}catch(e){}}
+ else ZED.stk=0;
+ zedDraw();
+}
+function zedDraw(){
+ const el=document.getElementById('zedW');if(!el)return;if(!ZED.q)ZED.q=zedGenSeries();
+ const q=ZED.q,best=J.get('edrillBest',0);
+ el.innerHTML=`<div class="chips"><a class="chip ${ZED.tab=='series'?'on':''}" onclick="zedTab('series')">🔢 Number Series</a><a class="chip ${ZED.tab=='quad'?'on':''}" onclick="zedTab('quad')">📐 Quadratic (x vs y)</a><a class="chip ${ZED.tab=='tbl'?'on':''}" onclick="zedTab('tbl')">⚡ % / Squares / Cubes</a></div>`
+ +`<p class="mu" style="font-size:12px">Score: <b>${ZED.ok}/${ZED.tot}</b> · Streak: <b>🔥 ${ZED.stk}</b> · Best: <b>${best}</b></p>`
+ +`<div class="card"><div style="white-space:pre-line;font-size:15.5px;font-weight:700;line-height:1.5">${esc(q.prompt)}</div><div style="margin-top:12px;display:grid;gap:8px">`
+ +q.opts.map((o,i)=>{let bg='',bd='';if(ZED.ans!==null){if(i===q.ci){bg='background:color-mix(in srgb,var(--okc) 18%,transparent);';bd='border-color:var(--okc);'}else if(i===ZED.ans){bg='background:color-mix(in srgb,var(--bad) 18%,transparent);';bd='border-color:var(--bad);'}}return `<button class="s" style="text-align:left;padding:11px 12px;${bg}${bd}" onclick="zedPick(${i})"><b>${'ABCDE'[i]}.</b> ${esc(o)}</button>`}).join('')
+ +`</div>${ZED.ans!==null?`<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--card2);font-size:12.5px"><b>${ZED.ans===q.ci?'✅ Correct!':'❌ Incorrect'}</b><br>${esc(q.exp)}</div><div class="row" style="margin-top:10px"><button class="p" style="flex:1" onclick="zedNext()">Next Question / अगला सवाल →</button></div>`:''}</div>`;
+}
+async function zExamDrill(){setTimeout(zedDraw,0);return wrap(back+`<h2 class="pageTitle">🔢 Exam-Pattern Rapid Drills</h2><div id="zedW"></div><p class="mu" style="font-size:11.5px">Unlimited auto-generated questions (0 internet / 0 database required).</p>`)}
+
+// --- 2. MISSPELLED WORDS, CONFUSING PAIRS & PHRASAL VERBS DRILL ---
+const ZENG_SP=[
+ ['Accommodate',['Acommodate','Accomodate','Acomodate'],'समायोजित करना / ठहरने की जगह देना'],
+ ['Bureaucracy',['Bureacracy','Burocracy','Beaurocracy'],'नौकरशाही'],
+ ['Millennium',['Milennium','Millenium','Milenium'],'सहस्राब्दी (1000 वर्ष)'],
+ ['Maintenance',['Maintainance','Maintenence','Maintanance'],'रखरखाव'],
+ ['Occurrence',['Occurence','Ocurrence','Occurrance'],'घटना'],
+ ['Questionnaire',['Questionaire','Questionnair','Questioneer'],'प्रश्नावली'],
+ ['Liaison',['Liason','Liasion','Liaisson'],'संपर्क / तालमेल'],
+ ['Entrepreneur',['Entreprenuer','Enterpreneur','Entrepeneur'],'उद्यमी'],
+ ['Surveillance',['Surveilance','Survellance','Survaillance'],'निगरानी'],
+ ['Privilege',['Privilage','Priviledge','Privelege'],'विशेषाधिकार'],
+ ['Embarrass',['Embarass','Embarras','Embaras'],'शर्मिंदा करना'],
+ ['Perseverance',['Perseverence','Perserverance','Perseveranse'],'दृढ़ता / लगातार प्रयास'],
+ ['Conscientious',['Conscientous','Consciencious','Consientious'],'कर्तव्यनिष्ठ'],
+ ['Guarantee',['Gaurantee','Garantee','Guarentee'],'गारंटी'],
+ ['Pronunciation',['Pronounciation','Pronunciaton','Pronuncation'],'उच्चारण'],
+ ['Separate',['Seperate','Seperete','Saperate'],'अलग करना'],
+ ['Necessary',['Neccessary','Necesary','Neccesary'],'आवश्यक'],
+ ['Vacuum',['Vaccum','Vacume','Vacum'],'निर्वात / खाली स्थान'],
+ ['Lieutenant',['Leutenant','Lietenant','Lieutanant'],'लेफ्टिनेंट'],
+ ['Exaggerate',['Exagerate','Exagerrate','Exaggerrate'],'बढ़ा-चढ़ाकर कहना'],
+ ['Committee',['Comittee','Commitee','Comitee'],'समिति'],
+ ['Etiquette',['Ettiquette','Etiquete','Etiquet'],'शिष्टाचार'],
+ ['Supersede',['Supercede','Superseed','Superscede'],'स्थान लेना'],
+ ['Occasionally',['Ocasionally','Occassionally','Ocasionaly'],'कभी-कभी'],
+ ['Receive',['Recieve','Receve','Resieve'],'प्राप्त करना'],
+];
+const ZENG_CF=[
+ ['Affect / Effect','The new policy will ___ small borrowers positively.','Affect','Effect','Affect (v.) = प्रभाव डालना; Effect (n.) = परिणाम'],
+ ['Principal / Principle','She is a woman of strong moral ___.','principles','principals','Principal = प्रधानाचार्य / मूलधन; Principle = सिद्धांत'],
+ ['Stationary / Stationery','The bus remained ___ at the traffic signal.','stationary','stationery','Stationary = स्थिर; Stationery = लेखन सामग्री'],
+ ['Compliment / Complement','Good teamwork will ___ individual talent.','complement','compliment','Complement = पूरक होना; Compliment = प्रशंसा'],
+ ['Eminent / Imminent','An ___ economist chaired the monetary panel.','eminent','imminent','Eminent = प्रसिद्ध; Imminent = आसन्न / शीघ्र होने वाला'],
+ ['Discreet / Discrete','Please be ___ when discussing confidential data.','discreet','discrete','Discreet = सतर्क/विवेकी; Discrete = अलग-अलग'],
+ ['Elicit / Illicit','The survey aimed to ___ honest feedback from users.','elicit','illicit','Elicit = निकालना/प्राप्त करना; Illicit = अवैध'],
+ ['Prescribe / Proscribe','The law will ___ misleading loan advertisements.','proscribe','prescribe','Proscribe = प्रतिबंधित करना; Prescribe = निर्धारित करना'],
+ ['Allusion / Illusion','His speech made an ___ to a classical poem.','allusion','illusion','Allusion = अप्रत्यक्ष संकेत; Illusion = भ्रम'],
+ ['Council / Counsel','The advisory ___ met to review the draft budget.','council','counsel','Council = परिषद; Counsel = सलाह / वकील'],
+ ['Accept / Except','Everyone attended the meeting ___ the regional head.','except','accept','Accept = स्वीकार करना; Except = के अलावा'],
+ ['Adapt / Adopt','Firms must quickly ___ to digital payment trends.','adapt','adopt','Adapt = अनुकूल बनाना; Adopt = अपनाना / गोद लेना'],
+ ['Cite / Site','Always ___ official data in your report.','cite','site','Cite = उद्धृत करना; Site = स्थान'],
+ ['Loose / Lose','Do not ___ focus during the last five minutes.','lose','loose','Lose = खोना/हारना; Loose = ढीला'],
+ ['Ensure / Insure','Check the form twice to ___ accuracy.','ensure','insure','Ensure = सुनिश्चित करना; Insure = बीमा करना'],
+];
+const ZENG_PV=[
+ ['Call off','To cancel / रद्द करना','The outdoor event was called off due to heavy rain.'],
+ ['Put off','To postpone / टालना','Never put off today’s revision until tomorrow.'],
+ ['Look into','To investigate / जाँच करना','A special committee will look into the discrepancy.'],
+ ['Carry out','To execute or perform / पूरा करना','The team carried out the audit smoothly.'],
+ ['Break down','To stop working or fail / खराब हो जाना','The delivery van broke down on the highway.'],
+ ['Give up','To quit or surrender / हार मान लेना','Stay consistent and never give up on your target.'],
+ ['Come across','To find by chance / अचानक मिलना','I came across a great shortcut formula while revising.'],
+ ['Cut down on','To reduce consumption / कम करना','He decided to cut down on unnecessary screen time.'],
+ ['Do away with','To abolish or remove / समाप्त करना','Digital filing helped do away with bulky paperwork.'],
+ ['Fall through','To fail to happen / असफल हो जाना','The merger fell through after pricing disagreements.'],
+ ['Get over','To recover from / उबरना','It took her a week to get over the flu.'],
+ ['Look forward to','To await eagerly / उत्सुकता से प्रतीक्षा करना','We look forward to your feedback on the draft.'],
+ ['Run out of','To exhaust a supply / खत्म हो जाना','The printer ran out of ink mid-session.'],
+ ['Turn down','To reject an offer / अस्वीकार करना','She turned down the transfer to stay near her family.'],
+ ['Take over','To assume control / कार्यभार संभालना','The new director will take over next Monday.'],
+ ['Set up','To establish / स्थापित करना','They set up a rural helpline for farmers.'],
+ ['Bring up','To raise a topic / मुद्दा उठाना','He brought up the issue of exam dates in the meeting.'],
+ ['Keep up with','To stay at the same pace / बराबरी बनाए रखना','Read daily summaries to keep up with current events.'],
+];
+const ZENG={tab:'sp',mode:'quiz',q:null,ans:null,ok:0,tot:0};
+function zengMake(){
+ ZENG.ans=null;
+ if(ZENG.tab=='sp'){
+  const row=ZENG_SP[Math.floor(Math.random()*ZENG_SP.length)];
+  const opts=[row[0],...row[1]].sort(()=>Math.random()-.5);
+  ZENG.q={prompt:'Choose the CORRECTLY spelled word / सही स्पेलिंग चुनें:',opts,ci:opts.indexOf(row[0]),exp:`Correct: ${row[0]} — ${row[2]}`};
+ }else if(ZENG.tab=='cf'){
+  const row=ZENG_CF[Math.floor(Math.random()*ZENG_CF.length)];
+  const opts=[row[2],row[3]].sort(()=>Math.random()-.5);
+  ZENG.q={prompt:`Confusing Pair (${row[0]}):\n${row[1]}`,opts,ci:opts.indexOf(row[2]),exp:row[4]};
+ }else{
+  const idx=Math.floor(Math.random()*ZENG_PV.length),row=ZENG_PV[idx],pool=new Set([row[1]]);
+  while(pool.size<4)pool.add(ZENG_PV[Math.floor(Math.random()*ZENG_PV.length)][1]);
+  const opts=[...pool].sort(()=>Math.random()-.5);
+  ZENG.q={prompt:`Meaning of Phrasal Verb:\n“${row[0]}”`,opts,ci:opts.indexOf(row[1]),exp:`${row[0]} = ${row[1]}\nEx: ${row[2]}`};
+ }
+ zengDraw();
+}
+function zengTab(t){ZENG.tab=t;zengMake()}
+function zengMode(m){ZENG.mode=m;zengDraw()}
+function zengPick(i){if(ZENG.ans!==null||!ZENG.q)return;ZENG.ans=i;ZENG.tot++;if(i===ZENG.q.ci){ZENG.ok++;try{addGoal(1);xpAdd(2)}catch(e){}}zengDraw()}
+function zengDraw(){
+ const el=document.getElementById('zengW');if(!el)return;if(!ZENG.q)return zengMake();
+ const tabs=`<div class="chips"><a class="chip ${ZENG.tab=='sp'?'on':''}" onclick="zengTab('sp')">🔤 Spellings (${ZENG_SP.length})</a><a class="chip ${ZENG.tab=='cf'?'on':''}" onclick="zengTab('cf')">⚖️ Confusing Pairs (${ZENG_CF.length})</a><a class="chip ${ZENG.tab=='pv'?'on':''}" onclick="zengTab('pv')">🔗 Phrasal Verbs (${ZENG_PV.length})</a></div>`
+ +`<div class="chips"><a class="chip ${ZENG.mode=='quiz'?'on':''}" onclick="zengMode('quiz')">🎯 Quiz Mode</a><a class="chip ${ZENG.mode=='list'?'on':''}" onclick="zengMode('list')">📖 Revision List</a></div>`;
+ if(ZENG.mode=='list'){
+  let listHtml='';
+  if(ZENG.tab=='sp')listHtml=ZENG_SP.map(r=>`<div class="card" style="padding:10px 12px"><b>${esc(r[0])}</b> <span class="mu">— ${esc(r[2])}</span></div>`).join('');
+  else if(ZENG.tab=='cf')listHtml=ZENG_CF.map(r=>`<div class="card" style="padding:10px 12px"><b>${esc(r[0])}</b><div class="mu" style="font-size:12.5px;margin-top:3px">${esc(r[4])}</div></div>`).join('');
+  else listHtml=ZENG_PV.map(r=>`<div class="card" style="padding:10px 12px"><b>${esc(r[0])}</b> — <span style="color:var(--ac)">${esc(r[1])}</span><div class="mu" style="font-size:12px;margin-top:3px"><i>${esc(r[2])}</i></div></div>`).join('');
+  el.innerHTML=tabs+listHtml;return;
+ }
+ const q=ZENG.q;
+ el.innerHTML=tabs+`<p class="mu" style="font-size:12px">Score: <b>${ZENG.ok}/${ZENG.tot}</b></p>`
+ +`<div class="card"><div style="white-space:pre-line;font-size:15px;font-weight:700;line-height:1.5">${esc(q.prompt)}</div><div style="margin-top:12px;display:grid;gap:8px">`
+ +q.opts.map((o,i)=>{let bg='',bd='';if(ZENG.ans!==null){if(i===q.ci){bg='background:color-mix(in srgb,var(--okc) 18%,transparent);';bd='border-color:var(--okc);'}else if(i===ZENG.ans){bg='background:color-mix(in srgb,var(--bad) 18%,transparent);';bd='border-color:var(--bad);'}}return `<button class="s" style="text-align:left;padding:11px 12px;${bg}${bd}" onclick="zengPick(${i})"><b>${'ABCD'[i]}.</b> ${esc(o)}</button>`}).join('')
+ +`</div>${ZENG.ans!==null?`<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--card2);font-size:12.5px;white-space:pre-line"><b>${ZENG.ans===q.ci?'✅ Correct!':'❌ Incorrect'}</b>\n${esc(q.exp)}</div><div class="row" style="margin-top:10px"><button class="p" style="flex:1" onclick="zengMake()">Next / अगला →</button></div>`:''}</div>`;
+}
+async function zEngDrill(){setTimeout(zengDraw,0);return wrap(back+`<h2 class="pageTitle">🔤 Spellings, Confusing Pairs &amp; Phrasal Verbs</h2><div id="zengW"></div>`)}
+
+// --- 3. 84-DAY STUDY CONSISTENCY HEATMAP + SVG MOCK SCORE TREND GRAPH ---
+async function yHeatPro(){
+ const secs=J.get('studySecs',{}),qd=J.get('quizDone',{}),hist=J.get('history',[]);
+ const now=new Date(),cells=[];let active=0,totMin=0;
+ for(let i=83;i>=0;i--){
+  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i),k=dayKey(d);
+  const m=Math.round((secs[k]||0)/60)+(qd[k]?10:0);
+  if(m>0){active++;totMin+=m}
+  const lv=m>=90?4:m>=45?3:m>=15?2:m>0?1:0;
+  cells.push({k,m,lv});
+ }
+ const cols=['var(--card2)','#bbf7d0','#4ade80','#16a34a','#15803d'];
+ const grid=`<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:10px">${cells.map(c=>`<div title="${esc(c.k)}: ${c.m} min" style="aspect-ratio:1;border-radius:4px;background:${cols[c.lv]};border:1px solid var(--line)"></div>`).join('')}</div>`;
+ const pts=hist.filter(x=>x&&x.maxMarks>0).slice(0,12).reverse().map(x=>({t:String(x.title||'Test').slice(0,14),p:Math.max(0,Math.min(100,Math.round(x.marks/x.maxMarks*100)))}));
+ let chart='<p class="mu" style="font-size:12.5px">Mock Test ya Daily Quiz dene ke baad yahan aapka score growth graph dikhega.</p>';
+ if(pts.length>=2){
+  const W=320,H=140,pad=24,avg=Math.round(pts.reduce((a,x)=>a+x.p,0)/pts.length);
+  const xy=pts.map((pt,i)=>[pad+i*(W-2*pad)/(pts.length-1),H-pad-(pt.p/100)*(H-2*pad),pt]);
+  const line=xy.map(z=>z[0].toFixed(1)+','+z[1].toFixed(1)).join(' '),avgY=(H-pad-(avg/100)*(H-2*pad)).toFixed(1);
+  chart=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;margin-top:8px">`
+   +`<line x1="${pad}" y1="${avgY}" x2="${W-pad}" y2="${avgY}" stroke="var(--gold)" stroke-dasharray="4 3" stroke-width="1.5"/>`
+   +`<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" stroke-linejoin="round" points="${line}"/>`
+   +xy.map(z=>`<circle cx="${z[0].toFixed(1)}" cy="${z[1].toFixed(1)}" r="4" fill="var(--ac)"/><text x="${z[0].toFixed(1)}" y="${Math.max(11,z[1]-7).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--tx)">${z[2].p}%</text>`).join('')
+   +`</svg><p class="mu" style="font-size:11.5px;margin:4px 0 0">Last ${pts.length} tests · Average: <b>${avg}%</b> (yellow dashed line)</p>`;
+ }
+ return wrap(back+`<h2 class="pageTitle">🟩 Study Heatmap &amp; Score Trend</h2>`
+  +`<div class="card"><b>📅 Last 84 Days Consistency (12 Weeks)</b><div class="mu" style="font-size:12px;margin-top:3px">Active days: <b>${active}/84</b> · Logged study: <b>${(totMin/60).toFixed(1)} hrs</b></div>${grid}<div class="row" style="justify-content:flex-end;gap:4px;margin-top:8px;font-size:10.5px"><span class="mu">Less</span>${cols.map(c=>`<span style="width:11px;height:11px;border-radius:3px;background:${c};border:1px solid var(--line);display:inline-block"></span>`).join('')}<span class="mu">More</span></div></div>`
+  +`<div class="card"><b>📈 Mock Score Trend (%)</b>${chart}</div>`);
+}
+
+// --- 4. MULTI-EXAM COUNTDOWN TRACKER + PERSONAL CHECKLIST ---
+const zExAll=()=>J.get('multiExams',[]);
+function zExPreset(nm){const e=document.getElementById('zexN');if(e){e.value=nm;e.focus()}}
+function zExAdd(){
+ const n=($v('zexN')||'').trim().slice(0,45),dt=($v('zexD')||'').trim(),hr=Math.max(1,Math.min(16,+($v('zexH')||4)||4));
+ if(!n||!dt)return toast('Exam name aur date dono bharein');
+ const L=zExAll();L.push({id:'ex_'+Date.now(),name:n,date:dt,hrs:hr,tasks:[{t:'Syllabus & PYQ pattern check',d:false},{t:'10 Full Mock Tests target',d:false},{t:'Current Affairs last 6 months revision',d:false}]});
+ J.set('multiExams',L.slice(0,15));route();
+}
+function zExDel(id){if(!confirm('Remove this exam?'))return;J.set('multiExams',zExAll().filter(x=>x.id!=id));route()}
+function zExTog(id,ti){const L=zExAll(),ex=L.find(x=>x.id==id);if(ex&&ex.tasks&&ex.tasks[ti]){ex.tasks[ti].d=!ex.tasks[ti].d;J.set('multiExams',L);route()}}
+function zExAddTask(id){const t=prompt('Add checklist task / टास्क लिखें:');if(!t||!t.trim())return;const L=zExAll(),ex=L.find(x=>x.id==id);if(ex){ex.tasks=ex.tasks||[];ex.tasks.push({t:t.trim().slice(0,70),d:false});J.set('multiExams',L);route()}}
+async function zMultiExams(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const L=zExAll().slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const presets=['IBPS PO','SBI Clerk','SSC CGL','UPSSSC','RRB NTPC'];
+ const cards=L.map(ex=>{
+  const dt=new Date(ex.date+'T00:00:00'),diff=isNaN(dt)?null:Math.ceil((dt-today)/864e5);
+  const badge=diff===null?'':diff>0?`⏳ ${diff} days left`:diff===0?'🔥 Exam Today!':`✅ ${Math.abs(diff)}d ago`;
+  const ts=ex.tasks||[],dn=ts.filter(x=>x.d).length,pct=ts.length?Math.round(dn/ts.length*100):0;
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin:0"><b>🎯 ${esc(ex.name)}</b><span style="font-size:12px;font-weight:700;color:var(--ac)">${badge}</span></div>`
+   +`<div class="mu" style="font-size:12px;margin-top:3px">📅 ${esc(ex.date)} · Target: ${ex.hrs||4} hrs/day · Checklist: ${dn}/${ts.length} (${pct}%)</div>`
+   +`<div class="bar"><i style="width:${pct}%"></i></div>`
+   +ts.map((tk,i)=>`<div class="row" style="justify-content:flex-start;gap:8px;margin:4px 0;font-size:13px;cursor:pointer" onclick="zExTog('${esc(ex.id)}',${i})"><span>${tk.d?'✅':'⬜'}</span><span style="${tk.d?'text-decoration:line-through;opacity:.6':''}">${esc(tk.t)}</span></div>`).join('')
+   +`<div class="row" style="margin-top:8px"><button class="s" onclick="zExAddTask('${esc(ex.id)}')">+ Task</button><button class="s" onclick="zExDel('${esc(ex.id)}')">🗑️ Delete</button></div></div>`;
+ }).join('');
+ return wrap(back+`<h2 class="pageTitle">🎯 Multi-Exam Countdown Tracker</h2>`
+  +`<div class="card"><b>Add Target Exam / नया एग्ज़ाम जोड़ें</b><div class="chips" style="margin:6px 0">${presets.map(p=>`<a class="chip" onclick="zExPreset('${p}')">${p}</a>`).join('')}</div>`
+  +`<input id="zexN" maxlength="45" placeholder="Exam name (e.g. IBPS PO Prelims)"><div class="row"><input id="zexD" type="date" style="flex:1;margin:0"><input id="zexH" type="number" min="1" max="16" value="4" placeholder="Hrs/day" style="width:92px;margin:0"></div><div class="row" style="margin-top:8px"><button class="p" onclick="zExAdd()">+ Add Countdown</button></div></div>`
+  +(cards||'<p class="mu" style="text-align:center;margin:20px 0">Abhi koi exam add nahi hai. Upar se apna target exam jodein.</p>'));
+}
+
+// --- 5. HANDS-FREE AUDIO REVISION (Web Speech API) ---
+const ZAUD={src:'wod',i:0,play:false,rate:1,auto:true,list:[]};
+function zAudBuild(){
+ if(ZAUD.src=='wod'){
+  const n=new Date(),arr=[];
+  for(let k=0;k<10;k++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-k),W=gyWord(d);arr.push({t:W.word,sub:W.hi,txt:`${W.word}. ${W.en}. ${W.syn&&W.syn.length?'Synonyms: '+W.syn.join(', ')+'. ':''}Example: ${W.example}`})}
+  return arr;
+ }
+ if(ZAUD.src=='notes'){
+  const L=notesSorted();
+  return L.length?L.map(n=>({t:n.title||'Note',sub:String(n.body||'').slice(0,60),txt:`${n.title||''}. ${n.body||''}`})):[{t:'No Saved Notes',sub:'Pehle My Notes mein note save karein',txt:'You have no saved notes yet.'}];
+ }
+ return ZENG_PV.slice(0,15).map(r=>({t:r[0],sub:r[1],txt:`${r[0]}. Means ${r[1].split('/')[0]}. Example: ${r[2]}`}));
+}
+function zAudStop(){ZAUD.play=false;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}zAudDraw()}
+function zAudSpeak(){
+ if(!window.speechSynthesis)return toast('Audio voice is browser mein supported nahi hai.');
+ ZAUD.list=zAudBuild();if(!ZAUD.list.length)return;
+ ZAUD.i=((ZAUD.i%ZAUD.list.length)+ZAUD.list.length)%ZAUD.list.length;
+ const cur=ZAUD.list[ZAUD.i];
+ try{speechSynthesis.cancel()}catch(e){}
+ const u=new SpeechSynthesisUtterance(cur.txt);u.lang='en-IN';u.rate=ZAUD.rate;
+ u.onend=()=>{if(ZAUD.play&&ZAUD.auto){ZAUD.i=(ZAUD.i+1)%ZAUD.list.length;zAudSpeak()}else{ZAUD.play=false;zAudDraw()}};
+ u.onerror=()=>{ZAUD.play=false;zAudDraw()};
+ ZAUD.play=true;speechSynthesis.speak(u);zAudDraw();
+}
+function zAudToggle(){if(ZAUD.play)zAudStop();else zAudSpeak()}
+function zAudStep(d){ZAUD.list=zAudBuild();if(!ZAUD.list.length)return;ZAUD.i=((ZAUD.i+d)%ZAUD.list.length+ZAUD.list.length)%ZAUD.list.length;if(ZAUD.play)zAudSpeak();else zAudDraw()}
+function zAudSrc(s){zAudStop();ZAUD.src=s;ZAUD.i=0;zAudDraw()}
+function zAudRate(r){ZAUD.rate=r;if(ZAUD.play)zAudSpeak();else zAudDraw()}
+function zWodSpeak(){
+ if(!window.speechSynthesis)return toast('Audio voice is browser mein supported nahi hai.');
+ const W=gyWord(new Date());try{speechSynthesis.cancel()}catch(e){}
+ const u=new SpeechSynthesisUtterance(`${W.word}. ${W.en}. ${W.syn&&W.syn.length?'Synonyms: '+W.syn.join(', ')+'. ':''}Example: ${W.example}`);u.lang='en-IN';u.rate=0.95;speechSynthesis.speak(u);toast('🔊 Reading Word of the Day…');
+}
+function zAudDraw(){
+ const el=document.getElementById('zaudW');if(!el)return;
+ ZAUD.list=zAudBuild();const cur=ZAUD.list[ZAUD.i]||ZAUD.list[0];
+ el.innerHTML=`<div class="chips"><a class="chip ${ZAUD.src=='wod'?'on':''}" onclick="zAudSrc('wod')">📖 Last 10 Words</a><a class="chip ${ZAUD.src=='pv'?'on':''}" onclick="zAudSrc('pv')">🔗 Phrasal Verbs</a><a class="chip ${ZAUD.src=='notes'?'on':''}" onclick="zAudSrc('notes')">📝 My Notes</a></div>`
+ +`<div class="card" style="text-align:center"><div class="mu" style="font-size:11.5px">${ZAUD.i+1} / ${ZAUD.list.length}</div><div style="font-size:21px;font-weight:800;color:var(--ac);margin:6px 0">${esc(cur.t)}</div><div class="mu" style="font-size:13px">${esc(cur.sub)}</div><p style="font-size:13px;background:var(--card2);padding:10px;border-radius:10px;margin:10px 0">${esc(cur.txt)}</p>`
+ +`<div class="row" style="justify-content:center;gap:10px"><button class="s" onclick="zAudStep(-1)">⏮ Prev</button><button class="p" onclick="zAudToggle()">${ZAUD.play?'⏸ Pause':'▶️ Play Audio'}</button><button class="s" onclick="zAudStep(1)">Next ⏭</button></div>`
+ +`<div class="chips" style="justify-content:center;margin-top:10px">${[0.8,1,1.2].map(r=>`<a class="chip ${ZAUD.rate==r?'on':''}" onclick="zAudRate(${r})">${r}x</a>`).join('')}<a class="chip ${ZAUD.auto?'on':''}" onclick="ZAUD.auto=!ZAUD.auto;zAudDraw()">🔁 Auto-Next</a></div></div>`;
+}
+window.addEventListener('hashchange',()=>{if(ZAUD.play&&!location.hash.startsWith('#/audio'))zAudStop()});
+async function zAudioRev(){setTimeout(zAudDraw,0);return wrap(back+`<h2 class="pageTitle">🔊 Hands-Free Audio Revision</h2><div id="zaudW"></div><p class="mu" style="font-size:11.5px">Walk ya travel karte waqt bina screen dekhe revise karein (Browser Web Speech API).</p>`)}
+
+// --- 6. PDF PAGE BOOKMARK & QUICK MARGIN NOTES ---
+const zPmAll=()=>J.get('pdfMarks',[]);
+function zPmOpen(isDl){
+ const title=isDl?(document.getElementById('dlvt')?.textContent||'Downloaded PDF'):((window.CUR_PDF&&window.CUR_PDF.title)||'PDF');
+ const hash=location.hash||'';window._zpmCur={title,hash};
+ const old=document.getElementById('zpmov');if(old)old.remove();
+ const ex=zPmAll().find(x=>x.title===title);
+ const o=document.createElement('div');o.className='ysx-ov';o.id='zpmov';o.onclick=e=>{if(e.target===o)o.remove()};
+ o.innerHTML=`<div class="ysx-md"><h3 style="margin:0 0 6px">🔖 Save PDF Page Bookmark</h3><p class="mu" style="font-size:12px;margin:0 0 10px">${esc(title)}</p>`
+  +`<input id="zpmP" type="number" min="1" max="9999" placeholder="Page number (e.g. 14)" value="${ex?esc(ex.page):''}">`
+  +`<textarea id="zpmN" rows="3" maxlength="250" placeholder="Quick note (e.g. Important Polity Articles)">${ex?esc(ex.note):''}</textarea>`
+  +`<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="s" onclick="document.getElementById('zpmov').remove()">Cancel</button><button class="p" onclick="zPmSave()">Save Bookmark</button></div></div>`;
+ document.body.appendChild(o);
+}
+function zPmSave(){const {title,hash}=window._zpmCur||{title:'PDF',hash:''};
+ const pg=($v('zpmP')||'').trim(),nt=($v('zpmN')||'').trim();
+ if(!pg&&!nt)return toast('Page number ya note likhein');
+ const L=zPmAll().filter(x=>x.title!==title);
+ L.unshift({id:'pm_'+Date.now(),title,hash,page:pg||'—',note:nt,at:Date.now()});
+ J.set('pdfMarks',L.slice(0,100));
+ const o=document.getElementById('zpmov');if(o)o.remove();
+ toast('🔖 PDF Bookmark saved!');
+}
+function zPmDel(id){J.set('pdfMarks',zPmAll().filter(x=>x.id!=id));route()}
+async function zPdfMarks(){
+ const L=zPmAll();
+ return wrap(back+`<h2 class="pageTitle">🔖 PDF Page Bookmarks</h2>`
+  +(L.length?L.map(x=>`<div class="card"><div class="row" style="justify-content:space-between;margin:0"><b>📄 ${esc(x.title)}</b><span style="color:var(--ac);font-weight:700;font-size:12px">Page ${esc(x.page)}</span></div>${x.note?`<div style="font-size:13px;margin-top:5px">${esc(x.note)}</div>`:''}<div class="row" style="margin-top:8px">${x.hash?`<a class="s" href="${esc(x.hash)}" style="text-decoration:none;padding:6px 10px">Open PDF →</a>`:''}<button class="s" onclick="zPmDel('${esc(x.id)}')">🗑️ Delete</button></div></div>`).join('')
+  :'<div class="card">Abhi koi PDF page bookmark save nahi hai. Kisi bhi PDF ko khol kar upar <b>🔖</b> icon par tap karein.</div>'));
+}
+
+// --- 7. SHAREABLE DAILY STUDY CARD (HTML5 CANVAS PNG) ---
+const ZSC={th:0};
+const ZSC_THEMES=[
+ {name:'Royal Navy',bg1:'#000066',bg2:'#1a2b88',ac:'#ffe066',tx:'#ffffff',sub:'#cbd5ff'},
+ {name:'Emerald Night',bg1:'#064e3b',bg2:'#0f766e',ac:'#6ee7b7',tx:'#ffffff',sub:'#ccfbf1'},
+ {name:'Sunset Gold',bg1:'#451a03',bg2:'#9a3412',ac:'#fde047',tx:'#ffffff',sub:'#ffedd5'}
+];
+function zScDraw(){
+ const cv=document.getElementById('zscC');if(!cv)return;
+ const ctx=cv.getContext('2d'),th=ZSC_THEMES[ZSC.th]||ZSC_THEMES[0];
+ const W=cv.width,H=cv.height,g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const nm=J.get('stuName','Student')||'Student',xp=xpInfo(),sk=touchStreak(),mins=Math.round(((J.get('studySecs',{}))[dayKey()]||0)/60),gd=goalToday(),gv=goalVal();
+ const hist=J.get('history',[]),sc=hist.reduce((a,x)=>a+(x.correct||0),0),sw=hist.reduce((a,x)=>a+(x.wrong||0),0),acc=(sc+sw)?Math.round(sc*100/(sc+sw)):0;
+ const dt=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(48,48,W-96,H-96);
+ ctx.fillStyle=th.ac;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText('YASH STUDY HUB',90,130);
+ ctx.fillStyle=th.sub;ctx.font='24px system-ui,sans-serif';ctx.fillText('Daily Study Progress Card · '+dt,90,170);
+ ctx.fillStyle=th.tx;ctx.font='bold 46px system-ui,sans-serif';ctx.fillText(nm,90,255);
+ ctx.fillStyle=th.ac;ctx.font='bold 26px system-ui,sans-serif';ctx.fillText(`Level ${xp.level} · ${xp.title.split(' / ')[0]} (${xp.total} XP)`,90,300);
+ const boxes=[['🔥 Study Streak',sk.days+' Days'],['⏱️ Studied Today',mins+' min'],['🎯 Daily Goal',gd+' / '+gv+' Qs'],['📊 Accuracy',acc+'%']];
+ boxes.forEach((b,i)=>{
+  const col=i%2,row=Math.floor(i/2),x=90+col*460,y=360+row*220;
+  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x,y,420,180);
+  ctx.fillStyle=th.sub;ctx.font='26px system-ui,sans-serif';ctx.fillText(b[0],x+28,y+64);
+  ctx.fillStyle=th.tx;ctx.font='bold 48px system-ui,sans-serif';ctx.fillText(b[1],x+28,y+136);
+ });
+ ctx.fillStyle=th.sub;ctx.font='24px system-ui,sans-serif';ctx.fillText('Consistency beats intensity. Keep going! 💪',90,H-110);
+}
+function zScTheme(i){ZSC.th=i;zScDraw();document.querySelectorAll('.zsc-ch').forEach((e,k)=>e.classList.toggle('on',k===i))}
+function zScDownload(){
+ const cv=document.getElementById('zscC');if(!cv)return;
+ const a=document.createElement('a');a.download='study-card-'+dayKey()+'.png';a.href=cv.toDataURL('image/png');a.click();toast('🖼️ Study Card PNG downloaded!');
+}
+function zScShare(){
+ const cv=document.getElementById('zscC');if(!cv)return;
+ cv.toBlob(async b=>{
+  try{if(b&&navigator.share&&navigator.canShare){const f=new File([b],'study-card.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Daily Study Card'});return}}}catch(e){}
+  zScDownload();
+ },'image/png');
+}
+async function zStudyCard(){
+ setTimeout(zScDraw,0);
+ return wrap(back+`<h2 class="pageTitle">🖼️ Shareable Daily Study Card</h2>`
+  +`<div class="chips">${ZSC_THEMES.map((t,i)=>`<a class="chip zsc-ch ${i===ZSC.th?'on':''}" onclick="zScTheme(${i})">${esc(t.name)}</a>`).join('')}</div>`
+  +`<div class="card" style="padding:10px;text-align:center"><canvas id="zscC" width="1080" height="1000" style="width:100%;max-width:380px;border-radius:14px;display:block;margin:auto"></canvas>`
+  +`<div class="row" style="justify-content:center;margin-top:12px"><button class="p" onclick="zScDownload()">⬇️ Download PNG</button><button class="s" onclick="zScShare()">📤 Share Card</button></div></div>`);
+}
+// ===== END YSH ZERO-DB 7 FEATURES =====
+
+const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
 async revmock(){const tp=window.RMK;if(!tp||!tp.items.length)return wrap(back+'<p class="mu">Open <a href="#/revision">Smart Revision</a> to start.</p>');const Q=tp.items,t={title:'Revision Mock: '+tp.name,questions:Q,durationMinutes:Q.length<5?5:Q.length,marksPerQuestion:1,negativeMarks:0,subject:tp.name};
  window.T={t,Q,id:'',start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi',rev:true};return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
 async notes(){const L=notesSorted();return wrap(back+`<h2 class="pageTitle">My Notes / मेरे नोट्स</h2><div class="row"><input id="nq" placeholder="Search notes / नोट्स खोजें" oninput="notesFilter(this.value)" style="flex:1;min-width:160px;margin:0"><a class="btnlink" href="#/note/new" style="margin:0">+ New note</a></div>`+(L.length?'<div id="nl">'+L.map(noteCard).join('')+'</div>':'<div class="card">No notes yet. Tap “New note”.<br><span class="mu">अभी कोई नोट नहीं। “New note” दबाएँ।</span></div>')+`<p class="mu">Notes are saved on this browser (max 200). / नोट्स इसी ब्राउज़र में सेव होते हैं (अधिकतम 200)।</p>`)},
@@ -1597,11 +1949,11 @@ async pdf(l,t,ext=true){const u=decodeURIComponent(l).trim(),ti=decodeURICompone
  const src=id?`https://drive.google.com/file/d/${id}/preview`:'https://docs.google.com/gview?embedded=1&url='+encodeURIComponent(u),dl=id?`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`:u;
  let fn=(ti.replace(/[\\/:*?"<>|]/g,'_').trim()||'Yash Study Hub PDF');if(!/\.pdf$/i.test(fn))fn+='.pdf';
  window.CUR_PDF={url:u,dl,src,title:ti,paid:!ext};window.pdfLoaded=false;clearTimeout(window.pdfT);window.pdfT=setTimeout(()=>{const e=document.getElementById('pdfer');if(e&&!window.pdfLoaded){e.hidden=false;const b=document.getElementById('pdfpg');if(b)b.hidden=true}},20000);
- return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b>${esc(ti)}</b><a id="pdfdlb" title="Download in Web / वेब में डाउनलोड करें" onclick="dlSaveCurrent(this)"><span class="material-icons">download</span></a><a title="Reload" onclick="pdfReload()"><span class="material-icons">refresh</span></a></div>
+ return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b>${esc(ti)}</b><a id="pdfdlb" title="Download in Web / वेब में डाउनलोड करें" onclick="dlSaveCurrent(this)"><span class="material-icons">download</span></a><a title="Bookmark page / पेज बुकमार्क करें" onclick="zPmOpen(false)"><span class="material-icons">bookmark_add</span></a><a title="Reload" onclick="pdfReload()"><span class="material-icons">refresh</span></a></div>
  <div class="pdfbox"><div id="pdfpg" class="pdfpg"></div><iframe id="pdfv" class="pdf" ${ext?'':'sandbox="allow-scripts allow-same-origin allow-forms"'} src="${esc(src)}" onload="pdfOk()"></iframe>${ext?'':'<div class="pdfblk"></div>'}<div id="pdfer" class="pdfer" hidden><span class="material-icons" style="font-size:40px;opacity:.5">picture_as_pdf</span><span>Could not load this PDF. Check your internet connection and try again.<br>PDF लोड नहीं हो सका। इंटरनेट जाँचकर फिर कोशिश करें।</span><button class="p" onclick="pdfReload()">Try again</button></div></div>`)},
 async pdfb(l,t){return this.pdf(l,t,false)},
 async downloads(){return wrap(back+`<h2 class="pageTitle">Downloads / मेरे डाउनलोड्स</h2><input id="dlq" type="search" placeholder="Search downloaded PDFs / डाउनलोड की गई PDF खोजें" oninput="dlFilter(this.value)" style="margin:6px 0 8px"><div id="dll"><p class="mu">Loading…</p></div><p class="mu" style="font-size:11.5px;margin-top:14px">Ye PDFs sirf is Web ke Downloads section mein save rehti hain (phone storage mein save nahi hoti). Browser data clear karne par ye hat sakti hain.<br>ये PDFs केवल वेब के Downloads सेक्शन में सेव रहती हैं (फ़ोन स्टोरेज में नहीं)।</p>`)},
-async dlview(id){return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b id="dlvt">PDF</b><a id="dlvz1" title="Zoom out" style="display:none" onclick="dlZoom(-0.25)"><span class="material-icons">zoom_out</span></a><a id="dlvz2" title="Zoom in" style="display:none" onclick="dlZoom(0.25)"><span class="material-icons">zoom_in</span></a></div><div id="dlvb"><p class="mu" style="padding:16px;text-align:center">Loading PDF… / PDF लोड हो रही है…</p></div>`)},
+async dlview(id){return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b id="dlvt">PDF</b><a title="Bookmark page / पेज बुकमार्क करें" onclick="zPmOpen(true)"><span class="material-icons">bookmark_add</span></a><a id="dlvz1" title="Zoom out" style="display:none" onclick="dlZoom(-0.25)"><span class="material-icons">zoom_out</span></a><a id="dlvz2" title="Zoom in" style="display:none" onclick="dlZoom(0.25)"><span class="material-icons">zoom_in</span></a></div><div id="dlvb"><p class="mu" style="padding:16px;text-align:center">Loading PDF… / PDF लोड हो रही है…</p></div>`)},
 async batches(){const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).sort(ord),g=await bgranted(bs);
  const row=b=>{const on=g.has(b.id);return `<a class="card cr${on?' bgr':''}" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b><br><small class="mu">${esc(bsub(b))}</small></span>${on?'<span class="unl">✅ Unlocked</span>':'<b class="pr">₹'+esc(b.price)+'</b>'}</a>`};
  return wrap(`<h2 class="pageTitle">Paid Batches</h2>`+(bs.length?[...bs.filter(b=>g.has(b.id)),...bs.filter(b=>!g.has(b.id))].map(row).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No batch found</p>'))},
@@ -2366,7 +2718,7 @@ const gySp=w=>w.pos=='OWS'||w.pos=='idiom',gyKind=w=>w.pos=='OWS'?'One Word Subs
 const gyFact=d=>GYMIX[((gyIdx(d)%GYMIX.length)+GYMIX.length)%GYMIX.length];
 const gySA=(l,a,c)=>a.length?`<div style="font-size:12.5px;margin-top:4px"><b style="color:${c}">${l}: </b><span class="mu">${a.map(esc).join(', ')}</span></div>`:'';
 function gyanCard(){const d=new Date(),W=gyWord(d),F=gyFact(d),tg=GYTOP[F.topic]||'';
- return `<div class="card gyan"><div class="row" style="margin:0;justify-content:space-between"><b>📖 Word of the Day / आज का शब्द</b><span><a class="material-icons" style="padding:6px;cursor:pointer;color:var(--tx70)" onclick="gyPast()" title="Last 7 days">history</a><a class="material-icons" style="padding:6px;cursor:pointer;color:var(--tx70)" onclick="gyShare()" title="Share">share</a></span></div>
+ return `<div class="card gyan"><div class="row" style="margin:0;justify-content:space-between"><b>📖 Word of the Day / आज का शब्द</b><span><a class="material-icons" style="padding:6px;cursor:pointer;color:var(--tx70)" onclick="gyPast()" title="Last 7 days">history</a><a class="material-icons" style="padding:6px;cursor:pointer;color:var(--tx70)" onclick="gyShare()" title="Share">share</a><a class="material-icons" style="padding:6px;cursor:pointer;color:var(--tx70)" onclick="zWodSpeak()" title="Listen">volume_up</a></span></div>
  <div style="background:var(--card2);border-radius:12px;padding:12px;margin-top:8px">${gyBadge(W)}<div><span class="gw" style="font-size:22px">${esc(W.word)}</span>${gySp(W)?'':` <i class="mu" style="font-size:12.5px">${esc(W.pos)}</i>`}</div><div><b>${esc(W.hi)}</b></div><div class="mu">${esc(W.pos=='OWS'?'One word for: '+W.en:W.en)}</div>${gySA('Synonyms',W.syn,'var(--okc)')}${gySA('Antonyms',W.ant,'var(--bad)')}<div class="mu" style="margin-top:6px;font-size:12.5px"><i>“${esc(W.example)}”</i></div></div>
  <div style="margin-top:10px"><b style="font-size:13px">💡 Did you know? / क्या आप जानते हैं?</b></div>${tg?`<div style="color:var(--ac);font-size:11.5px;font-weight:600">${tg}</div>`:''}<p style="margin:4px 0 2px;font-size:13px">${esc(F.en)}</p><p class="mu" style="margin:2px 0;font-size:13px">${esc(F.hi)}</p></div>`}
 function gyShare(){const d=new Date(),W=gyWord(d),F=gyFact(d),ti=W.pos=='OWS'?'One Word Substitution: '+W.word:W.pos=='idiom'?'Idiom: '+W.word:'Word of the Day: '+W.word,
