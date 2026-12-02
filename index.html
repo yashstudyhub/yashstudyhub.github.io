@@ -1243,8 +1243,9 @@ const YRF=[85,100,115,130,150];
 function yReadApply(){const h=document.documentElement,f=J.get('readFont',100),m=J.get('readMode','normal');h.style.setProperty('--yz',f/100);if(m=='normal')h.removeAttribute('data-read');else h.setAttribute('data-read',m)}
 function yReadFont(d){const f=J.get('readFont',100);J.set('readFont',d===0?100:YRF[Math.max(0,Math.min(YRF.length-1,YRF.indexOf(f)+d))]);yReadApply();route()}
 function yReadMode(m){J.set('readMode',m);yReadApply();route()}
+function y3dBlinkCard(){const m=J.get('blinkMode','multi'),b=(k,l)=>`<button class="${m==k?'p':'s'}" style="margin:3px" onclick="y3dSetBlink('${k}')">${l}</button>`;return `<div class="card"><b>✨ 3D Tap Blink Color</b><div class="row" style="margin:8px 0;flex-wrap:wrap">${b('multi','🌈 Multi-Color')}${b('gold','⚡ Gold')}${b('cyan','💎 Cyan Neon')}${b('off','Off')}</div><p class="mu" style="font-size:12px">Kisi bhi Grid, Card ya Bottom Nav par fast tap karne par instant color blink style chunein (default: Multi-Color).</p></div>`}
 async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','normal'),i=YRF.indexOf(f),chip=(k,e,n)=>`<button class="${m==k?'p':'s'}" style="margin:3px" onclick="yReadMode('${k}')">${e} ${n}</button>`;
- return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Mock test ke sawal aur options par bhi lagta hai. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: kagaz jaisa halka peela, aankhon par aaram. <b>Night</b>: kam roshni mein, neeli roshni kam wala garam dark mode. Normal mein upar wala Dark/Light theme chalta hai.</p></div>`)}
+ return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Mock test ke sawal aur options par bhi lagta hai. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: kagaz jaisa halka peela, aankhon par aaram. <b>Night</b>: kam roshni mein, neeli roshni kam wala garam dark mode. Normal mein upar wala Dark/Light theme chalta hai.</p></div>`+y3dBlinkCard())}
 // ===== END YSH PLUS 3 =====
 
 const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
@@ -1911,11 +1912,29 @@ async function zStudyCard(){
  window.addEventListener('scroll',reset,{passive:true});
  window.addEventListener('hashchange',reset);
 
- // Instant 0ms fast-tap color-blink on Grids, Cards, Tools, Chips & Bottom/Side Nav (excludes live Mock Test)
+ // Instant 0ms fast-tap 3D color-blink: supports Gold, Cyan Neon, Multi-Color & Off (saved in localStorage)
+ const _Y3D_PAL={
+  gold:{bg:'#fff099',dbg:'#3b3410',ring:'#f4b400',glow:'rgba(244,180,0,.55)'},
+  cyan:{bg:'#ccf7ff',dbg:'#0e3d56',ring:'#00b4d8',glow:'rgba(0,180,216,.55)'},
+  emerald:{bg:'#ccfbe1',dbg:'#0c4232',ring:'#10b981',glow:'rgba(16,185,129,.55)'},
+  violet:{bg:'#ede9fe',dbg:'#311d6b',ring:'#8b5cf6',glow:'rgba(139,92,246,.55)'}
+ };
+ const _Y3D_MULTI=['gold','cyan','emerald','violet'];
+ let _y3dMi=0;
+ const _y3dApplyPal=k=>{
+  const p=_Y3D_PAL[k]||_Y3D_PAL.gold,dark=document.documentElement.getAttribute('data-theme')==='dark',r=document.documentElement.style;
+  r.setProperty('--y3d-bbg',dark?p.dbg:p.bg);
+  r.setProperty('--y3d-bring',p.ring);
+  r.setProperty('--y3d-bglow',p.glow);
+ };
+ window.y3dBlinkMode=()=>J.get('blinkMode','multi');
+ window.y3dSetBlink=m=>{J.set('blinkMode',m);if(m==='gold'||m==='cyan')_y3dApplyPal(m);toast('Tap Blink: '+(m==='gold'?'⚡ Gold':m==='cyan'?'💎 Cyan Neon':m==='multi'?'🌈 Multi-Color':'Off'));route()};
  document.addEventListener('pointerdown',e=>{
   if(document.body.classList.contains('intest'))return;
+  const m=J.get('blinkMode','multi');if(m==='off')return;
   const el=e.target&&e.target.closest?e.target.closest('.tile,a.card,.stool,.chip,nav.bn a,aside.side a'):null;
   if(!el)return;
+  _y3dApplyPal(m==='multi'?_Y3D_MULTI[(_y3dMi++)%_Y3D_MULTI.length]:m);
   el.classList.remove('y3d-tap-blink');
   void el.offsetWidth;
   el.classList.add('y3d-tap-blink');
