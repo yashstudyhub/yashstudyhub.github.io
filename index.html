@@ -476,6 +476,17 @@ nav.bn a:active{transform:translateY(1px)!important;box-shadow:0 1px 0 rgba(0,0,
 /* Keep Mock Tests & Reduced Motion completely flat & distraction-free */
 body.intest .card,#mtest.live .card{box-shadow:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.topbar img{animation:none!important}.xpc,.card.gyan,.tile,.stool,nav.bn a{transition:none!important;transform:none!important}}
+
+/* 5. Instant 0ms 3D Fast-Tap Color-Change Blink (Light + Dark adaptive, Zero neighbor glitch) */
+:root{--y3d-bbg:#fff099;--y3d-bring:#f4b400;--y3d-bglow:rgba(244,180,0,.52)}
+:root[data-theme=dark]{--y3d-bbg:#3b3410;--y3d-bring:#ffe066;--y3d-bglow:rgba(255,224,102,.52)}
+.y3d-tap-blink{animation:y3dTapBlink .21s cubic-bezier(.2,.8,.3,1) both}
+.tile.y3d-tap-blink{transform:translateY(3.5px)!important;box-shadow:0 1px 0 #d4b233,0 0 18px var(--y3d-bglow)!important;border-color:var(--y3d-bring)!important}
+:root[data-theme=dark] .tile.y3d-tap-blink{box-shadow:0 1px 0 #6e5910,0 0 18px var(--y3d-bglow)!important}
+a.card.y3d-tap-blink,.stool.y3d-tap-blink,.chip.y3d-tap-blink{transform:translateY(2px)!important;box-shadow:0 1px 0 rgba(16,28,90,.08),0 0 16px var(--y3d-bglow)!important;border-color:var(--y3d-bring)!important}
+nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!important;box-shadow:0 0 16px var(--y3d-bglow)!important;color:#fff!important}
+@keyframes y3dTapBlink{0%{background:var(--y3d-bbg);filter:brightness(1.1)}55%{background:var(--y3d-bbg);filter:brightness(1.05)}100%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.y3d-tap-blink{animation:none!important}}
 /* ===== END YSH 3D UI SYSTEM ===== */
 
 </style><style id="yread">
@@ -1899,6 +1910,18 @@ async function zStudyCard(){
  document.addEventListener('pointerleave',reset,{passive:true});
  window.addEventListener('scroll',reset,{passive:true});
  window.addEventListener('hashchange',reset);
+
+ // Instant 0ms fast-tap color-blink on Grids, Cards, Tools, Chips & Bottom/Side Nav (excludes live Mock Test)
+ document.addEventListener('pointerdown',e=>{
+  if(document.body.classList.contains('intest'))return;
+  const el=e.target&&e.target.closest?e.target.closest('.tile,a.card,.stool,.chip,nav.bn a,aside.side a'):null;
+  if(!el)return;
+  el.classList.remove('y3d-tap-blink');
+  void el.offsetWidth;
+  el.classList.add('y3d-tap-blink');
+  clearTimeout(el._ybt);
+  el._ybt=setTimeout(()=>el.classList.remove('y3d-tap-blink'),220);
+ },{passive:true});
 })();
 // ===== END YSH 3D TILT CONTROLLER =====
 
