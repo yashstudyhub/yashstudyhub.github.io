@@ -1255,7 +1255,7 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
  return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Mock test ke sawal aur options par bhi lagta hai. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: kagaz jaisa halka peela, aankhon par aaram. <b>Night</b>: kam roshni mein, neeli roshni kam wala garam dark mode. Normal mein upar wala Dark/Light theme chalta hai.</p></div>`+y3dBlinkCard())}
 // ===== END YSH PLUS 3 =====
 
-const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
+const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['idcard','🪪','Digital Aspirant ID Card','Apna official Yash Study Hub Aspirant ID Card share karein'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Typing Test…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width:100%"><a class="card" href="#/mistakebook" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">📕</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mistake Book</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">गलती नोटबुक</small></span></a><a class="card" href="#/formulas" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">⚡</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pocket Formulas</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8 Tabs • Daily</small></span></a></div>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
@@ -1951,9 +1951,112 @@ async function zStudyCard(){
 })();
 // ===== END YSH 3D TILT CONTROLLER =====
 
+
+// ===== YSH WELCOME & ID CARD (Smart Time Greeting, First-Signup Welcome + Dream Exam, Digital Aspirant ID Card — 0 DB calls) =====
+const Z_DREAM_LIST=['IBPS PO','SBI Clerk','SSC CGL','UPSSSC','RRB NTPC','Banking & Insurance','State PCS'];
+function zJoinedStr(){
+ let j=J.get('joinedAt','');
+ if(!j){const d=new Date();j=d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});J.set('joinedAt',j)}
+ return j;
+}
+function zMemberCode(){
+ let c=J.get('memberCode','');
+ if(!c){const n=1000+Math.floor(Math.random()*9000);c='YSH-'+new Date().getFullYear()+'-'+n;J.set('memberCode',c)}
+ return c;
+}
+function zSmartGreeting(name){
+ const hr=new Date().getHours();
+ const g=hr>=5&&hr<12?['☀️','Good Morning','Naya din, naya target — aaj ka goal crack karein!']
+  :hr>=12&&hr<17?['🌤️','Good Afternoon','Dopahar ka 15-min revision rank badha deta hai!']
+  :hr>=17&&hr<22?['🌆','Good Evening','Shaam ka ek Mock Test ya Daily Quiz lagayein!']
+  :['🌙','Late Night Warrior','Shant raat ki mehnat sabse zyada yaad rehti hai!'];
+ const nm=String(name||'').trim()||'Aspirant',dr=J.get('dreamExam','');
+ return `<div class="card" style="margin:0 0 10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
+  +`<div style="min-width:0;flex:1"><div style="font-size:14.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g[0]} ${g[1]}, <span style="color:var(--ac)">${esc(nm)}</span>!</div>`
+  +`<div class="mu" style="font-size:11.5px;margin-top:2px;line-height:1.3">${esc(g[2])}${dr?` · <b style="color:var(--ac)">🎯 ${esc(dr)}</b>`:''}</div></div>`
+  +`<a href="#/idcard" class="s" style="flex:none;text-decoration:none;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap">🪪 ID Card</a></div>`;
+}
+function zWelcomePick(exam){
+ if(exam)J.set('dreamExam',exam);
+ J.set('welcomed_v1',1);
+ zJoinedStr();zMemberCode();
+ try{xpAdd(20)}catch(e){}
+ const o=document.getElementById('zwelov');if(o)o.remove();
+ try{yCelebrate(exam?`🎉 Welcome! Target set: ${exam} (+20 Bonus XP)`:'🎉 Welcome to Yash Study Hub! (+20 Bonus XP)')}catch(e){toast('🎉 Welcome! +20 Bonus XP')}
+ route();
+}
+function zWelcomeCheck(){
+ try{
+  if(J.get('welcomed_v1',0)||document.getElementById('zwelov'))return;
+  if(location.hash&&location.hash!='#'&&location.hash!='#/'&&location.hash!='#/home')return;
+  const nm=String(J.get('stuName','')||'').trim()||'Aspirant';
+  try{yCelebrate()}catch(e){}
+  const o=document.createElement('div');o.className='ysx-ov';o.id='zwelov';
+  o.innerHTML=`<div class="ysx-md" style="text-align:center">`
+   +`<div style="font-size:40px;line-height:1">🎉</div>`
+   +`<h3 style="margin:8px 0 4px">Welcome, ${esc(nm)}!</h3>`
+   +`<p class="mu" style="font-size:12.5px;margin:0 0 12px">Apna <b>Dream Exam</b> chunein — aapka personal Aspirant ID Card &amp; <b>+20 Welcome Bonus XP</b> turant unlock ho jayega!</p>`
+   +`<div class="chips" style="justify-content:center;margin-bottom:12px">${Z_DREAM_LIST.map(ex=>`<a class="chip" style="padding:7px 12px;font-size:12px" onclick="zWelcomePick('${esc(ex)}')">🎯 ${esc(ex)}</a>`).join('')}</div>`
+   +`<button type="button" class="s" onclick="zWelcomePick('')">Skip for now / बाद में चुनें</button></div>`;
+  document.body.appendChild(o);
+ }catch(e){}
+}
+const ZID={th:0};
+const ZID_THEMES=[
+ {name:'Royal Navy Gold',bg1:'#000066',bg2:'#1d35a8',ac:'#ffe066',tx:'#ffffff',sub:'#cbd5ff'},
+ {name:'Obsidian Neon',bg1:'#0f172a',bg2:'#1e1b4b',ac:'#38bdf8',tx:'#ffffff',sub:'#bae6fd'},
+ {name:'Emerald Elite',bg1:'#064e3b',bg2:'#0f766e',ac:'#6ee7b7',tx:'#ffffff',sub:'#ccfbf1'}
+];
+function zIdDraw(){
+ const cv=document.getElementById('zidC');if(!cv)return;
+ const ctx=cv.getContext('2d'),th=ZID_THEMES[ZID.th]||ZID_THEMES[0];
+ const W=cv.width,H=cv.height,g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=th.ac;ctx.lineWidth=6;ctx.strokeRect(24,24,W-48,H-48);
+ ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(46,46,W-92,110);
+ const nm=String(J.get('stuName','')||'').trim()||'Yash Aspirant';
+ const dr=J.get('dreamExam','')||'Competitive Exams';
+ const xp=xpInfo(),sk=touchStreak(),code=zMemberCode(),jn=zJoinedStr();
+ ctx.fillStyle=th.ac;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText('🎓 YASH STUDY HUB',72,96);
+ ctx.fillStyle=th.sub;ctx.font='bold 20px system-ui,sans-serif';ctx.fillText('OFFICIAL DIGITAL ASPIRANT ID CARD',72,134);
+ ctx.fillStyle=th.ac;ctx.font='bold 22px monospace';ctx.fillText(code,W-300,115);
+ ctx.fillStyle=th.ac;ctx.beginPath();ctx.arc(140,290,72,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#0b1240';ctx.font='bold 64px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(nm[0].toUpperCase(),140,312);ctx.textAlign='left';
+ ctx.fillStyle=th.tx;ctx.font='bold 46px system-ui,sans-serif';ctx.fillText(nm.slice(0,22),245,255);
+ ctx.fillStyle=th.ac;ctx.font='bold 28px system-ui,sans-serif';ctx.fillText('🎯 Target: '+dr.slice(0,26),245,305);
+ ctx.fillStyle=th.sub;ctx.font='24px system-ui,sans-serif';ctx.fillText(`Rank: ${xp.title.split(' / ')[0]} (Level ${xp.level}) · Joined ${jn}`,245,350);
+ const pills=[['🔥 Streak',sk.days+' Days'],['⭐ Total XP',xp.total+' XP'],['🏆 Status','Verified Aspirant']];
+ pills.forEach((p,i)=>{
+  const x=66+i*322,y=430;
+  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x,y,296,125);
+  ctx.fillStyle=th.sub;ctx.font='22px system-ui,sans-serif';ctx.fillText(p[0],x+22,y+48);
+  ctx.fillStyle=th.tx;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText(p[1],x+22,y+98);
+ });
+}
+function zIdTheme(i){ZID.th=i;zIdDraw();document.querySelectorAll('.zid-ch').forEach((e,k)=>e.classList.toggle('on',k===i))}
+function zIdSetExam(ex){J.set('dreamExam',ex);zIdDraw();toast('🎯 Target Exam updated: '+ex)}
+function zIdDownload(){const cv=document.getElementById('zidC');if(!cv)return;const a=document.createElement('a');a.download='aspirant-id-card.png';a.href=cv.toDataURL('image/png');a.click();toast('🪪 Aspirant ID Card downloaded!')}
+function zIdShare(){
+ const cv=document.getElementById('zidC');if(!cv)return;
+ cv.toBlob(async b=>{
+  try{if(b&&navigator.share&&navigator.canShare){const f=new File([b],'aspirant-id-card.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Yash Study Hub Aspirant ID Card'});return}}}catch(e){}
+  zIdDownload();
+ },'image/png');
+}
+async function zAspIdCard(){
+ setTimeout(zIdDraw,0);
+ const dr=J.get('dreamExam','');
+ return wrap(back+`<h2 class="pageTitle">🪪 Digital Aspirant ID Card</h2>`
+  +`<div class="chips">${ZID_THEMES.map((t,i)=>`<a class="chip zid-ch ${i===ZID.th?'on':''}" onclick="zIdTheme(${i})">${esc(t.name)}</a>`).join('')}</div>`
+  +`<div class="card" style="padding:10px;text-align:center"><canvas id="zidC" width="1080" height="620" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:auto"></canvas>`
+  +`<div class="row" style="justify-content:center;margin-top:12px"><button class="p" onclick="zIdDownload()">⬇️ Download ID PNG</button><button class="s" onclick="zIdShare()">📤 Share ID Card</button></div></div>`
+  +`<div class="card"><b>🎯 Change Target / Dream Exam</b><div class="chips" style="margin-top:8px">${Z_DREAM_LIST.map(ex=>`<a class="chip ${dr==ex?'on':''}" onclick="zIdSetExam('${esc(ex)}')">${esc(ex)}</a>`).join('')}</div></div>`);
+}
+// ===== END YSH WELCOME & ID CARD =====
+
 // ===== END YSH ZERO-DB 7 FEATURES =====
 
-const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
+const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
 async revmock(){const tp=window.RMK;if(!tp||!tp.items.length)return wrap(back+'<p class="mu">Open <a href="#/revision">Smart Revision</a> to start.</p>');const Q=tp.items,t={title:'Revision Mock: '+tp.name,questions:Q,durationMinutes:Q.length<5?5:Q.length,marksPerQuestion:1,negativeMarks:0,subject:tp.name};
  window.T={t,Q,id:'',start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi',rev:true};return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
 async notes(){const L=notesSorted();return wrap(back+`<h2 class="pageTitle">My Notes / मेरे नोट्स</h2><div class="row"><input id="nq" placeholder="Search notes / नोट्स खोजें" oninput="notesFilter(this.value)" style="flex:1;min-width:160px;margin:0"><a class="btnlink" href="#/note/new" style="margin:0">+ New note</a></div>`+(L.length?'<div id="nl">'+L.map(noteCard).join('')+'</div>':'<div class="card">No notes yet. Tap “New note”.<br><span class="mu">अभी कोई नोट नहीं। “New note” दबाएँ।</span></div>')+`<p class="mu">Notes are saved on this browser (max 200). / नोट्स इसी ब्राउज़र में सेव होते हैं (अधिकतम 200)।</p>`)},
@@ -2047,7 +2150,7 @@ async home(){
  if(!vids.length)vids=await list(db.collection('videos').where('source','==','youtube_auto').limit(50)).then(a=>a.filter(v=>!v.hidden&&yid(v.youtubeLink)).sort((a,b)=>(b.publishedAt?.seconds||0)-(a.publishedAt?.seconds||0)).slice(0,10)).catch(()=>[]);
  const name=String(st.name||'').trim();J.set('stuName',name);
  const bn=banners.length?`<div class="ban"><div class="track" id="trk">${banners.map(b=>`<img src="${esc(b.imageUrl)}" data-b="${esc(b.batchId||'')}" data-l="${esc(b.linkUrl||'')}" alt="">`).join('')}</div></div><div class="dots">${banners.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'';
- return topBar()+`<div class="wrap">`+(name?`<p class="hi">Hello! Welcome <span>${esc(name)}</span></p>`:'')+bn
+ return topBar()+`<div class="wrap">`+zSmartGreeting(name)+bn
  +yResumeBanner()+yRecentBar()+hsRender(
  `<div class="tiles">${TILES.filter(tileOn).map(t=>`<a class="tile" id="tl_${t[0]}" href="#/${t[0]}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`,
  `<div id="soc" class="soc"></div>`,
@@ -3164,7 +3267,7 @@ function submitTest(){if(!T||T.done)return;yQT();window.YQT={qt:(T.qt||[]).slice
 
 function dqStart(){const z=window.QZ;if(!z||!z.Q||!z.Q.length)return;(window.QS=window.QS||{}).fq=z.Q;window.FQ={m:null,Q:z.Q,i:0,picked:null,ans:Array(z.Q.length).fill(null),hi:lang=='hi',done:false,title:'Daily Quiz',mode:'dq',day:z.day};location.hash='#/revq'}
 
-function initHome(){
+function initHome(){setTimeout(zWelcomeCheck,650);
  const trk=document.getElementById('trk');
  if(trk){const dots=[...document.querySelectorAll('.dots i')];const cur=()=>Math.round(trk.scrollLeft/trk.clientWidth);
   trk.onscroll=()=>dots.forEach((d,k)=>d.classList.toggle('on',k==cur()));
