@@ -2023,51 +2023,106 @@ const ZID_THEMES=[
  {name:'Obsidian Neon',bg1:'#0f172a',bg2:'#1e1b4b',ac:'#38bdf8',tx:'#ffffff',sub:'#bae6fd'},
  {name:'Emerald Elite',bg1:'#064e3b',bg2:'#0f766e',ac:'#6ee7b7',tx:'#ffffff',sub:'#ccfbf1'}
 ];
+function zIdStats(){
+ const h=J.get('history',[]),xp=xpInfo(),sk=touchStreak(),bestSk=Math.max(sk.days,J.get('maxStreak',0));
+ const sm=h.reduce((a,x)=>a+(+x.marks||0),0),sx=h.reduce((a,x)=>a+(+x.maxMarks||0),0);
+ const sc=h.reduce((a,x)=>a+(+x.correct||0),0),sw=h.reduce((a,x)=>a+(+x.wrong||0),0);
+ const avg=sx?Math.round(sm/sx*100):0,acc=(sc+sw)?Math.round(sc/(sc+sw)*100):0;
+ const pctile=h.length?Math.min(99,Math.max(15,Math.round(avg*0.72+acc*0.28))):0;
+ const secs=J.get('studySecs',{}),totHrs=(Object.values(secs).reduce((a,b)=>a+(+b||0),0)/3600).toFixed(1);
+ const todayMin=Math.round((secs[dayKey()]||0)/60);
+ const subj={};h.forEach(x=>{const k=String(x.subject||'General').trim()||'General';subj[k]=subj[k]||{c:0,w:0};subj[k].c+=(+x.correct||0);subj[k].w+=(+x.wrong||0)});
+ const rk=Object.entries(subj).filter(([,v])=>v.c+v.w>=1).map(([k,v])=>({k,p:Math.round(v.c*100/(v.c+v.w))})).sort((a,b)=>b.p-a.p);
+ const strong=rk.length?`${rk[0].k} (${rk[0].p}%)`:'—';
+ const weak=rk.length>=2?`${rk[rk.length-1].k} (${rk[rk.length-1].p}%)`:'—';
+ let sylPct=0,sylLbl='Not set';
+ try{const ex=sylExam();if(ex){const c=sylCount(ex,J.get('sylDone',{}));sylPct=c[1]?Math.round(c[0]/c[1]*100):0;sylLbl=`${sylPct}% (${c[0]}/${c[1]})`}}catch(e){}
+ let bdg='0';try{const bl=badgeList();bdg=`${bl.filter(b=>b.cur>=b.t).length}/${bl.length}`}catch(e){}
+ const tr=J.get('trophies',[]).length;
+ return {mocks:h.length,qs:sc+sw,avg,acc,pctile,streak:sk.days,bestSk,totHrs,todayMin,xp:xp.total,lv:xp.level,rank:xp.title.split(' / ')[0],strong,weak,sylPct,sylLbl,bdg,tr};
+}
 function zIdDraw(){
  const cv=document.getElementById('zidC');if(!cv)return;
  const ctx=cv.getContext('2d'),th=ZID_THEMES[ZID.th]||ZID_THEMES[0];
  const W=cv.width,H=cv.height,g=ctx.createLinearGradient(0,0,W,H);
  g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle=th.ac;ctx.lineWidth=6;ctx.strokeRect(24,24,W-48,H-48);
- ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(46,46,W-92,110);
+ ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fillRect(46,46,W-92,108);
  const nm=String(J.get('stuName','')||'').trim()||'Yash Aspirant';
  const dr=J.get('dreamExam','')||'Competitive Exams';
- const xp=xpInfo(),sk=touchStreak(),code=zMemberCode(),jn=zJoinedStr();
+ const code=zMemberCode(),jn=zJoinedStr(),st=zIdStats();
+ const batchTxt=window._zIdBatches||'Free Learner';
+ const dtStr=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  ctx.fillStyle=th.ac;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText('🎓 YASH STUDY HUB',72,96);
- ctx.fillStyle=th.sub;ctx.font='bold 20px system-ui,sans-serif';ctx.fillText('OFFICIAL DIGITAL ASPIRANT ID CARD',72,134);
- ctx.fillStyle=th.ac;ctx.font='bold 22px monospace';ctx.fillText(code,W-300,115);
- ctx.fillStyle=th.ac;ctx.beginPath();ctx.arc(140,290,72,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#0b1240';ctx.font='bold 64px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(nm[0].toUpperCase(),140,312);ctx.textAlign='left';
- ctx.fillStyle=th.tx;ctx.font='bold 46px system-ui,sans-serif';ctx.fillText(nm.slice(0,22),245,255);
- ctx.fillStyle=th.ac;ctx.font=`bold ${dr.length>24?21:27}px system-ui,sans-serif`;ctx.fillText('🎯 Target: '+dr.slice(0,42),245,305);
- ctx.fillStyle=th.sub;ctx.font='24px system-ui,sans-serif';ctx.fillText(`Rank: ${xp.title.split(' / ')[0]} (Level ${xp.level}) · Joined ${jn}`,245,350);
- const pills=[['🔥 Streak',sk.days+' Days'],['⭐ Total XP',xp.total+' XP'],['🏆 Status','Verified Aspirant']];
- pills.forEach((p,i)=>{
-  const x=66+i*322,y=430;
-  ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(x,y,296,125);
-  ctx.fillStyle=th.sub;ctx.font='22px system-ui,sans-serif';ctx.fillText(p[0],x+22,y+48);
-  ctx.fillStyle=th.tx;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText(p[1],x+22,y+98);
+ ctx.fillStyle=th.sub;ctx.font='bold 19px system-ui,sans-serif';ctx.fillText('OFFICIAL ASPIRANT ID & COMPLETE REPORT CARD',72,132);
+ ctx.fillStyle=th.ac;ctx.font='bold 21px monospace';ctx.textAlign='right';ctx.fillText(code,W-72,96);
+ ctx.fillStyle=th.sub;ctx.font='18px system-ui,sans-serif';ctx.fillText('Updated: '+dtStr,W-72,130);ctx.textAlign='left';
+ ctx.fillStyle=th.ac;ctx.beginPath();ctx.arc(136,262,64,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#0b1240';ctx.font='bold 58px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(nm[0].toUpperCase(),136,282);ctx.textAlign='left';
+ ctx.fillStyle=th.tx;ctx.font='bold 42px system-ui,sans-serif';ctx.fillText(nm.slice(0,22),228,228);
+ ctx.fillStyle=th.ac;ctx.font=`bold ${dr.length>26?20:24}px system-ui,sans-serif`;ctx.fillText('🎯 Target: '+dr.slice(0,40),228,268);
+ ctx.fillStyle=th.sub;ctx.font='21px system-ui,sans-serif';ctx.fillText(`🏅 ${st.rank} (Level ${st.lv}) · Joined ${jn}`,228,304);
+ ctx.fillStyle='rgba(255,255,255,0.12)';ctx.fillRect(66,348,W-132,64);
+ ctx.fillStyle=th.ac;ctx.font='bold 21px system-ui,sans-serif';ctx.fillText('🎓 Batch:',86,388);
+ ctx.fillStyle=th.tx;ctx.font='bold 21px system-ui,sans-serif';ctx.fillText(batchTxt.slice(0,44),204,388);
+ const kpis=[
+  ['📝 Mocks Attempted',`${st.mocks} Tests`,`${st.qs} Qs solved`],
+  ['📊 Overall Accuracy',`${st.acc}%`,st.mocks?'Across all tests':'Attempt a test'],
+  ['📈 Avg Score & %ile',`${st.avg}%`,st.pctile?`Est. ${st.pctile}th %ile`:'—'],
+  ['🔥 Study Streak',`${st.streak} Days`,`Best: ${st.bestSk} days`],
+  ['⏱️ Study Time',`${st.totHrs} hrs`,`Today: ${st.todayMin} min`],
+  ['⭐ XP & Achievements',`${st.xp} XP`,`Badges ${st.bdg} · 🏆 ${st.tr}`]
+ ];
+ kpis.forEach((k,i)=>{
+  const col=i%3,row=Math.floor(i/3),x=66+col*322,y=438+row*178;
+  ctx.fillStyle='rgba(255,255,255,0.11)';ctx.fillRect(x,y,300,156);
+  ctx.fillStyle=th.sub;ctx.font='20px system-ui,sans-serif';ctx.fillText(k[0],x+18,y+40);
+  ctx.fillStyle=th.tx;ctx.font='bold 34px system-ui,sans-serif';ctx.fillText(k[1],x+18,y+92);
+  ctx.fillStyle=th.ac;ctx.font='19px system-ui,sans-serif';ctx.fillText(k[2],x+18,y+130);
  });
+ ctx.fillStyle='rgba(255,255,255,0.10)';ctx.fillRect(66,812,W-132,268);
+ ctx.fillStyle=th.ac;ctx.font='bold 24px system-ui,sans-serif';ctx.fillText('📊 PROGRESS & PERFORMANCE SUMMARY',90,858);
+ ctx.fillStyle=th.tx;ctx.font='22px system-ui,sans-serif';
+ ctx.fillText(`💪 Strongest Subject:  ${st.strong}`,90,906);
+ ctx.fillText(`🎯 Focus Area:  ${st.weak}`,90,946);
+ ctx.fillText(`📚 Syllabus Progress:  ${st.sylLbl}`,90,986);
+ const mastery=Math.min(100,Math.round((st.avg*0.5)+(st.acc*0.3)+(st.sylPct*0.2)));
+ ctx.fillStyle=th.sub;ctx.font='20px system-ui,sans-serif';ctx.fillText(`Overall Readiness Score: ${mastery}%`,90,1028);
+ ctx.fillStyle='rgba(255,255,255,0.18)';ctx.fillRect(90,1042,W-180,20);
+ ctx.fillStyle=th.ac;ctx.fillRect(90,1042,Math.max(12,Math.round((W-180)*mastery/100)),20);
+ ctx.fillStyle=th.sub;ctx.font='20px system-ui,sans-serif';ctx.fillText('✅ Verified Digital Aspirant Report Card · yashstudyhub.github.io',90,H-70);
 }
 function zIdTheme(i){ZID.th=i;zIdDraw();document.querySelectorAll('.zid-ch').forEach((e,k)=>e.classList.toggle('on',k===i))}
 function zIdSetExam(ex){if(!ex)return;J.set('dreamExam',ex);zIdDraw();toast('🎯 Target Exam updated: '+ex);route()}
 function zIdSaveManual(){const v=($v('zidEx')||'').trim().slice(0,55);if(!v)return toast('Exam name likhein');zIdSetExam(v)}
-function zIdDownload(){const cv=document.getElementById('zidC');if(!cv)return;const a=document.createElement('a');a.download='aspirant-id-card.png';a.href=cv.toDataURL('image/png');a.click();toast('🪪 Aspirant ID Card downloaded!')}
+function zIdDownload(){const cv=document.getElementById('zidC');if(!cv)return;const a=document.createElement('a');a.download='aspirant-report-id-'+dayKey()+'.png';a.href=cv.toDataURL('image/png');a.click();toast('🪪 Aspirant Report ID Card downloaded!')}
 function zIdShare(){
  const cv=document.getElementById('zidC');if(!cv)return;
  cv.toBlob(async b=>{
-  try{if(b&&navigator.share&&navigator.canShare){const f=new File([b],'aspirant-id-card.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Yash Study Hub Aspirant ID Card'});return}}}catch(e){}
+  try{if(b&&navigator.share&&navigator.canShare){const f=new File([b],'aspirant-report-id.png',{type:'image/png'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'My Yash Study Hub Aspirant Report Card'});return}}}catch(e){}
   zIdDownload();
  },'image/png');
 }
 async function zAspIdCard(){
+ window._zIdBatches='Free Learner';
+ try{
+  const raw=localStorage.getItem('ysh_fq_batches');
+  const cached=raw?JSON.parse(raw):null;
+  const bs=cached&&Array.isArray(cached.d)?cached.d.filter(b=>b&&b.price>0):[];
+  if(bs.length){
+   const g=await bgranted(bs);
+   const got=bs.filter(b=>g.has(b.id)).map(b=>b.title).filter(Boolean);
+   if(got.length)window._zIdBatches=got.join(', ');
+  }
+ }catch(e){}
  setTimeout(zIdDraw,0);
  const dr=J.get('dreamExam','');
- return wrap(back+`<h2 class="pageTitle">🪪 Digital Aspirant ID Card</h2>`
+ return wrap(back+`<h2 class="pageTitle">🪪 Digital Aspirant ID &amp; Report Card</h2>`
   +`<div class="chips">${ZID_THEMES.map((t,i)=>`<a class="chip zid-ch ${i===ZID.th?'on':''}" onclick="zIdTheme(${i})">${esc(t.name)}</a>`).join('')}</div>`
-  +`<div class="card" style="padding:10px;text-align:center"><canvas id="zidC" width="1080" height="620" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:auto"></canvas>`
-  +`<div class="row" style="justify-content:center;margin-top:12px"><button class="p" onclick="zIdDownload()">⬇️ Download ID PNG</button><button class="s" onclick="zIdShare()">📤 Share ID Card</button></div></div>`
-  +`<div class="card"><b>🎯 Change Target / Dream Exam</b><div class="chips" style="margin-top:8px">${Z_DREAM_LIST.map(ex=>`<a class="chip ${dr==ex?'on':''}" onclick="zIdSetExam('${esc(ex)}')">${esc(ex)}</a>`).join('')}</div>`+`<div class="row" style="margin-top:10px"><input id="zidEx" maxlength="55" placeholder="Manual exam name likhein… (e.g. NDA, AFCAT)" value="${Z_DREAM_LIST.includes(dr)?'':esc(dr)}" style="flex:1;margin:0"><button class="p" onclick="zIdSaveManual()">Set</button></div></div>`);
+  +`<div class="card" style="padding:10px;text-align:center"><canvas id="zidC" width="1080" height="1220" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:auto"></canvas>`
+  +`<div class="row" style="justify-content:center;margin-top:12px"><button class="p" onclick="zIdDownload()">⬇️ Download Report ID PNG</button><button class="s" onclick="zIdShare()">📤 Share ID Card</button></div></div>`
+  +`<div class="card"><b>🎯 Change Target / Dream Exam</b><div class="chips" style="margin-top:8px">${Z_DREAM_LIST.map(ex=>`<a class="chip ${dr==ex?'on':''}" onclick="zIdSetExam('${esc(ex)}')">${esc(ex)}</a>`).join('')}</div>`
+  +`<div class="row" style="margin-top:10px"><input id="zidEx" maxlength="55" placeholder="Manual exam name likhein… (e.g. NDA, AFCAT)" value="${Z_DREAM_LIST.includes(dr)?'':esc(dr)}" style="flex:1;margin:0"><button class="p" onclick="zIdSaveManual()">Set</button></div></div>`);
 }
 // ===== END YSH WELCOME & ID CARD =====
 
