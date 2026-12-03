@@ -487,6 +487,13 @@ a.card.y3d-tap-blink,.stool.y3d-tap-blink,.chip.y3d-tap-blink{transform:translat
 nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!important;box-shadow:0 0 16px var(--y3d-bglow)!important;color:#fff!important}
 @keyframes y3dTapBlink{0%{background:var(--y3d-bbg);filter:brightness(1.1)}55%{background:var(--y3d-bbg);filter:brightness(1.05)}100%{filter:brightness(1)}}
 @media(prefers-reduced-motion:reduce){.y3d-tap-blink{animation:none!important}}
+
+/* Clean single-line Home Header (title + tagline never wrap to 2 lines) */
+.topbar{gap:10px;padding:11px 14px}
+.topbar .nm{flex:1;min-width:0;overflow:hidden}
+.topbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15.5px,4.5vw,18px);line-height:1.2}
+.topbar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10.5px,3vw,12px);line-height:1.25;margin-top:2px}
+.topbar .bell{flex:none}
 /* ===== END YSH 3D UI SYSTEM ===== */
 
 </style><style id="yread">
@@ -721,7 +728,7 @@ function enterFS(){try{const el=document.documentElement;if(document.fullscreenE
 function toggleFS(){try{if(document.fullscreenElement||document.webkitFullscreenElement){window._fsManualExit=true;(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{window._fsManualExit=false;enterFS()}}catch(e){}}
 const _syncFsIcons=()=>{const on=!!(document.fullscreenElement||document.webkitFullscreenElement);['fsb','mfsb'].forEach(id=>{const b=document.getElementById(id);if(b)b.textContent=on?'fullscreen_exit':'fullscreen'});if(!on&&document.documentElement.classList.contains('land')&&typeof mtLive=='function'&&mtLive())window._fsManualExit=true;try{window.dispatchEvent(new Event('resize'))}catch(e){}};
 document.addEventListener('fullscreenchange',_syncFsIcons);document.addEventListener('webkitfullscreenchange',_syncFsIcons);
-const topBar=()=>`<div class="topbar"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div class="nm"><b>${esc(cfg.appName)}</b><small>${esc(cfg.tagline)}</small></div><a id="fsb" class="bell material-icons" onclick="toggleFS()" title="Fullscreen" style="cursor:pointer;color:var(--yel);padding:6px 2px">${document.fullscreenElement?'fullscreen_exit':'fullscreen'}</a><a id="thm" class="bell material-icons" onclick="toggleTheme()" title="${themeDark()?'Light theme':'Dark theme'}" style="cursor:pointer;color:var(--yel);padding:6px 2px">${themeDark()?'light_mode':'dark_mode'}</a><a id="bell" class="bell material-icons" href="#/notifications" title="Notifications">notifications</a></div>`;
+const topBar=()=>`<div class="topbar"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div class="nm"><b>${esc(cfg.appName)}</b><small>${esc(cfg.tagline)}</small></div><a id="thm" class="bell material-icons" onclick="toggleTheme()" title="${themeDark()?'Light theme':'Dark theme'}" style="cursor:pointer;color:var(--yel);padding:6px 2px">${themeDark()?'light_mode':'dark_mode'}</a><a id="bell" class="bell material-icons" href="#/notifications" title="Notifications">notifications</a></div>`;
 const wrap=h=>`<div class="wrap">${h}</div>`;
 const TILES=[['mocks','📝','Mock Tests'],['pdfs','📚','PDF Library'],['fmcq','✅','Free MCQs'],['batches','🎓','Paid Batches'],['mycourse','📖','My Course'],['queries','💬','Queries'],['quiz','🧠','Daily Quiz'],['revision','🔁','Smart Revision'],['progress','📊','Progress'],['downloads','📥','Downloads'],['mistakebook','📕','Mistake Book'],['formulas','⚡','Pocket Formulas'],['tools','🧰','More Tools'],['smartstudy','🚀','Smart Study'],['studytools','🛠️','Study Tools']];
 const BN=[['home','home','Home'],['videos','play_circle','Videos'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
