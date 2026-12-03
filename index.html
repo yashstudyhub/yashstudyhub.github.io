@@ -2010,7 +2010,7 @@ function zWelcomeCheck(){
   o.innerHTML=`<div class="ysx-md" style="text-align:center">`
    +`<div style="font-size:40px;line-height:1">🎉</div>`
    +`<h3 style="margin:8px 0 4px">Welcome, ${esc(nm)}!</h3>`
-   +`<p class="mu" style="font-size:12.5px;margin:0 0 12px">Apna <b>Dream Exam</b> chunein — aapka personal Aspirant ID Card &amp; <b>+20 Welcome Bonus XP</b> turant unlock ho jayega!</p>`
+   +`<p class="mu" style="font-size:12.5px;margin:0 0 12px">Apna <b>Dream Exam</b> chunein — aapka personal Aspirant ID Card &amp; <b>+20 Welcome Bonus XP</b> turant unlock ho jayega!</p>`+(zIsPwa()?'':`<div style="margin:0 0 12px;padding:10px;border-radius:12px;background:var(--card2);border:1.5px solid var(--ac)"><div style="font-size:12px;font-weight:700;margin-bottom:6px">📲 Best Full-Screen Experience</div><button type="button" class="p" style="width:100%" onclick="zInstallPwa()">📲 Install Web as an App (Recommended)</button></div>`)
    +`<div class="chips" style="justify-content:center;margin-bottom:12px">${Z_DREAM_LIST.map(ex=>`<a class="chip" style="padding:7px 12px;font-size:12px" onclick="zWelcomePick('${esc(ex)}')">🎯 ${esc(ex)}</a>`).join('')}</div>`
    +`<div class="row" style="margin:0 0 10px"><input id="zwelEx" maxlength="55" placeholder="Ya apna exam khud likhein… / Manual exam" style="flex:1;margin:0"><button type="button" class="p" onclick="zWelcomePick(($v('zwelEx')||'').trim())">Save</button></div>`
    +`<button type="button" class="s" onclick="zWelcomePick('')">Skip for now / बाद में चुनें</button></div>`;
@@ -2029,7 +2029,7 @@ function zIdStats(){
  const sc=h.reduce((a,x)=>a+(+x.correct||0),0),sw=h.reduce((a,x)=>a+(+x.wrong||0),0);
  const avg=sx?Math.round(sm/sx*100):0,acc=(sc+sw)?Math.round(sc/(sc+sw)*100):0;
  const pctile=h.length?Math.min(99,Math.max(15,Math.round(avg*0.72+acc*0.28))):0;
- const secs=J.get('studySecs',{}),totHrs=(Object.values(secs).reduce((a,b)=>a+(+b||0),0)/3600).toFixed(1);
+ const secs=J.get('studySecs',{}),totUsage=zFmtUsage(zTotalUsageSec());
  const todayMin=Math.round((secs[dayKey()]||0)/60);
  const subj={};h.forEach(x=>{const k=String(x.subject||'General').trim()||'General';subj[k]=subj[k]||{c:0,w:0};subj[k].c+=(+x.correct||0);subj[k].w+=(+x.wrong||0)});
  const rk=Object.entries(subj).filter(([,v])=>v.c+v.w>=1).map(([k,v])=>({k,p:Math.round(v.c*100/(v.c+v.w))})).sort((a,b)=>b.p-a.p);
@@ -2039,7 +2039,7 @@ function zIdStats(){
  try{const ex=sylExam();if(ex){const c=sylCount(ex,J.get('sylDone',{}));sylPct=c[1]?Math.round(c[0]/c[1]*100):0;sylLbl=`${sylPct}% (${c[0]}/${c[1]})`}}catch(e){}
  let bdg='0';try{const bl=badgeList();bdg=`${bl.filter(b=>b.cur>=b.t).length}/${bl.length}`}catch(e){}
  const tr=J.get('trophies',[]).length;
- return {mocks:h.length,qs:sc+sw,avg,acc,pctile,streak:sk.days,bestSk,totHrs,todayMin,xp:xp.total,lv:xp.level,rank:xp.title.split(' / ')[0],strong,weak,sylPct,sylLbl,bdg,tr};
+ return {mocks:h.length,qs:sc+sw,avg,acc,pctile,streak:sk.days,bestSk,totHrs:totUsage,todayMin,xp:xp.total,lv:xp.level,rank:xp.title.split(' / ')[0],strong,weak,sylPct,sylLbl,bdg,tr};
 }
 function zIdDraw(){
  const cv=document.getElementById('zidC');if(!cv)return;
@@ -2070,7 +2070,7 @@ function zIdDraw(){
   ['📊 Overall Accuracy',`${st.acc}%`,st.mocks?'Across all tests':'Attempt a test'],
   ['📈 Avg Score & %ile',`${st.avg}%`,st.pctile?`Est. ${st.pctile}th %ile`:'—'],
   ['🔥 Study Streak',`${st.streak} Days`,`Best: ${st.bestSk} days`],
-  ['⏱️ Study Time',`${st.totHrs} hrs`,`Today: ${st.todayMin} min`],
+  ['⏱️ Total Time Usage',`${st.totHrs}`,`Today: ${st.todayMin} min`],
   ['⭐ XP & Achievements',`${st.xp} XP`,`Badges ${st.bdg} · 🏆 ${st.tr}`]
  ];
  kpis.forEach((k,i)=>{
@@ -2347,6 +2347,62 @@ function zmxDraw(){
 async function zSoundMixer(){setTimeout(zmxDraw,0);return wrap(back+`<h2 class="pageTitle">🎧 Custom Focus Sound Mixer</h2><div id="zmxW"></div><p class="mu" style="font-size:11.5px">100% Web Audio API — 0 MB data, bina internet bhi chalta hai.</p>`)}
 // ===== END YSH 6 EXTRA ZERO-DB FEATURES =====
 
+
+// ===== YSH PWA INSTALL PROMPT + AUTO STUDY TIME TRACKER (0 Firestore reads/writes) =====
+window._pwaEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwaEvt=e});
+function zIsPwa(){try{return matchMedia('(display-mode:standalone)').matches||navigator.standalone===true}catch(e){return false}}
+async function zInstallPwa(){
+ try{
+  if(window._pwaEvt){
+   window._pwaEvt.prompt();
+   const r=await window._pwaEvt.userChoice;
+   window._pwaEvt=null;
+   if(r&&r.outcome==='accepted')toast('✅ App install ho raha hai!');
+   return;
+  }
+ }catch(e){}
+ alert('📲 Install Web as an App (Recommended):\n\n• Chrome / Android: Upar right corner ke 3 dots (⋮) par tap karein → "Install app" ya "Add to Home screen" chunein.\n• iPhone (Safari): Neeche Share icon par tap karein → "Add to Home Screen" chunein.');
+}
+function zFmtUsage(sec){
+ sec=Math.max(0,Math.floor(+sec||0));
+ if(sec<60)return sec+'s';
+ const m=Math.floor(sec/60);
+ if(m<60)return m+' min';
+ return (sec/3600).toFixed(1)+' hrs';
+}
+function zTotalUsageSec(){
+ const secs=J.get('studySecs',{}),sum=Object.values(secs).reduce((a,b)=>a+(+b||0),0);
+ const life=J.get('totalUsageSec',0);
+ return Math.max(sum,life);
+}
+(function zAutoTimeInit(){
+ let lastAct=Date.now();
+ const bump=()=>{lastAct=Date.now()};
+ ['pointerdown','keydown','scroll','touchstart'].forEach(ev=>document.addEventListener(ev,bump,{passive:true}));
+ setInterval(()=>{
+  try{
+   if(document.hidden||Date.now()-lastAct>180000)return;
+   const h=(location.hash||'').toLowerCase();
+   const cat=/#\/(pdf|pdfb|dlview|pdfs|pf)/.test(h)?'pdf':/#\/(test|fmq|quiz|revmock|mocks|fmcq|edrill|engdrill|alpha|gkmatch|rcreader|speed|reasoning|gk|warmup)/.test(h)?'mocks':/#\/(play|playb|playv|playvb|videos|vf)/.test(h)?'videos':'study';
+   studyAdd(15);
+   J.set('totalUsageSec',Math.max(zTotalUsageSec(),0)+15);
+   const by=J.get('usageByType',{});by[cat]=(by[cat]||0)+15;J.set('usageByType',by);
+  }catch(e){}
+ },15000);
+})();
+async function zAutoTimeView(){
+ const tot=zTotalUsageSec(),td=(J.get('studySecs',{}))[dayKey()]||0,by=J.get('usageByType',{});
+ return wrap(back+`<h2 class="pageTitle">⏱️ Auto Study Time Usage</h2>`
+  +`<div class="card" style="text-align:center"><div class="mu" style="font-size:12px">Total Time Usage (Auto-Tracked)</div><div style="font-size:32px;font-weight:900;color:var(--ac);margin:4px 0">${esc(zFmtUsage(tot))}</div><div class="mu" style="font-size:12.5px">Today: <b>${esc(zFmtUsage(td))}</b> · Manual timer ki zaroorat nahi — PDF, Mocks, Videos aur Study ka samay apne aap save hota hai.</div></div>`
+  +`<div class="card"><b>📊 Activity Breakdown</b>`
+  +`<div class="row" style="justify-content:space-between;margin:8px 0"><span>📄 PDFs Reading</span><b>${esc(zFmtUsage(by.pdf||0))}</b></div>`
+  +`<div class="row" style="justify-content:space-between;margin:8px 0"><span>📝 Mocks &amp; Quizzes</span><b>${esc(zFmtUsage(by.mocks||0))}</b></div>`
+  +`<div class="row" style="justify-content:space-between;margin:8px 0"><span>🎬 Videos</span><b>${esc(zFmtUsage(by.videos||0))}</b></div>`
+  +`<div class="row" style="justify-content:space-between;margin:8px 0"><span>📚 Other Study</span><b>${esc(zFmtUsage(by.study||0))}</b></div></div>`);
+}
+// ===== END YSH PWA INSTALL PROMPT + AUTO STUDY TIME TRACKER =====
+
 // ===== END YSH ZERO-DB 7 FEATURES =====
 
 const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),alpha:()=>zAlphaTrainer(),gkmatch:()=>zGkMatch(),rcreader:()=>zRcReader(),cutoff:()=>zCutoffSim(),challenge:()=>zChallenge(),mixer:()=>zSoundMixer(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
@@ -2408,7 +2464,7 @@ calc:async(n)=>n===undefined||n===''?wrap(back+`<h2 class="pageTitle">Quick Calc
  reasoning:async()=>{const B=J.get('rdBest',{}),S=J.get('rdSess',{n:0,days:{}}),td=S.days[dayKey()]||0;
   return wrap(back+`<h2 class="pageTitle">Reasoning Drill / रीज़निंग ड्रिल</h2><div class="card"><b>Fresh questions every time — the set never repeats.<br>हर बार नए सवाल — सेट कभी दोहराता नहीं।</b><p class="mu" style="margin:8px 0 0">Drills done: ${S.n} • Today: ${td}<br>कुल ड्रिल: ${S.n} • आज: ${td}</p></div><div class="row"><button class="p" style="width:100%" onclick="rdStart('mix','Mixed Reasoning / मिक्स रीज़निंग')">🔀 Mixed Drill — 10 questions / मिक्स ड्रिल</button></div><h3 style="margin:14px 0 4px">Pick a topic / टॉपिक चुनें</h3>`
   +RTYPES.map(r=>{const b=B[r[0]];return `<a class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer" onclick="rdStart('${r[0]}','${r[2]} / ${r[3]}')"><span style="font-size:28px">${r[1]}</span><span style="flex:1"><b>${r[2]} / ${r[3]}</b><br><small class="mu">${esc(r[4])}</small></span>${b?`<span class="mu" style="font-size:12px;text-align:right">Best<br><b>${b.c}/${b.t}</b></span>`:''}</a>`}).join(''))},
- timer:async()=>wrap(back+`<h2 class="pageTitle">Study Timer</h2><div id="tm"></div>`),
+ timer:()=>zAutoTimeView(),
  saved:async()=>wrap(back+`<h2 class="pageTitle">Saved Questions / सेव सवाल</h2><div id="svb"></div>`),
  flashcards:async()=>wrap(back+`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 class="pageTitle" style="margin:0">Flashcards / फ्लैशकार्ड</h2><button class="s" title="Reset" onclick="fcReset()">↺ Reset</button></div><div id="fcb"></div>`),
  age:async()=>wrap(back+`<h2 class="pageTitle">Age Calculator / आयु कैलकुलेटर</h2><div id="agew"></div>`),
@@ -3221,14 +3277,14 @@ function contactHtml(){const L=[['✈️','Telegram','#229ED9',cfg.telegramUrl],
  return `<div class="sec" style="justify-content:center">Contact and Join Us</div><div class="socrow">${L.map(l=>`<a href="${esc(l[3])}" target="_blank" rel="noopener"><span class="sb" style="background:${l[2]}">${l[0]}</span><small>${l[1]}</small></a>`).join('')}</div>`}
 
 function fmtSec(s){const m=Math.floor(s/60);if(s>0&&m==0)return '<1m';if(m<60)return m+'m';const h=Math.floor(m/60),r=m%60;return r?h+'h '+r+'m':h+'h'}
-function studyAdd(sec){if(sec<=0)return;xpFocus(sec);const m=J.get('studySecs',{}),t=dayKey();m[t]=(m[t]||0)+sec;const old=dayKey(new Date(Date.now()-35*DAY));Object.keys(m).forEach(k=>{if(k<old)delete m[k]});J.set('studySecs',m);J.set('studyTotal',J.get('studyTotal',0)+sec)}
+function studyAdd(sec){if(sec<=0)return;xpFocus(sec);const m=J.get('studySecs',{}),t=dayKey();m[t]=(m[t]||0)+sec;const old=dayKey(new Date(Date.now()-90*DAY));Object.keys(m).forEach(k=>{if(k<old)delete m[k]});J.set('studySecs',m);J.set('studyTotal',J.get('studyTotal',0)+sec)}
 function studySess(){J.set('studySessions',J.get('studySessions',0)+1)}
 const boostCard=()=>{const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${esc(s)}</small></a>`;
  return `<div class="card"><b>🎯 Exam Boost / एग्ज़ाम बूस्ट</b><div class="stgrid">${mk('reasoning','🧩','Reasoning Drill',(J.get('rdSess',{n:0}).n||0)+' drills done')}${mk('gk','⚡','GK Flash Quiz',J.get('gkBest',null)?'Best '+J.get('gkBest',null).p+'%':'Quick GK MCQ quiz')}${mk('tracker','🗓️','Exam Tracker',(()=>{const s=xtSummary();return s.near?s.near.n+': '+(s.near.d==0?'Today':s.near.d+'d'):s.count?s.count+' exams':'Track form & exam dates'})())}${mk('reckoner','🔢','Ready Reckoner','Squares & cubes')}</div></div>`};
 function toolsCards(){const ts=(J.get('studySecs',{}))[dayKey()]||0,mi=J.get('mistakes',[]).length,ex=sylExam(),sd=J.get('sylDone',{}),rvo=revOverview(),pl0=planBuild(),wk0=weeklyBuild(),bl=badgeList(),bu=bl.filter(b=>b.cur>=b.t).length,bsn=J.get('badgesSeen',[]),bn2=bl.filter(b=>b.cur>=b.t&&!bsn.includes(b.id)).length;
  const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;
  let sl='Pick your exam';if(ex){const c=sylCount(ex,sd);sl=Math.round(c[0]/c[1]*100)+'% done'}
- return `<div class="card"><b>🛠️ Study Tools / स्टडी टूल्स</b><div class="stgrid">${mk('badges','🏅','Badges',bu+' / '+bl.length+' unlocked'+(bn2?' · '+bn2+' new':''))}${mk('timer','⏱️','Study Timer',ts?'Today: '+fmtSec(ts):'Today: 0m')}${mk('saved','⭐','Saved Questions',J.get('bmk',[]).length?J.get('bmk',[]).length+' saved':'Tap ⭐ in any quiz')}${mk('flashcards','🃏','Flashcards',fcSub())}</div></div>
+ return `<div class="card"><b>🛠️ Study Tools / स्टडी टूल्स</b><div class="stgrid">${mk('badges','🏅','Badges',bu+' / '+bl.length+' unlocked'+(bn2?' · '+bn2+' new':''))}${mk('saved','⭐','Saved Questions',J.get('bmk',[]).length?J.get('bmk',[]).length+' saved':'Tap ⭐ in any quiz')}${mk('flashcards','🃏','Flashcards',fcSub())}</div></div>
  <div class="card"><b>🚀 Smart Study / स्मार्ट स्टडी</b><div class="stgrid">${mk('plan','📅','Today\'s Plan',pl0.doneCount>=pl0.total?'All done ✓':'Plan for today')}${mk('speed','⚡','Speed Maths','Today: '+speedToday()+' rounds')}${mk('syllabus','📚','Syllabus',sl)}${mk('weekly','📈','Weekly Report','Score '+wk0.score+' '+wk0.emoji)}</div></div>`}
 
 // ---------- Aaj ka Gyaan (data + logic ported from the App) ----------
@@ -3360,8 +3416,8 @@ function badgeList(){const l=J.get('life',{}),ms=Math.max(J.get('maxStreak',0),s
  B('speed30','🧮','Human Calculator','ह्यूमन कैलकुलेटर','Play 30 rounds in Speed Maths Arena','स्पीड मैथ्स अरेना के 30 राउंड खेलें',sr,30),
  B('syl10','📚','Syllabus Starter','सिलेबस शुरुआत','Complete 10 topics in Syllabus Tracker','सिलेबस ट्रैकर में 10 टॉपिक पूरे करें',syl,10),
  B('syl50','🎓','Syllabus Master','सिलेबस मास्टर','Complete 50 topics in Syllabus Tracker','सिलेबस ट्रैकर में 50 टॉपिक पूरे करें',syl,50),
- B('focus5','⏱️','Focus Starter','फोकस शुरुआत','Study 5 hours with the Study Timer','स्टडी टाइमर से 5 घंटे पढ़ें',fh,5),
- B('focus25','🧘','Deep Focus','डीप फोकस','Study 25 hours with the Study Timer','स्टडी टाइमर से 25 घंटे पढ़ें',fh,25),
+ B('focus5','⏱️','Focus Starter','फोकस शुरुआत','Study 5 hours on Yash Study Hub','यश स्टडी हब पर 5 घंटे पढ़ाई करें',fh,5),
+ B('focus25','🧘','Deep Focus','डीप फोकस','Study 25 hours on Yash Study Hub','यश स्टडी हब पर 25 घंटे पढ़ाई करें',fh,25),
  B('saved10','⭐','Question Collector','सवाल संग्रहकर्ता','Save 10 questions with the ⭐','⭐ से 10 सवाल सेव करें',svn,10)]}
 function badgeLevel(u){return u>=14?'Legend / लीजेंड':u>=10?'Champion / चैंपियन':u>=5?'Achiever / विजेता':u>=2?'Learner / जिज्ञासु':'Beginner / शुरुआती'}
 function badgeShare(){const l=J.get('life',{}),{L,u}=window.BDG||{L:badgeList(),u:0};const txt=`🏅 My progress on Yash Study Hub / मेरी प्रोग्रेस\n🔥 Best streak: ${Math.max(J.get('maxStreak',0),streakNow())} days\n🎯 Questions solved: ${l.q||0}\n📝 Tests & quizzes: ${l.tests||0}\n🏅 Badges: ${u}/${L.length} (${badgeLevel(u)})`;
@@ -3731,7 +3787,7 @@ async function btOpen(el,bid,silent){
 async function route(){
  clearT();document.body.classList.remove('intest');if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
- tsInit();TS.screenOpen=location.hash.startsWith('#/timer')||location.hash.startsWith('#/pomodoro');tsPill();
+ {const p=document.getElementById('tsPill');if(p)p.style.display='none';}
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
  const _hp=(location.hash.slice(2)||'home').split('/'),p=_hp[0],a=_hp[1],b=_hp.length>2?_hp.slice(2).join('/'):undefined;
  if(!V[p]){location.hash='#/home';return}
@@ -3750,7 +3806,7 @@ async function route(){
   checkBell();
   if((p=='test'||p=='revmock'||p=='fmq')&&window.T&&document.getElementById('mtest'))initTest();if(p=='ca'&&YCA_REC)setTimeout(yCaApplyRecall,120);if(p=='test'&&window.T&&T.t&&T.t.title)yRecTrack(location.hash,'📝',T.t.title);const _yd=s=>{try{return decodeURIComponent(s)}catch(e){return String(s||'')}};if((p=='play'||p=='playv')&&b)yRecTrack(location.hash,'▶️',_yd(b));if(p=='pdf'&&b)yRecTrack(location.hash,'📄',_yd(b));
   if(p=='revq'&&window.FQ&&document.getElementById('fq'))initFq();
-  if(p=='timer')tsDraw();if(p=='saved')svInit();if(p=='flashcards')fcInit();if(p=='calc'&&a)calcRun();if(p=='gk')window.GK=window.GK||{cat:'all'};
+  if(p=='saved')svInit();if(p=='flashcards')fcInit();if(p=='calc'&&a)calcRun();if(p=='gk')window.GK=window.GK||{cat:'all'};
   if(p=='speedplay')smInit();
   if(p=='days')idDraw();
   if(p=='reckoner')rrDraw();
@@ -3855,7 +3911,7 @@ function pfFormHtml(d,setup){const known=QUALS.includes(d.qualification),qs=d.qu
  <label>Qualification *<select id="pqu" onchange="document.getElementById('pqo').hidden=this.value!='Other'">${opt(QUALS,qs)}</select></label>
  <label id="pqo"${qs=='Other'?'':' hidden'}>Please specify<input id="pqx" value="${esc(qo)}"></label>
  <b style="display:block;margin-top:14px">Your exam(s)${st} / आपकी परीक्षा${st}</b><small class="mu">You will get notifications for these exams only. / आपको इन्हीं परीक्षाओं की नोटिफ़िकेशन मिलेंगी।</small>
- <div class="chips" id="pex" style="margin-top:8px">${EXAMT.map(e=>`<a class="chip ${mine.includes(e[0])?'on':''}" data-x="${e[0]}" onclick="this.classList.toggle('on')">${e[1]} ${e[2]}</a>`).join('')}</div><label class="mu" style="display:block;margin-top:8px;font-size:12px">Other / Manual exam (optional) / अन्य परीक्षा</label><input id="pmex" maxlength="55" placeholder="Apna exam khud likhein… (e.g. NDA, State PCS)" value="${esc(d.customExam||J.get('dreamExam',''))}">
+ <div class="chips" id="pex" style="margin-top:8px">${EXAMT.map(e=>`<a class="chip ${mine.includes(e[0])?'on':''}" data-x="${e[0]}" onclick="this.classList.toggle('on')">${e[1]} ${e[2]}</a>`).join('')}</div><div style="margin:10px 0 6px;padding:9px 11px;border-radius:10px;background:var(--card2);display:flex;justify-content:space-between;align-items:center;font-size:12.5px"><span>⏱️ <b>Total Time Usage</b> (Auto-tracked)</span><b style="color:var(--ac)">${esc(zFmtUsage(zTotalUsageSec()))}</b></div><label class="mu" style="display:block;margin-top:8px;font-size:12px">Other / Manual exam (optional) / अन्य परीक्षा</label><input id="pmex" maxlength="55" placeholder="Apna exam khud likhein… (e.g. NDA, State PCS)" value="${esc(d.customExam||J.get('dreamExam',''))}">
  <p class="err" id="pe" style="text-align:center;margin:8px 0 0"></p><button class="p" id="psb" onclick="saveProfile()" style="width:100%;margin-top:10px">${setup?'Save & Continue':'Save Changes'}</button></div>`}
 function setupView(){showNav(null);const d=Object.assign({},window.SPROF||{});if(!d.name&&window.SUNAME)d.name=window.SUNAME;
  app.innerHTML=`<div class="wrap"><h2 class="pageTitle" style="text-align:center">Complete Your Profile</h2><p class="mu" style="text-align:center;margin:0 0 6px">One last step — tell us a bit about yourself.<br>एक आखिरी स्टेप — अपने बारे में थोड़ा बताइए।</p>${pfFormHtml(d,true)}<p style="text-align:center"><a href="javascript:void 0" onclick="auth.signOut()">Logout</a></p></div>`;scrollTo(0,0)}
