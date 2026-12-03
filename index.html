@@ -3411,15 +3411,16 @@ addEventListener('hashchange',spaceSync);document.addEventListener('visibilitych
 const STATES=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi (NCT)','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
 const QUALS=['10th Pass','12th Pass','Graduate','Post Graduate','Other'];
 // NOTE: never change an id (it is the notification topic + what students already chose) — only the names.
-const EXAMT=[['exam_bank_po','🏦','Banking/Insurance PO/Clerk','बैंकिंग/इंश्योरेंस पीओ/क्लर्क'],['exam_uppsc','🏛️','UPPCS','यूपीपीसीएस'],['exam_upsssc','📋','UPSSSC','यूपीएसएसएससी'],['exam_ahc_ro','⚖️','AHC RO/ARO/GroupC','एएचसी आरओ/एआरओ/ग्रुप सी'],['exam_rrb_ntpc','🚆','RRB NTPC/GroupC/GroupD/Station Master','आरआरबी एनटीपीसी/स्टेशन मास्टर'],['exam_ssc_cgl','🧾','SSC CGL/CHSL','एसएससी सीजीएल/सीएचएसएल']];
+const EXAMT=[['exam_sbi','🏦','SBI PO/Clerk','एसबीआई पीओ/क्लर्क'],['exam_ibps','🏦','IBPS PO/Clerk','आईबीपीएस पीओ/क्लर्क'],['exam_rrb_po','🏦','RRB PO/Clerk','आरआरबी पीओ/क्लर्क'],['exam_rbi','🏛️','RBI PO/Clerk','आरबीआई पीओ/क्लर्क'],['exam_insurance','🛡️','Insurance PO/Clerk','इंश्योरेंस पीओ/क्लर्क'],['exam_ssc_cgl','🧾','SSC CGL/CHSL','एसएससी सीजीएल/सीएचएसएल'],['exam_rrb_ntpc','🚆','RRB NTPC/GroupC/GroupD/Station Master','आरआरबी एनटीपीसी/ग्रुप सी/डी/स्टेशन मास्टर'],['exam_upsssc','📋','UPSSSC','यूपीएसएसएससी']];
 async function saveProfile(){
  const v=i=>document.getElementById(i).value.trim(),e=document.getElementById('pe'),btn=document.getElementById('psb');
  const name=v('pn'),st=v('pst'),di=v('pdi'),ge=v('pge'),qu=v('pqu'),qx=v('pqx');
  if(!name||!st||!di||!ge||!qu||(qu=='Other'&&!qx)){e.textContent='Please fill in all fields. / सारी जानकारी भरें।';return}
  e.textContent='';btn.disabled=true;
- try{const exams=[...document.querySelectorAll('#pex .chip.on')].map(c=>c.dataset.x);
-  if(window.NEEDSETUP&&!exams.length){e.textContent='Please choose at least one exam. / कम से कम एक परीक्षा चुनें।';return}
-  await db.doc('students/'+auth.currentUser.uid).set({name:name.slice(0,100),email:auth.currentUser.email,state:st,district:di,gender:ge,qualification:qu=='Other'?qx:qu,profileComplete:true,exams},{merge:true});
+ try{const exams=[...document.querySelectorAll('#pex .chip.on')].map(c=>c.dataset.x),cex=(document.getElementById('pmex')?.value||'').trim().slice(0,55);
+  if(window.NEEDSETUP&&!exams.length&&!cex){e.textContent='Please choose or type at least one exam. / कम से कम एक परीक्षा चुनें या लिखें।';return}
+  if(cex)J.set('dreamExam',cex);else if(exams.length){const f=EXAMT.find(x=>x[0]==exams[0]);if(f)J.set('dreamExam',f[2])}
+  await db.doc('students/'+auth.currentUser.uid).set({name:name.slice(0,100),email:auth.currentUser.email,state:st,district:di,gender:ge,qualification:qu=='Other'?qx:qu,profileComplete:true,exams,customExam:cex},{merge:true});
   J.set('stuName',name);toast('Profile updated! / प्रोफ़ाइल अपडेट हो गई!');
   if(window.NEEDSETUP){window.NEEDSETUP=false;window.SPROF=null;if(location.hash=='#/home')route();else location.hash='#/home'}}
  catch(x){e.textContent="Couldn't save. Please check your internet connection and try again."}
@@ -3578,7 +3579,7 @@ function pfFormHtml(d,setup){const known=QUALS.includes(d.qualification),qs=d.qu
  <label>Qualification *<select id="pqu" onchange="document.getElementById('pqo').hidden=this.value!='Other'">${opt(QUALS,qs)}</select></label>
  <label id="pqo"${qs=='Other'?'':' hidden'}>Please specify<input id="pqx" value="${esc(qo)}"></label>
  <b style="display:block;margin-top:14px">Your exam(s)${st} / आपकी परीक्षा${st}</b><small class="mu">You will get notifications for these exams only. / आपको इन्हीं परीक्षाओं की नोटिफ़िकेशन मिलेंगी।</small>
- <div class="chips" id="pex" style="margin-top:8px">${EXAMT.map(e=>`<a class="chip ${mine.includes(e[0])?'on':''}" data-x="${e[0]}" onclick="this.classList.toggle('on')">${e[1]} ${e[2]}</a>`).join('')}</div>
+ <div class="chips" id="pex" style="margin-top:8px">${EXAMT.map(e=>`<a class="chip ${mine.includes(e[0])?'on':''}" data-x="${e[0]}" onclick="this.classList.toggle('on')">${e[1]} ${e[2]}</a>`).join('')}</div><label class="mu" style="display:block;margin-top:8px;font-size:12px">Other / Manual exam (optional) / अन्य परीक्षा</label><input id="pmex" maxlength="55" placeholder="Apna exam khud likhein… (e.g. NDA, State PCS)" value="${esc(d.customExam||J.get('dreamExam',''))}">
  <p class="err" id="pe" style="text-align:center;margin:8px 0 0"></p><button class="p" id="psb" onclick="saveProfile()" style="width:100%;margin-top:10px">${setup?'Save & Continue':'Save Changes'}</button></div>`}
 function setupView(){showNav(null);const d=Object.assign({},window.SPROF||{});if(!d.name&&window.SUNAME)d.name=window.SUNAME;
  app.innerHTML=`<div class="wrap"><h2 class="pageTitle" style="text-align:center">Complete Your Profile</h2><p class="mu" style="text-align:center;margin:0 0 6px">One last step — tell us a bit about yourself.<br>एक आखिरी स्टेप — अपने बारे में थोड़ा बताइए।</p>${pfFormHtml(d,true)}<p style="text-align:center"><a href="javascript:void 0" onclick="auth.signOut()">Logout</a></p></div>`;scrollTo(0,0)}
