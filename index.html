@@ -1260,14 +1260,14 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
  return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Mock test ke sawal aur options par bhi lagta hai. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: kagaz jaisa halka peela, aankhon par aaram. <b>Night</b>: kam roshni mein, neeli roshni kam wala garam dark mode. Normal mein upar wala Dark/Light theme chalta hai.</p></div>`+y3dBlinkCard())}
 // ===== END YSH PLUS 3 =====
 
-const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['idcard','🪪','Digital Aspirant ID Card','Apna official Yash Study Hub Aspirant ID Card share karein'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
+const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['planner','🗓️','Weekly Planner / प्लानर','Din ke hisab se study plan, timer se auto-tick'],['pomodoro','🍅','Pomodoro','15–60 min focus timer, kisi bhi screen par chalta rahega'],['vocab','🔤','Vocab Revision / वोकैब','Spaced repetition se words yaad karein'],['heatmap','🟩','Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['edrill','🔢','Exam Rapid Drills','Number Series, Quadratic (x vs y), % / Squares / Cubes'],['engdrill','🔤','Spellings & Phrasal Verbs','Misspelled words, Confusing pairs & Phrasal verbs'],['exams','🎯','Multi-Exam Countdown','Multiple exam dates, days left & personal checklist'],['audio','🔊','Audio Revision Mode','Word of the Day, Phrasal Verbs & Notes sun kar padhein'],['pdfmarks','🔖','PDF Page Bookmarks','Saved PDF page numbers aur quick margin notes'],['studycard','🖼️','Daily Study Card PNG','Apna daily progress card image download/share karein'],['idcard','🪪','Digital Aspirant ID Card','Apna official Yash Study Hub Aspirant ID Card share karein'],['alpha','🔤','Alphabet & Opposite Trainer','A=1..Z=26 & A↔Z Reasoning speed booster'],['gkmatch','🧩','Tap-to-Match GK Game','HQ, National Parks, Dams & Polity Articles match'],['rcreader','📖','RC Speed Reader (WPM)','Guided pacer + live reading speed trainer'],['cutoff','🎯','Cutoff & Attempt Simulator','Safe attempts & negative marking calculator'],['challenge','🏆','7-Day Personal Challenge','Daily check-in challenge + trophy unlock'],['mixer','🎧','Focus Sound Mixer','Rain + Brown Noise + Calm Lo-Fi Hum mixer'],['search','🔎','Search / खोजें','Batch, video, PDF, mock ya notes khojein'],['reading','🔆','Font & Reading Mode','Text size, Sepia aur Night mode'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','SSC / AHC RO-ARO / NTPC live WPM & accuracy'],['warmup','🧩','Brain Warm-up / ब्रेन वॉर्म-अप','Roz ka 2-min Number Series & logic challenge'],['backup','📁','Backup / बैकअप','Progress ki file export / import']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Typing Test…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width:100%"><a class="card" href="#/mistakebook" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">📕</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mistake Book</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">गलती नोटबुक</small></span></a><a class="card" href="#/formulas" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">⚡</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pocket Formulas</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8 Tabs • Daily</small></span></a></div>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
 const yGridTileSmart=()=>`<a class="card" href="#/smartstudy" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🚀</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Smart Study</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Plan, Maths, Syllabus, GK, Drill…</small></a>`;
 const yGridTileTools=()=>`<a class="card" href="#/studytools" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🛠️</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Study Tools</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Timer, Badges, Notes, Calculators…</small></a>`;
-async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Trends</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('heatmap','🟩','84d Heatmap & Trend','Consistency & graph')}${mk('audio','🔊','Audio Revision','Hands-free listen')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
-async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('audio','🔊','Audio Revision','Listen hands-free')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
+async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Trends</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('heatmap','🟩','84d Heatmap & Trend','Consistency & graph')}${mk('audio','🔊','Audio Revision','Hands-free listen')}${mk('alpha','🔤','Alphabet Trainer','A=1..Z=26 & A↔Z')}${mk('gkmatch','🧩','GK Match Game','Parks, HQ, Polity')}${mk('rcreader','📖','RC Speed Reader','WPM & Pacer')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
+async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('audio','🔊','Audio Revision','Listen hands-free')}${mk('cutoff','🎯','Cutoff Simulator','Safe attempts calc')}${mk('challenge','🏆','7-Day Challenge','Trophy unlock')}${mk('mixer','🎧','Sound Mixer','Rain & Lo-Fi mix')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
 // ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
 const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
 const yCaOn=()=>J.get('caPics',true)!==false;
@@ -2071,9 +2071,230 @@ async function zAspIdCard(){
 }
 // ===== END YSH WELCOME & ID CARD =====
 
+
+// ===== YSH 6 EXTRA ZERO-DB FEATURES (0 Firestore reads/writes, 100% client-side) =====
+
+// --- 1. ALPHABET POSITION (A=1..Z=26) & OPPOSITE-LETTER (A<->Z) SPEED TRAINER ---
+const ZAL={mode:'a2n',q:null,ans:null,ok:0,tot:0,stk:0,ref:false};
+const ZAL_ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function zalGen(){
+ ZAL.ans=null;
+ const idx=Math.floor(Math.random()*26),ch=ZAL_ABC[idx],num=idx+1,opp=ZAL_ABC[25-idx];
+ let prompt='',correct='',opts=new Set();
+ if(ZAL.mode=='a2n'){
+  prompt=`Position of letter “${ch}” = ?`;correct=String(num);opts.add(correct);
+  while(opts.size<4){const o=Math.max(1,Math.min(26,num+(Math.floor(Math.random()*5)+1)*(Math.random()<.5?1:-1)));opts.add(String(o))}
+ }else if(ZAL.mode=='n2a'){
+  prompt=`Which letter is at position #${num}?`;correct=ch;opts.add(correct);
+  while(opts.size<4)opts.add(ZAL_ABC[Math.floor(Math.random()*26)]);
+ }else{
+  prompt=`Opposite pair of “${ch}” (A↔Z) = ?`;correct=opp;opts.add(correct);
+  while(opts.size<4)opts.add(ZAL_ABC[Math.floor(Math.random()*26)]);
+ }
+ const arr=[...opts].sort(()=>Math.random()-.5);
+ ZAL.q={prompt,opts:arr,ci:arr.indexOf(correct),exp:`${ch} = ${num} · Opposite: ${ch} ↔ ${opp}`};
+ zalDraw();
+}
+function zalPick(i){
+ if(ZAL.ans!==null||!ZAL.q)return;ZAL.ans=i;ZAL.tot++;
+ if(i===ZAL.q.ci){ZAL.ok++;ZAL.stk++;const b=J.get('alphaBest',0);if(ZAL.stk>b)J.set('alphaBest',ZAL.stk);try{xpAdd(1)}catch(e){}}
+ else ZAL.stk=0;
+ zalDraw();
+}
+function zalDraw(){
+ const el=document.getElementById('zalW');if(!el)return;if(!ZAL.q)return zalGen();
+ const q=ZAL.q,best=J.get('alphaBest',0);
+ const refHtml=ZAL.ref?`<div class="card" style="font-size:11.5px;line-height:1.7"><b>Quick Cheat-Sheet (EJOTY: 5,10,15,20,25):</b><br>${[...ZAL_ABC].slice(0,13).map((c,i)=>`<span style="display:inline-block;min-width:74px"><b>${c}</b>=${i+1} ↔ <b>${ZAL_ABC[25-i]}</b>=${26-i}</span>`).join(' ')}</div>`:'';
+ el.innerHTML=`<div class="chips"><a class="chip ${ZAL.mode=='a2n'?'on':''}" onclick="ZAL.mode='a2n';zalGen()">A → 1</a><a class="chip ${ZAL.mode=='n2a'?'on':''}" onclick="ZAL.mode='n2a';zalGen()">1 → A</a><a class="chip ${ZAL.mode=='opp'?'on':''}" onclick="ZAL.mode='opp';zalGen()">A ↔ Z Opposite</a><a class="chip ${ZAL.ref?'on':''}" onclick="ZAL.ref=!ZAL.ref;zalDraw()">📋 Table</a></div>`
+  +`<p class="mu" style="font-size:12px">Score: <b>${ZAL.ok}/${ZAL.tot}</b> · Streak: <b>🔥 ${ZAL.stk}</b> · Best: <b>${best}</b></p>`
+  +refHtml
+  +`<div class="card" style="text-align:center"><div style="font-size:20px;font-weight:800;color:var(--ac);margin:6px 0 12px">${esc(q.prompt)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`
+  +q.opts.map((o,i)=>{let st='';if(ZAL.ans!==null){if(i===q.ci)st='background:color-mix(in srgb,var(--okc) 18%,transparent);border-color:var(--okc);';else if(i===ZAL.ans)st='background:color-mix(in srgb,var(--bad) 18%,transparent);border-color:var(--bad);'}return `<button class="s" style="font-size:17px;font-weight:800;padding:13px;${st}" onclick="zalPick(${i})">${esc(o)}</button>`}).join('')
+  +`</div>${ZAL.ans!==null?`<div style="margin-top:10px;padding:8px;border-radius:10px;background:var(--card2);font-size:12.5px"><b>${ZAL.ans===q.ci?'✅ Fast & Correct!':'❌ Try Again'}</b> — ${esc(q.exp)}</div><button class="p" style="width:100%;margin-top:9px" onclick="zalGen()">Next →</button>`:''}</div>`;
+}
+async function zAlphaTrainer(){setTimeout(zalDraw,0);return wrap(back+`<h2 class="pageTitle">🔤 Alphabet &amp; Opposite Speed Trainer</h2><div id="zalW"></div>`)}
+
+// --- 2. TAP-TO-MATCH STATIC GK & BANKING GAME ---
+const ZGM_PACKS={
+ hq:[['RBI','Mumbai'],['SEBI','Mumbai'],['NABARD','Mumbai'],['SIDBI','Lucknow'],['IRDAI','Hyderabad'],['IMF','Washington D.C.'],['World Bank','Washington D.C.'],['ADB','Manila'],['WTO','Geneva'],['WHO','Geneva']],
+ park:[['Jim Corbett','Uttarakhand'],['Kaziranga','Assam'],['Gir Forest','Gujarat'],['Kanha','Madhya Pradesh'],['Ranthambore','Rajasthan'],['Sundarbans','West Bengal'],['Periyar','Kerala'],['Bandipur','Karnataka'],['Simlipal','Odisha'],['Dachigam','Jammu & Kashmir']],
+ dam:[['Tehri Dam','Bhagirathi'],['Bhakra Nangal','Sutlej'],['Hirakud Dam','Mahanadi'],['Sardar Sarovar','Narmada'],['Nagarjuna Sagar','Krishna'],['Mettur Dam','Kaveri'],['Indira Sagar','Narmada'],['Salal Dam','Chenab']],
+ art:[['Article 14','Equality before Law'],['Article 17','Abolition of Untouchability'],['Article 21','Right to Life'],['Article 32','Constitutional Remedies'],['Article 40','Village Panchayats'],['Article 51A','Fundamental Duties'],['Article 110','Money Bill'],['Article 280','Finance Commission'],['Article 324','Election Commission'],['Article 352','National Emergency']]
+};
+const ZGM={pack:'hq',pairs:[],right:[],selL:null,done:{},err:0,wins:0};
+function zgmStart(pk){
+ if(pk)ZGM.pack=pk;
+ const src=ZGM_PACKS[ZGM.pack]||ZGM_PACKS.hq;
+ const pick=src.slice().sort(()=>Math.random()-.5).slice(0,5);
+ ZGM.pairs=pick;ZGM.right=pick.map((p,i)=>({i,txt:p[1]})).sort(()=>Math.random()-.5);
+ ZGM.selL=null;ZGM.done={};ZGM.err=0;zgmDraw();
+}
+function zgmLeft(i){if(ZGM.done[i])return;ZGM.selL=i;zgmDraw()}
+function zgmRight(ri){
+ if(ZGM.selL===null)return toast('Pehle left side se ek item select karein');
+ const r=ZGM.right[ri];if(!r||ZGM.done[r.i])return;
+ if(r.i===ZGM.selL){
+  ZGM.done[r.i]=true;ZGM.selL=null;
+  if(Object.keys(ZGM.done).length===ZGM.pairs.length){ZGM.wins++;try{xpAdd(5);yCelebrate('🎉 Round Cleared! +5 XP')}catch(e){toast('🎉 Round Cleared!')}}
+ }else{ZGM.err++;toast('❌ Wrong match — try again')}
+ zgmDraw();
+}
+function zgmDraw(){
+ const el=document.getElementById('zgmW');if(!el)return;if(!ZGM.pairs.length)return zgmStart('hq');
+ const tabs=[['hq','🏦 HQ & Orgs'],['park','🌳 Nat. Parks'],['dam','💧 Dams & Rivers'],['art','🏛️ Polity Articles']];
+ const allDone=Object.keys(ZGM.done).length===ZGM.pairs.length;
+ el.innerHTML=`<div class="chips">${tabs.map(([k,l])=>`<a class="chip ${ZGM.pack==k?'on':''}" onclick="zgmStart('${k}')">${l}</a>`).join('')}</div>`
+  +`<p class="mu" style="font-size:12px">Matched: <b>${Object.keys(ZGM.done).length}/${ZGM.pairs.length}</b> · Mistakes: <b>${ZGM.err}</b> · Rounds Won: <b>🏆 ${ZGM.wins}</b></p>`
+  +`<div class="card"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`
+  +`<div style="display:grid;gap:7px">${ZGM.pairs.map((p,i)=>`<button class="s" style="padding:10px 8px;font-size:12.5px;${ZGM.done[i]?'opacity:.45;border-color:var(--okc);':ZGM.selL===i?'background:var(--ac);color:#fff;border-color:var(--ac);':''}" onclick="zgmLeft(${i})">${ZGM.done[i]?'✅ ':''}${esc(p[0])}</button>`).join('')}</div>`
+  +`<div style="display:grid;gap:7px">${ZGM.right.map((r,ri)=>`<button class="s" style="padding:10px 8px;font-size:12.5px;${ZGM.done[r.i]?'opacity:.45;border-color:var(--okc);':''}" onclick="zgmRight(${ri})">${ZGM.done[r.i]?'✅ ':''}${esc(r.txt)}</button>`).join('')}</div>`
+  +`</div>${allDone?`<button class="p" style="width:100%;margin-top:12px" onclick="zgmStart()">Next Round / अगला राउंड →</button>`:''}</div>`;
+}
+async function zGkMatch(){setTimeout(zgmDraw,0);return wrap(back+`<h2 class="pageTitle">🧩 Tap-to-Match Static GK Game</h2><div id="zgmW"></div>`)}
+
+// --- 3. RC SPEED READER (READING COMPREHENSION WPM TRAINER) ---
+const ZRC_TEXTS=[
+ ['Monetary Policy & Inflation','Central banks across emerging economies face a delicate balancing act between containing retail inflation and sustaining credit growth. When food and energy prices surge due to erratic monsoons or supply bottlenecks, policymakers often hold repo rates steady to anchor inflation expectations. However, prolonged high borrowing costs can dampen private capital expenditure and slow small business expansion. Effective monetary transmission therefore depends not only on rate decisions, but also on clear forward guidance and liquidity management across the banking system.'],
+ ['Digital Public Infrastructure','India’s Unified Payments Interface has transformed everyday commerce by making instant bank-to-bank transfers nearly costless. Small street vendors, rural cooperatives, and urban enterprises alike now build verifiable digital transaction histories, which in turn unlock formal micro-credit. As interoperability expands across borders, strong cybersecurity standards, real-time fraud monitoring, and consumer grievance redressal remain essential pillars to preserve public trust in digital finance.'],
+ ['Green Hydrogen & Energy Shift','Transitioning heavy industries such as steel, fertilizer, and refining away from fossil fuels requires clean alternatives that batteries alone cannot supply. Green hydrogen, produced by splitting water using renewable electricity, offers a promising decarbonization pathway. Scaling this ecosystem demands lower electrolyzer costs, dedicated transmission corridors, and predictable long-term off-take agreements that give domestic manufacturers the confidence to invest at scale.']
+];
+const ZRC={idx:0,startAt:0,wpm:0,pacer:false,targetWpm:220,hl:-1,t:null};
+function zrcStop(){if(ZRC.t){clearInterval(ZRC.t);ZRC.t=null}ZRC.pacer=false;ZRC.hl=-1}
+function zrcStart(){
+ zrcStop();ZRC.startAt=Date.now();ZRC.wpm=0;
+ if(ZRC.targetWpm>0){
+  ZRC.pacer=true;ZRC.hl=0;
+  const words=ZRC_TEXTS[ZRC.idx][1].split(/\s+/),ms=Math.max(120,Math.round(60000/ZRC.targetWpm));
+  ZRC.t=setInterval(()=>{ZRC.hl++;if(ZRC.hl>=words.length){zrcFinish();return}zrcDraw()},ms);
+ }
+ zrcDraw();
+}
+function zrcFinish(){
+ const words=ZRC_TEXTS[ZRC.idx][1].split(/\s+/).length,sec=Math.max(2,(Date.now()-(ZRC.startAt||Date.now()))/1000);
+ zrcStop();ZRC.wpm=Math.round(words*60/sec);ZRC.startAt=0;
+ const b=J.get('rcBestWpm',0);if(ZRC.wpm>b)J.set('rcBestWpm',ZRC.wpm);
+ toast(`📖 Reading Speed: ${ZRC.wpm} WPM!`);zrcDraw();
+}
+function zrcDraw(){
+ const el=document.getElementById('zrcW');if(!el)return;
+ const [ttl,body]=ZRC_TEXTS[ZRC.idx],words=body.split(/\s+/),best=J.get('rcBestWpm',0);
+ const rendered=ZRC.hl>=0?words.map((w,i)=>i===ZRC.hl?`<mark style="background:var(--gold);color:#0b1240;padding:1px 3px;border-radius:4px">${esc(w)}</mark>`:esc(w)).join(' '):esc(body);
+ const tier=ZRC.wpm>=240?'🔥 PO Topper Speed':ZRC.wpm>=160?'✅ Exam Ready':'📈 Keep Practicing';
+ el.innerHTML=`<div class="chips">${ZRC_TEXTS.map((p,i)=>`<a class="chip ${ZRC.idx==i?'on':''}" onclick="zrcStop();ZRC.idx=${i};ZRC.wpm=0;ZRC.startAt=0;zrcDraw()">${esc(p[0].split(' ')[0])}</a>`).join('')}</div>`
+  +`<div class="chips"><span class="mu" style="font-size:12px;align-self:center">Pacer:</span>${[0,180,220,260,300].map(v=>`<a class="chip ${ZRC.targetWpm==v?'on':''}" onclick="ZRC.targetWpm=${v};zrcDraw()">${v===0?'Off':v+' WPM'}</a>`).join('')}</div>`
+  +`<div class="card"><b>${esc(ttl)}</b> <small class="mu">(${words.length} words · Best: ${best} WPM)</small><p style="font-size:14.5px;line-height:1.7;margin:10px 0">${rendered}</p>`
+  +`<div class="row">${ZRC.startAt?`<button class="p" style="flex:1" onclick="zrcFinish()">⏹ I Finished Reading</button>`:`<button class="p" style="flex:1" onclick="zrcStart()">▶️ Start Reading Timer</button>`}</div>`
+  +(ZRC.wpm?`<div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--card2);text-align:center"><b style="font-size:18px;color:var(--ac)">${ZRC.wpm} WPM</b><div class="mu" style="font-size:12px">${tier}</div></div>`:'')+`</div>`;
+}
+window.addEventListener('hashchange',()=>{if(ZRC.t&&!location.hash.startsWith('#/rcreader'))zrcStop()});
+async function zRcReader(){setTimeout(zrcDraw,0);return wrap(back+`<h2 class="pageTitle">📖 RC Speed Reader (WPM Trainer)</h2><div id="zrcW"></div>`)}
+
+// --- 4. CUTOFF & SAFE-ATTEMPT SIMULATOR ---
+const ZCS={tot:100,mp:1,neg:0.25,att:78,acc:85,cut:68};
+function zcsDraw(){
+ const el=document.getElementById('zcsW');if(!el)return;
+ const cor=Math.round(ZCS.att*ZCS.acc/100),wrg=ZCS.att-cor,net=(cor*ZCS.mp-wrg*ZCS.neg),lost=wrg*ZCS.neg;
+ const ok=net>=ZCS.cut,perAtt=(ZCS.acc/100)*ZCS.mp-((100-ZCS.acc)/100)*ZCS.neg;
+ const needAtt=perAtt>0?Math.ceil(ZCS.cut/perAtt):999;
+ const row=(lbl,val,min,max,step,k)=>`<div style="margin:8px 0"><div class="row" style="margin:0;font-size:12.5px"><span>${lbl}</span><b>${val}</b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" oninput="ZCS.${k}=+this.value;if(ZCS.att>ZCS.tot)ZCS.att=ZCS.tot;zcsDraw()" style="width:100%;margin:3px 0"></div>`;
+ el.innerHTML=`<div class="card" style="text-align:center;border-color:${ok?'var(--okc)':'var(--bad)'}"><div class="mu" style="font-size:12px">Projected Net Score</div><div style="font-size:32px;font-weight:900;color:${ok?'var(--okc)':'var(--bad)'}">${net.toFixed(2)} / ${(ZCS.tot*ZCS.mp).toFixed(0)}</div><div style="font-size:13px;font-weight:700;margin-top:4px">${ok?'✅ Safe Above Cutoff (+'+(net-ZCS.cut).toFixed(2)+')':'⚠️ Below Cutoff (−'+(ZCS.cut-net).toFixed(2)+')'}</div><div class="mu" style="font-size:12px;margin-top:5px">Correct: <b>${cor}</b> · Wrong: <b>${wrg}</b> · Negative Loss: <b>−${lost.toFixed(2)}</b></div><div style="font-size:12px;margin-top:6px;padding:7px;border-radius:8px;background:var(--card2)">At <b>${ZCS.acc}%</b> accuracy, you need at least <b>${needAtt<=ZCS.tot?needAtt+' attempts':'higher accuracy'}</b> to clear ${ZCS.cut}.</div></div>`
+  +`<div class="card">`
+  +row('Total Questions',ZCS.tot,30,200,5,'tot')
+  +row('Your Attempts',ZCS.att,5,ZCS.tot,1,'att')
+  +row('Expected Accuracy (%)',ZCS.acc,40,100,1,'acc')
+  +row('Target Cutoff Marks',ZCS.cut,10,ZCS.tot*ZCS.mp,1,'cut')
+  +`<div class="chips"><span class="mu" style="font-size:12px;align-self:center">Negative:</span>${[0,0.25,0.33,0.5].map(n=>`<a class="chip ${ZCS.neg==n?'on':''}" onclick="ZCS.neg=${n};zcsDraw()">−${n}</a>`).join('')}</div></div>`;
+}
+async function zCutoffSim(){setTimeout(zcsDraw,0);return wrap(back+`<h2 class="pageTitle">🎯 Cutoff &amp; Safe-Attempt Simulator</h2><div id="zcsW"></div>`)}
+
+// --- 5. 7-DAY PERSONAL CHALLENGE & TROPHY ROOM ---
+const ZCH_PRESETS=[
+ {id:'q50',title:'7 Days × 50 Questions',sub:'Roz kam se kam 50 Qs practice karein',target:7},
+ {id:'m60',title:'7 Days × 60 Min Study',sub:'Roz 1 ghanta focus timer/study',target:7},
+ {id:'mk5',title:'5 Mock Tests in 7 Days',sub:'Is hafte 5 full/sectional mocks',target:5}
+];
+function zchStart(id){
+ const p=ZCH_PRESETS.find(x=>x.id==id)||ZCH_PRESETS[0];
+ J.set('challenge7',{id:p.id,title:p.title,sub:p.sub,target:p.target,days:{},started:dayKey()});
+ toast('🏆 7-Day Challenge started!');route();
+}
+function zchTick(){
+ const c=J.get('challenge7',null);if(!c)return;
+ const td=dayKey();c.days=c.days||{};c.days[td]=true;J.set('challenge7',c);
+ const n=Object.keys(c.days).length;
+ if(n>=c.target){
+  const t=J.get('trophies',[]);if(!t.some(x=>x.started===c.started&&x.id===c.id)){t.unshift({id:c.id,title:c.title,started:c.started,won:td});J.set('trophies',t.slice(0,30))}
+  try{xpAdd(50);yCelebrate('🏆 Challenge Completed! Trophy Unlocked (+50 XP)')}catch(e){toast('🏆 Trophy Unlocked! +50 XP')}
+ }else toast(`✅ Day ${n}/${c.target} checked in!`);
+ route();
+}
+function zchReset(){J.set('challenge7',null);route()}
+async function zChallenge(){
+ const c=J.get('challenge7',null),tr=J.get('trophies',[]),td=dayKey();
+ let body='';
+ if(c){
+  const n=Object.keys(c.days||{}).length,pct=Math.min(100,Math.round(n/c.target*100)),doneToday=!!(c.days||{})[td];
+  body=`<div class="card"><b>🔥 Active: ${esc(c.title)}</b><div class="mu" style="font-size:12px;margin-top:2px">${esc(c.sub)} · Progress: <b>${n}/${c.target}</b> (${pct}%)</div><div class="bar"><i style="width:${pct}%"></i></div>`
+   +`<div class="row" style="justify-content:center;gap:6px;margin:10px 0">${[...Array(c.target)].map((_,i)=>`<span style="width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:${i<n?'var(--okc)':'var(--card2)'};color:${i<n?'#fff':'var(--tx70)'}">${i<n?'✓':i+1}</span>`).join('')}</div>`
+   +`<div class="row">${n>=c.target?'<b style="color:var(--okc)">🏆 Completed!</b>':`<button class="p" ${doneToday?'disabled':''} onclick="zchTick()">${doneToday?'✅ Today Done':'✓ Check-in Today'}</button>`}<button class="s" onclick="zchReset()">Change Challenge</button></div></div>`;
+ }else{
+  body=`<div class="card"><b>Pick a 7-Day Personal Challenge</b><div style="display:grid;gap:8px;margin-top:10px">${ZCH_PRESETS.map(p=>`<button class="s" style="text-align:left;padding:11px" onclick="zchStart('${p.id}')"><b>🎯 ${esc(p.title)}</b><br><small class="mu">${esc(p.sub)}</small></button>`).join('')}</div></div>`;
+ }
+ const trHtml=tr.length?`<div class="card"><b>🏆 Unlocked Trophies (${tr.length})</b>${tr.map(x=>`<div style="font-size:13px;margin-top:6px">🏆 <b>${esc(x.title)}</b> <small class="mu">(${esc(x.won)})</small></div>`).join('')}</div>`:'';
+ return wrap(back+`<h2 class="pageTitle">🏆 7-Day Personal Challenge</h2>`+body+trHtml);
+}
+
+// --- 6. CUSTOM FOCUS SOUND MIXER (PURE WEB AUDIO API, 0 MP3 DOWNLOADS) ---
+const ZMX={ctx:null,on:false,g:{rain:null,brown:null,hum:null},v:{rain:45,brown:25,hum:20},tmr:null};
+function zmxStop(){
+ ZMX.on=false;if(ZMX.tmr){clearTimeout(ZMX.tmr);ZMX.tmr=null}
+ try{if(ZMX.ctx)ZMX.ctx.close()}catch(e){}
+ ZMX.ctx=null;ZMX.g={rain:null,brown:null,hum:null};zmxDraw();
+}
+function zmxStart(){
+ zmxStop();
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return toast('AudioContext not supported');
+  const ctx=new AC(),bufLen=ctx.sampleRate*2;
+  const makeNoise=(brown)=>{
+   const buf=ctx.createBuffer(1,bufLen,ctx.sampleRate),d=buf.getChannelData(0);let last=0;
+   for(let i=0;i<bufLen;i++){const w=Math.random()*2-1;d[i]=brown?(last=(last+0.02*w)/1.02)*3.2:w*0.25}
+   const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;return src;
+  };
+  const rSrc=makeNoise(false),rFlt=ctx.createBiquadFilter();rFlt.type='bandpass';rFlt.frequency.value=950;
+  const rGain=ctx.createGain();rGain.gain.value=ZMX.v.rain/350;rSrc.connect(rFlt);rFlt.connect(rGain);rGain.connect(ctx.destination);rSrc.start();
+  const bSrc=makeNoise(true),bGain=ctx.createGain();bGain.gain.value=ZMX.v.brown/500;bSrc.connect(bGain);bGain.connect(ctx.destination);bSrc.start();
+  const osc=ctx.createOscillator(),hGain=ctx.createGain();osc.type='sine';osc.frequency.value=174;hGain.gain.value=ZMX.v.hum/900;osc.connect(hGain);hGain.connect(ctx.destination);osc.start();
+  ZMX.ctx=ctx;ZMX.g={rain:rGain,brown:bGain,hum:hGain};ZMX.on=true;zmxDraw();
+ }catch(e){toast('Could not start sound mixer')}
+}
+function zmxVol(k,val){
+ ZMX.v[k]=+val;
+ if(ZMX.g[k])ZMX.g[k].gain.value=+val/(k=='rain'?350:k=='brown'?500:900);
+ const s=document.getElementById('zmv_'+k);if(s)s.textContent=val+'%';
+}
+function zmxSleep(mins){
+ if(ZMX.tmr)clearTimeout(ZMX.tmr);
+ if(!mins){toast('Sleep timer off');return}
+ ZMX.tmr=setTimeout(()=>{zmxStop();toast('🎧 Sound Mixer auto-stopped')},mins*60000);
+ toast(`⏱️ Auto-stop set for ${mins} min`);
+}
+function zmxDraw(){
+ const el=document.getElementById('zmxW');if(!el)return;
+ const sl=(k,l)=>`<div style="margin:10px 0"><div class="row" style="margin:0;font-size:13px"><b>${l}</b><span id="zmv_${k}" class="mu">${ZMX.v[k]}%</span></div><input type="range" min="0" max="100" value="${ZMX.v[k]}" oninput="zmxVol('${k}',this.value)" style="width:100%"></div>`;
+ el.innerHTML=`<div class="card">`
+  +sl('rain','🌧️ Soft Rain')
+  +sl('brown','🌊 Deep Brown Noise (Library)')
+  +sl('hum','🔔 Calm Lo-Fi Hum (174 Hz)')
+  +`<div class="row" style="margin-top:12px"><button class="p" style="flex:1" onclick="${ZMX.on?'zmxStop()':'zmxStart()'}">${ZMX.on?'⏹ Stop Mixer':'▶️ Play Study Mix'}</button></div>`
+  +`<div class="chips" style="margin-top:10px"><span class="mu" style="font-size:12px;align-self:center">Auto-Stop:</span>${[15,30,60].map(m=>`<a class="chip" onclick="zmxSleep(${m})">${m}m</a>`).join('')}</div></div>`;
+}
+async function zSoundMixer(){setTimeout(zmxDraw,0);return wrap(back+`<h2 class="pageTitle">🎧 Custom Focus Sound Mixer</h2><div id="zmxW"></div><p class="mu" style="font-size:11.5px">100% Web Audio API — 0 MB data, bina internet bhi chalta hai.</p>`)}
+// ===== END YSH 6 EXTRA ZERO-DB FEATURES =====
+
 // ===== END YSH ZERO-DB 7 FEATURES =====
 
-const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
+const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),alpha:()=>zAlphaTrainer(),gkmatch:()=>zGkMatch(),rcreader:()=>zRcReader(),cutoff:()=>zCutoffSim(),challenge:()=>zChallenge(),mixer:()=>zSoundMixer(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
 async revmock(){const tp=window.RMK;if(!tp||!tp.items.length)return wrap(back+'<p class="mu">Open <a href="#/revision">Smart Revision</a> to start.</p>');const Q=tp.items,t={title:'Revision Mock: '+tp.name,questions:Q,durationMinutes:Q.length<5?5:Q.length,marksPerQuestion:1,negativeMarks:0,subject:tp.name};
  window.T={t,Q,id:'',start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi',rev:true};return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
 async notes(){const L=notesSorted();return wrap(back+`<h2 class="pageTitle">My Notes / मेरे नोट्स</h2><div class="row"><input id="nq" placeholder="Search notes / नोट्स खोजें" oninput="notesFilter(this.value)" style="flex:1;min-width:160px;margin:0"><a class="btnlink" href="#/note/new" style="margin:0">+ New note</a></div>`+(L.length?'<div id="nl">'+L.map(noteCard).join('')+'</div>':'<div class="card">No notes yet. Tap “New note”.<br><span class="mu">अभी कोई नोट नहीं। “New note” दबाएँ।</span></div>')+`<p class="mu">Notes are saved on this browser (max 200). / नोट्स इसी ब्राउज़र में सेव होते हैं (अधिकतम 200)।</p>`)},
