@@ -494,6 +494,11 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 .topbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(15.5px,4.5vw,18px);line-height:1.2}
 .topbar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10.5px,3vw,12px);line-height:1.25;margin-top:2px}
 .topbar .bell{flex:none}
+
+/* Compact Smart Greeting refresh-only reminder dot */
+.zgd-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.zgd-dot{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.25);animation:zgdPulse 1.6s infinite}
+@keyframes zgdPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.72}}
 /* ===== END YSH 3D UI SYSTEM ===== */
 
 </style><style id="yread">
@@ -1964,6 +1969,13 @@ function zMemberCode(){
  if(!c){const n=1000+Math.floor(Math.random()*9000);c='YSH-'+new Date().getFullYear()+'-'+n;J.set('memberCode',c)}
  return c;
 }
+let _zgdSeen=false;
+function zGreetDotOpen(){
+ _zgdSeen=true;
+ const b=document.getElementById('zgdBtn');if(b)b.style.display='none';
+ const t=document.getElementById('zgdTip');if(t)t.style.display='flex';
+}
+function zGreetDotClose(){const t=document.getElementById('zgdTip');if(t)t.style.display='none'}
 function zSmartGreeting(name){
  const hr=new Date().getHours();
  const g=hr>=5&&hr<12?['☀️','Good Morning','Naya din, naya target — aaj ka goal crack karein!']
@@ -1971,10 +1983,13 @@ function zSmartGreeting(name){
   :hr>=17&&hr<22?['🌆','Good Evening','Shaam ka ek Mock Test ya Daily Quiz lagayein!']
   :['🌙','Late Night Warrior','Shant raat ki mehnat sabse zyada yaad rehti hai!'];
  const nm=String(name||'').trim()||'Aspirant',dr=J.get('dreamExam','');
- return `<div class="card" style="margin:0 0 10px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
+ return `<div class="card" style="margin:0 0 10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px">`
   +`<div style="min-width:0;flex:1"><div style="font-size:14.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${g[0]} ${g[1]}, <span style="color:var(--ac)">${esc(nm)}</span>!</div>`
-  +`<div class="mu" style="font-size:11.5px;margin-top:2px;line-height:1.3">${esc(g[2])}${dr?` · <b style="color:var(--ac)">🎯 ${esc(dr)}</b>`:''}</div></div>`
-  +`<a href="#/idcard" class="s" style="flex:none;text-decoration:none;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap">🪪 ID Card</a></div>`;
+  +(dr?`<div style="font-size:11px;font-weight:700;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">🎯 ${esc(dr)}</div>`:'')
+  +`</div><div style="display:flex;align-items:center;gap:6px;flex:none">`
+  +(_zgdSeen?'':`<button type="button" id="zgdBtn" class="zgd-btn" onclick="zGreetDotOpen()" title="Daily Reminder"><span class="zgd-dot"></span></button>`)
+  +`<a href="#/idcard" class="s" style="text-decoration:none;padding:6px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap">🪪 ID Card</a></div></div>`
+  +`<div id="zgdTip" class="card" style="display:none;margin:-4px 0 10px;padding:9px 12px;align-items:center;justify-content:space-between;gap:8px;font-size:12px"><span>${g[0]} <b>Reminder:</b> ${esc(g[2])}</span><button type="button" class="s" style="padding:3px 8px" onclick="zGreetDotClose()">✕</button></div>`;
 }
 function zWelcomePick(exam){
  if(exam)J.set('dreamExam',exam);
