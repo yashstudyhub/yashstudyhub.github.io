@@ -650,6 +650,7 @@ html.land #w5ScratchOv.side{top:0;bottom:0;left:auto;right:0;width:52vw;max-widt
 #w5ScratchCvs{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 /* ===== END YSH 5 ZERO-DB FEATURES CSS ===== */
 </style>
+<script>window._pwaEvt=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window._pwaEvt=e;if(typeof window._onPwaReady==='function')window._onPwaReady();});window.addEventListener('appinstalled',function(){window._pwaEvt=null;var p=document.getElementById('yshPwaPop');if(p)p.remove();try{localStorage.setItem('ysh_pwa_dis',String(Date.now()));}catch(e){}});</script>
 </head><body>
 <div class="shell">
  <aside class="side" id="side"></aside>
@@ -2440,8 +2441,7 @@ async function zSoundMixer(){setTimeout(zmxDraw,0);return wrap(back+`<h2 class="
 
 
 // ===== YSH PWA INSTALL PROMPT + AUTO STUDY TIME TRACKER (0 Firestore reads/writes) =====
-window._pwaEvt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._pwaEvt=e});
+/* beforeinstallprompt captured early in <head> via window._pwaEvt */
 function zIsPwa(){try{return matchMedia('(display-mode:standalone)').matches||navigator.standalone===true}catch(e){return false}}
 async function zInstallPwa(){
  try{
@@ -5245,17 +5245,38 @@ rfInit();
       pt.appendChild(el('small', '', 'वेब को बिना इंस्टॉल किए ऐप की तरह चलाने के लिए Install बटन पर टैप करके अपने फ़ोन पर App Shortcut बना लें'));
       pwa.appendChild(pt);
       var closePwa = function () { ls.set('ysh_pwa_dis', String(Date.now())); pwa.remove(); };
+      var tip = el('small', '', ''); tip.style.color = 'var(--yel,#ffff29)'; tip.style.display = 'none'; tip.style.fontWeight = '600';
+      pt.appendChild(tip);
       var ins = el('button', '', '📲 Install'); ins.type = 'button';
-      ins.onclick = function () {
-        ls.set('ysh_pwa_dis', String(Date.now()));
-        pwa.remove();
-        if (typeof zInstallPwa === 'function') zInstallPwa();
+      ins.onclick = async function () {
+        var ev = window._pwaEvt;
+        if (ev) {
+          window._pwaEvt = null;
+          pwa.remove();
+          try {
+            await ev.prompt();
+            var res = await ev.userChoice;
+            if (res && res.outcome === 'accepted') {
+              ls.set('ysh_pwa_dis', String(Date.now()));
+              if (typeof toast === 'function') toast('✅ App Shortcut phone me add ho gaya!');
+            }
+          } catch (e) {}
+          return;
+        }
+        var ua = navigator.userAgent || '';
+        var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        tip.textContent = isIOS
+          ? 'Safari: neeche Share (⬆) → Add to Home Screen dabayein'
+          : 'Chrome me khol kar ⋮ → Install app / Add to Home screen chunein';
+        tip.style.display = 'block';
       };
       var px = el('button', 'x', '✕'); px.type = 'button'; px.setAttribute('aria-label', 'Close'); px.onclick = closePwa;
       pwa.appendChild(ins); pwa.appendChild(px);
       document.body.appendChild(pwa);
     }
-    setTimeout(show, 3000);
+    window._onPwaReady = function () { show(); };
+    if (window._pwaEvt) show();
+    else setTimeout(show, 2500);
   } catch (e) {}
 })();
 </script></body></html>
