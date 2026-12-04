@@ -635,10 +635,12 @@ html:root[data-read] #space{display:none!important}
 #w5ScratchOv.open{display:flex}
 #w5ScratchOv.side{left:auto;width:52vw;max-width:620px;border-left:2px solid var(--ac);box-shadow:-8px 0 24px rgba(0,0,0,.28)}
 @media(max-width:700px){#w5ScratchOv.side{width:100%;max-width:none;top:36vh;left:0;border-left:none;border-top:2px solid var(--ac)}}
-.w5-sc-bar{background:var(--navy);color:#fff;padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-html.land .w5-sc-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 8px;gap:5px}
+.w5-sc-bar{flex:none;background:var(--navy);color:#fff;padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.w5-sc-bar>*{flex-shrink:0}
+html.land .w5-sc-bar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:36px;padding:4px max(10px,env(safe-area-inset-right)) 4px max(10px,env(safe-area-inset-left));gap:5px}
 html.land .w5-sc-bar::-webkit-scrollbar{display:none}
 html.land .w5-sc-btn{white-space:nowrap;padding:3px 7px;font-size:11px}
+html.land #w5ScratchOv.side{top:0;bottom:0;left:auto;right:0;width:52vw;max-width:560px;border-top:none;border-left:2px solid var(--ac)}
 .w5-sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0;min-height:0!important}
 .w5-sw.on{border-color:var(--gold);transform:scale(1.16)}
 .w5-sc-btn{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:7px;padding:4px 8px;font-size:11.5px;font-weight:700;cursor:pointer;min-height:0!important}
@@ -646,7 +648,6 @@ html.land .w5-sc-btn{white-space:nowrap;padding:3px 7px;font-size:11px}
 .w5-sc-close{background:#d22!important;color:#fff!important;border-color:#ff7b7b!important}
 .w5-sc-wrap{flex:1;position:relative;overflow:hidden}
 #w5ScratchCvs{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
-.w5-sc-hint{position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:600;color:var(--mu);background:var(--tile);padding:4px 9px;border-radius:7px;border:1px solid var(--line);pointer-events:none;opacity:.88}
 /* ===== END YSH 5 ZERO-DB FEATURES CSS ===== */
 </style>
 </head><body>
@@ -817,7 +818,7 @@ let lang='hi',timers=[];
 const clearT=()=>{timers.forEach(clearInterval);timers=[]};
 const tile=(h,i,t,s='')=>`<a class="card" href="#/${h}"><div class="i">${i}</div><b>${esc(t)}</b><small>${esc(s)}</small></a>`;
 const vcard=v=>{const id=yid(v.youtubeLink);return `<a class="card" href="#/play/${id}/${encodeURIComponent(v.title||'')}"><img loading="lazy" src="${esc(v.thumbUrl||'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg')}" alt=""><b>${esc(v.title)}</b></a>`};
-const back='<p><a href="javascript:history.back()">← Back</a></p>';
+const back='<p><a href="#/home" onclick="if(history.length>1){event.preventDefault();history.back();}">← Back</a></p>';
 const empty='<p class="mu">Abhi kuch nahi hai / अभी कुछ नहीं है।</p>';
 function enterFS(){try{const el=document.documentElement;if(document.fullscreenElement||document.webkitFullscreenElement)return;if(el.requestFullscreen)el.requestFullscreen({navigationUI:'hide'}).catch(()=>{});else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()}catch(e){}}
 function toggleFS(){try{if(document.fullscreenElement||document.webkitFullscreenElement){window._fsManualExit=true;(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{window._fsManualExit=false;enterFS()}}catch(e){}}
@@ -2539,7 +2540,6 @@ function w5ScratchEnsure(){
   </div>
   <div class="w5-sc-wrap" id="w5ScWrap">
    <canvas id="w5ScratchCvs"></canvas>
-   <div class="w5-sc-hint">Finger ya mouse se draw karein • Hide karne par bhi rough work safe rahega</div>
   </div>`;
  document.body.appendChild(ov);
  const cvs=document.getElementById('w5ScratchCvs'),ctx=cvs.getContext('2d');
@@ -4317,7 +4317,7 @@ function xpLevel(x){let l=1;while(xpAt(l+1)<=x){l++;if(l>200)break}return l}
 function xpInfo(){const t=J.get('xpTotal',0),lv=xpLevel(t),st=xpAt(lv),nx=xpAt(lv+1),d=J.get('xpDay',{day:'',n:0});return {total:t,level:lv,into:t-st,need:nx-st,today:d.day==dayKey()?d.n:0,title:XP_TITLE(lv)}}
 let xpPend=0,xpPendLv=0,xpTimer=null;
 function toast(t,ms){try{let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.className='show';clearTimeout(window._tt);window._tt=setTimeout(()=>{e.className=''},ms||2200)}catch(x){}}
-function xpToast(){const x=xpPend,l=xpPendLv;xpPend=0;xpPendLv=0;if(x<=0)return;toast(l>0?`⭐ +${x} XP  •  🎉 Level ${l}! / लेवल ${l}!`:`⭐ +${x} XP`,l>0?3000:2000)}
+function xpToast(){xpPend=0;xpPendLv=0;}
 function xpAdd(n){if(!(n>0))return;const b=J.get('xpTotal',0),a=b+n;J.set('xpTotal',a);const t=dayKey(),d=J.get('xpDay',{day:'',n:0});J.set('xpDay',{day:t,n:(d.day==t?d.n:0)+n});xpPend+=n;if(xpLevel(a)>xpLevel(b))xpPendLv=xpLevel(a);clearTimeout(xpTimer);xpTimer=setTimeout(xpToast,1200)}
 function xpFocus(sec){if(!(sec>0))return;const sum=J.get('xpFocusRem',0)+sec,m=Math.floor(sum/60);J.set('xpFocusRem',sum%60);if(m>0)xpAdd(m)}
 function xpHow(){alert('How to earn XP / XP कैसे मिलता है\n\n❓ Each question answered / हर सवाल: +2\n📝 Finish a Mock Test / मॉक टेस्ट पूरा: +20 (80%+ → +30)\n📰 Daily Quiz / डेली क्विज़: +15\n🎯 Daily goal done / रोज़ का लक्ष्य पूरा: +25\n🔥 Streak day / स्ट्रीक का दिन: +11 … +40\n🔁 Fix a mistake / गलती सुधारी: +5\n⚡ Speed Maths round / राउंड: +5\n📚 Syllabus topic done / टॉपिक पूरा: +3\n\nLevel 2 = 100 XP, Level 3 = 300 XP, Level 4 = 600 XP ... The more you study, the higher you go!\nलेवल 2 = 100 XP, लेवल 3 = 300 XP, लेवल 4 = 600 XP ... जितना पढ़ेंगे, उतना ऊपर जाएँगे!')}
@@ -4406,10 +4406,15 @@ function initHome(){setTimeout(zWelcomeCheck,650);
 function showNav(p){
  const side=document.getElementById('side'),bn=document.getElementById('bn');
  if(p===null){side.innerHTML='';side.style.display='none';bn.style.display='none';return}
- side.style.display='';
- const items=BN.map(b=>`<a href="#/${b[0]}" class="${p==b[0]?'on':''}"><span class="material-icons">${b[1]}</span>${b[2]}</a>`).join('');
- side.innerHTML=`<div class="brand"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div>${esc(cfg.appName)}<small>${esc(cfg.tagline)}</small></div></div>`+items;
- bn.style.display='';bn.innerHTML=items;
+ side.style.display='';bn.style.display='';
+ const _bk=(cfg.logoUrl||'')+'|'+(cfg.appName||'')+'|'+(cfg.tagline||'');if(!bn.children.length||!side.children.length||side.dataset.bk!==_bk){side.dataset.bk=_bk;
+  const items=BN.map(b=>`<a href="#/${b[0]}" data-nav="${b[0]}" class="${p==b[0]?'on':''}"><span class="material-icons">${b[1]}</span>${b[2]}</a>`).join('');
+  side.innerHTML=`<div class="brand"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div>${esc(cfg.appName)}<small>${esc(cfg.tagline)}</small></div></div>`+items;
+  bn.innerHTML=items;
+ }else{
+  side.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===p));
+  bn.querySelectorAll('a[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===p));
+ }
 }
 
 /* ---- Paid batch access / list helpers (same rules as the app) ---- */
@@ -4559,17 +4564,24 @@ async function btOpen(el,bid,silent){
 }
 
 async function route(){
+ const _curH=location.hash||'#/home',_prevH=window._lastHash||'',_same=_curH===_prevH;
+ const _mc0=document.querySelector('main.content'),_curPos={m:_mc0?_mc0.scrollTop:0,w:window.scrollY||window.pageYOffset||0};
+ window._scrollMem=window._scrollMem||{};
+ if(_prevH)window._scrollMem[_prevH]=_curPos;
+ window._lastHash=_curH;
  clearT();document.body.classList.remove('intest');if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
  {const p=document.getElementById('tsPill');if(p)p.style.display='none';}
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
  const _hp=(location.hash.slice(2)||'home').split('/'),p=_hp[0],a=_hp[1],b=_hp.length>2?_hp.slice(2).join('/'):undefined;
  if(!V[p]){location.hash='#/home';return}
- app.innerHTML='<p class="mu" style="padding:16px">Loading…</p>';
+ clearTimeout(window._ldT);
+ if(!_same){window._ldT=setTimeout(()=>{if(my===window.RT)app.innerHTML='<p class="mu" style="padding:16px">Loading…</p>';},180);}
  showNav(p);
  clearTimeout(window._slowT);window._slowT=setTimeout(()=>{if(my===window.RT&&/^Loading…/.test(app.innerText.trim()))app.innerHTML='<div class="wrap"><p class="mu" style="padding:16px 0">Still loading… your internet looks slow.<br>अभी लोड हो रहा है… इंटरनेट धीमा लग रहा है।</p><button class="p" onclick="route()">Try again / दोबारा कोशिश करें</button></div>'},12000);
  try{
   const body=await V[p](a,b);
+  clearTimeout(window._ldT);
   if(my!==window.RT)return;
   app.innerHTML=(p=='home'?'':topBar())+body;
   if(p=='home'){initHome();qDot();dlHomeBadge()}
@@ -4585,8 +4597,11 @@ async function route(){
   if(p=='days')idDraw();
   if(p=='reckoner')rrDraw();
   if(p=='age')ageInit();if(p=='mocks'||p=='pdfs'||p=='batches')cuSeen(p);
- }catch(e){if(my!==window.RT)return;app.innerHTML=topBar()+'<div class="wrap"><p class="err">Load nahi hua: '+esc(e.message)+'</p></div>'}
- scrollTo(0,0);{const mc=document.querySelector('main.content');if(mc)mc.scrollTop=0}}
+ }catch(e){clearTimeout(window._ldT);if(my!==window.RT)return;app.innerHTML=topBar()+'<div class="wrap"><p class="err">Load nahi hua: '+esc(e.message)+'</p></div>'}
+ const _tPos=_same?_curPos:(window._isPop&&window._scrollMem[_curH]?window._scrollMem[_curH]:{m:0,w:0});
+ window._isPop=false;
+ {const mc=document.querySelector('main.content');if(mc)mc.scrollTop=_tPos.m;scrollTo(0,_tPos.w);}}
+window.addEventListener('popstate',()=>{window._isPop=true;});
 
 
 /* ---- Landscape detector (phones/tablets). Test ke liye ?land=1 laga do ---- */
