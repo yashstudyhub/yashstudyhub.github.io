@@ -559,6 +559,96 @@ html:root[data-read] #space{display:none!important}
 .yftbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.yftbl td,.yftbl th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
 </style>
 <script>try{var h=document.documentElement,f=JSON.parse(localStorage.getItem('ysh_readFont')||'100'),m=JSON.parse(localStorage.getItem('ysh_readMode')||'"normal"');h.style.setProperty('--yz',f/100);if(m!='normal')h.setAttribute('data-read',m)}catch(e){}</script>
+<style id="w5css">
+/* ===== YSH 5 ZERO-DB FEATURES (SCRATCHPAD, MINI DI, INEQ/SYLL, DESCRIPTIVE, VISUAL INDIA GK) ===== */
+.w5-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0 12px}
+.w5-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.w5-stat{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--tx70);display:inline-flex;align-items:center;gap:5px}
+.w5-stat b{color:var(--ac);font-size:13px}
+.w5-pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.w5-pill{border:1.5px solid var(--line);background:var(--tile);color:var(--tx70);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s}
+.w5-pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .w5-pill.on{background:var(--gold);color:#050b24;border-color:var(--gold)}
+.w5-grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:820px){.w5-grid2{grid-template-columns:1.05fr .95fr;align-items:start}}
+.w5-desc-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:840px){.w5-desc-grid{grid-template-columns:1.35fr .65fr;align-items:start}}
+.w5-gk-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:840px){.w5-gk-grid{grid-template-columns:1.1fr .9fr;align-items:start}}
+.w5-badge{display:inline-block;background:var(--navy);color:var(--gold);font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:6px;letter-spacing:.4px;margin-bottom:8px}
+.w5-qtxt{font-size:15px;font-weight:600;line-height:1.55;margin-bottom:10px;color:var(--tx)}
+.w5-opts{display:grid;gap:8px;margin-top:10px}
+.w5-opt{width:100%;text-align:left;padding:10px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--tile);color:var(--tx);font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:all .15s}
+.w5-opt:hover:not(:disabled){border-color:var(--ac);background:var(--card2)}
+.w5-opt:disabled{cursor:default}
+.w5-okey{width:24px;height:24px;border-radius:7px;background:var(--card2);color:var(--tx);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.w5-opt.ok{border-color:var(--okc)!important;background:var(--okbg)!important;color:var(--tx)!important}
+.w5-opt.ok .w5-okey{background:var(--okc);color:#fff}
+:root[data-theme=dark] .w5-opt.ok .w5-okey{color:#050b24}
+.w5-opt.no{border-color:var(--bad)!important;background:rgba(221,34,34,.12)!important;color:var(--tx)!important}
+.w5-opt.no .w5-okey{background:var(--bad);color:#fff}
+.w5-exp{margin-top:10px;padding:11px 13px;border-radius:11px;background:var(--yw);border-left:4px solid var(--warn,#b26a00);font-size:13px;color:var(--tx);display:none;line-height:1.5}
+.w5-exp.show{display:block}
+.w5-tbar{height:6px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.w5-tfill{height:100%;width:100%;background:var(--okc);transition:width .25s linear,background .25s}
+.w5-tbl-wrap{overflow-x:auto;margin-top:8px;border-radius:8px}
+.w5-tbl{display:table!important;width:100%!important;border-collapse:collapse;font-size:12.5px}
+.w5-tbl th,.w5-tbl td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+.w5-tbl th{background:var(--navy);color:#fff;font-weight:700;font-size:11.5px}
+.w5-tbl tr:nth-child(even) td{background:var(--card)}
+.w5-chart{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.w5-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;font-weight:700;margin-bottom:8px}
+.w5-leg span{display:inline-flex;align-items:center;gap:5px}
+.w5-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.w5-brow{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px;margin-bottom:7px;font-size:11.5px;font-weight:700}
+.w5-btracks{display:flex;flex-direction:column;gap:3px}
+.w5-btrack{background:var(--card2);border-radius:5px;height:14px;overflow:hidden}
+.w5-bfill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;font-size:10px;font-weight:800;color:#fff;transition:width .35s ease}
+.w5-c1{background:#1a3bcc}.w5-c2{background:#0f9d58}.w5-c3{background:#e67e22}
+.w5-stmt{background:var(--card2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.w5-stmt-lbl{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--ac);margin-bottom:4px}
+.w5-stmt-txt{font-size:15.5px;font-weight:800;color:var(--tx);line-height:1.55}
+.w5-concs{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+@media(min-width:580px){.w5-concs{grid-template-columns:1fr 1fr}}
+.w5-conc{background:var(--tile);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700}
+.w5-ta{width:100%;min-height:240px;padding:12px;border-radius:11px;border:1.5px solid var(--line);background:var(--tile);color:var(--tx);font-size:14px;line-height:1.65;resize:vertical}
+.w5-ta:focus{outline:none;border-color:var(--ac)}
+.w5-meter{height:9px;background:var(--card2);border-radius:999px;overflow:hidden;margin:8px 0}
+.w5-mfill{height:100%;width:0%;background:var(--ac);transition:width .2s,background .2s}
+.w5-draft{background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.w5-draft-t{font-size:12.5px;font-weight:700;color:var(--tx)}
+.w5-draft-m{font-size:11px;color:var(--mu);margin:2px 0 7px}
+.w5-map-box{background:var(--tile);border:1.5px solid var(--line);border-radius:14px;padding:10px;position:relative;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#w5IndiaSvg{width:100%;max-height:460px;height:auto;display:block}
+.w5-st{fill:#d8e0ff;stroke:#fff;stroke-width:.9;cursor:pointer;transition:fill .15s,stroke-width .15s}
+:root[data-theme=dark] .w5-st{fill:#1a2d70;stroke:#050b24}
+.w5-st:hover{fill:#ffd400;stroke:#000066;stroke-width:1.4}
+.w5-st.ok{fill:#1b8a3a!important;stroke:#fff;stroke-width:1.8}
+.w5-st.no{fill:#d22!important;stroke:#fff;stroke-width:1.6}
+.w5-tip{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:2}
+.w5-tip.show{opacity:1}
+.w5-fb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:6px;width:100%;padding:4px}
+.w5-fb-btn{padding:7px 6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:11.5px;font-weight:700;cursor:pointer;text-align:center}
+.w5-fb-btn:hover{border-color:var(--ac);background:var(--card2)}
+/* Global Live Rough Sheet / Scratchpad Overlay */
+#w5ScratchOv{position:fixed;inset:0;z-index:9500;display:none;flex-direction:column}
+#w5ScratchOv.open{display:flex}
+#w5ScratchOv.side{left:auto;width:52vw;max-width:620px;border-left:2px solid var(--ac);box-shadow:-8px 0 24px rgba(0,0,0,.28)}
+@media(max-width:700px){#w5ScratchOv.side{width:100%;max-width:none;top:36vh;left:0;border-left:none;border-top:2px solid var(--ac)}}
+.w5-sc-bar{background:var(--navy);color:#fff;padding:max(7px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+html.land .w5-sc-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 8px;gap:5px}
+html.land .w5-sc-bar::-webkit-scrollbar{display:none}
+html.land .w5-sc-btn{white-space:nowrap;padding:3px 7px;font-size:11px}
+.w5-sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0;min-height:0!important}
+.w5-sw.on{border-color:var(--gold);transform:scale(1.16)}
+.w5-sc-btn{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:7px;padding:4px 8px;font-size:11.5px;font-weight:700;cursor:pointer;min-height:0!important}
+.w5-sc-btn.on{background:var(--gold)!important;color:#000066!important;border-color:var(--gold)!important}
+.w5-sc-close{background:#d22!important;color:#fff!important;border-color:#ff7b7b!important}
+.w5-sc-wrap{flex:1;position:relative;overflow:hidden}
+#w5ScratchCvs{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.w5-sc-hint{position:absolute;bottom:10px;right:12px;font-size:11px;font-weight:600;color:var(--mu);background:var(--tile);padding:4px 9px;border-radius:7px;border:1px solid var(--line);pointer-events:none;opacity:.88}
+/* ===== END YSH 5 ZERO-DB FEATURES CSS ===== */
+</style>
 </head><body>
 <div class="shell">
  <aside class="side" id="side"></aside>
@@ -1266,8 +1356,8 @@ const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
 const yGridTileSmart=()=>`<a class="card" href="#/smartstudy" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🚀</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Smart Study</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Plan, Maths, Syllabus, GK, Drill…</small></a>`;
 const yGridTileTools=()=>`<a class="card" href="#/studytools" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🛠️</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Study Tools</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Timer, Badges, Notes, Calculators…</small></a>`;
-async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Drills</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('alpha','🔤','Alphabet Trainer','A=1..Z=26 & A↔Z')}${mk('gkmatch','🧩','GK Match Game','Parks, HQ, Polity')}${mk('rcreader','📖','RC Speed Reader','WPM & Pacer')}${mk('audio','🔊','Audio Revision','Hands-free listen')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
-async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('cutoff','🎯','Cutoff Simulator','Safe attempts calc')}${mk('challenge','🏆','7-Day Challenge','Trophy unlock')}${mk('mixer','🎧','Sound Mixer','Rain & Lo-Fi mix')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
+async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Drills</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('alpha','🔤','Alphabet Trainer','A=1..Z=26 & A↔Z')}${mk('gkmatch','🧩','GK Match Game','Parks, HQ, Polity')}${mk('rcreader','📖','RC Speed Reader','WPM & Pacer')}${mk('audio','🔊','Audio Revision','Hands-free listen')}${mk('minidi','📊','Mini DI Trainer','Tables, Charts & 30s')}${mk('ineqsyll','⚖️','Inequality & Syllogism','5-Opt Banking Drill')}${mk('descriptive','📄','Descriptive Lab','Essay & Letter 250w')}${mk('indiagk','🗺️','Visual India GK','Interactive Map Quiz')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
+async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('cutoff','🎯','Cutoff Simulator','Safe attempts calc')}${mk('challenge','🏆','7-Day Challenge','Trophy unlock')}${mk('mixer','🎧','Sound Mixer','Rain & Lo-Fi mix')}${mk('scratchpad','✍️','Live Rough Sheet','On-screen Scratchpad')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
 // ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
 const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
 const yCaOn=()=>J.get('caPics',true)!==false;
@@ -2384,7 +2474,7 @@ function zTotalUsageSec(){
   try{
    if(document.hidden||Date.now()-lastAct>180000)return;
    const h=(location.hash||'').toLowerCase();
-   const cat=/#\/(pdf|pdfb|dlview|pdfs|pf)/.test(h)?'pdf':/#\/(test|fmq|quiz|revmock|mocks|fmcq|edrill|engdrill|alpha|gkmatch|rcreader|speed|reasoning|gk|warmup)/.test(h)?'mocks':/#\/(play|playb|playv|playvb|videos|vf)/.test(h)?'videos':'study';
+   const cat=/#\/(pdf|pdfb|dlview|pdfs|pf)/.test(h)?'pdf':/#\/(test|fmq|quiz|revmock|mocks|fmcq|edrill|engdrill|alpha|gkmatch|rcreader|speed|reasoning|gk|warmup|minidi|ineqsyll|descriptive|indiagk|scratchpad)/.test(h)?'mocks':/#\/(play|playb|playv|playvb|videos|vf)/.test(h)?'videos':'study';
    studyAdd(15);
    J.set('totalUsageSec',Math.max(zTotalUsageSec(),0)+15);
    const by=J.get('usageByType',{});by[cat]=(by[cat]||0)+15;J.set('usageByType',by);
@@ -2405,7 +2495,690 @@ async function zAutoTimeView(){
 
 // ===== END YSH ZERO-DB 7 FEATURES =====
 
-const V={analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),alpha:()=>zAlphaTrainer(),gkmatch:()=>zGkMatch(),rcreader:()=>zRcReader(),cutoff:()=>zCutoffSim(),challenge:()=>zChallenge(),mixer:()=>zSoundMixer(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
+
+// ===== YSH 5 NEW ZERO-DB FEATURES (0 Firestore reads/writes/rules) =====
+// 1) Live Rough Sheet / Scratchpad  2) Mini DI Speed Trainer
+// 3) Inequality & Syllogism Drill   4) Descriptive Writing Lab
+// 5) Visual India GK Interactive Map Quiz
+
+function w5Shuffle(arr){
+ const a=arr.slice();
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function w5Cleanup(){
+ if(window.W5_DI&&W5_DI.iv){clearInterval(W5_DI.iv);W5_DI.iv=null;}
+ if(window.W5_DESC&&W5_DESC.iv){clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;}
+ const ov=document.getElementById('w5ScratchOv');
+ if(ov&&ov.classList.contains('open'))ov.classList.remove('open');
+}
+
+// ---------- 1. LIVE ROUGH SHEET / SCRATCHPAD OVERLAY ----------
+const W5_SC={inited:false,drawing:false,color:'#0b1240',width:2.6,eraser:false,strokes:[],cur:null,side:false,op:55};
+function w5ScratchEnsure(){
+ if(W5_SC.inited&&document.getElementById('w5ScratchOv'))return;
+ const isDark=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
+ W5_SC.color=isDark?'#ffffff':'#0b1240';
+ const ov=document.createElement('div');
+ ov.id='w5ScratchOv';
+ ov.innerHTML=`
+  <div class="w5-sc-bar">
+   <strong style="margin-right:2px">✍️ Rough Sheet</strong>
+   <button class="w5-sw on" data-c="auto" style="background:${isDark?'#ffffff':'#0b1240'}" title="Primary Ink" type="button"></button>
+   <button class="w5-sw" data-c="#e53935" style="background:#e53935" title="Red Ink" type="button"></button>
+   <button class="w5-sw" data-c="#1b8a3a" style="background:#1b8a3a" title="Green Ink" type="button"></button>
+   <button class="w5-sw" data-c="#ffd400" style="background:#ffd400" title="Yellow Highlight" type="button"></button>
+   <button class="w5-sc-btn on" id="w5ScThin" type="button">Thin</button>
+   <button class="w5-sc-btn" id="w5ScThick" type="button">Thick</button>
+   <button class="w5-sc-btn" id="w5ScErase" type="button">🧽 Eraser</button>
+   <button class="w5-sc-btn" id="w5ScUndo" type="button">↩ Undo</button>
+   <button class="w5-sc-btn" id="w5ScClr" type="button">🗑 Clear</button>
+   <button class="w5-sc-btn" id="w5ScMode" type="button">◧ Side</button>
+   <label style="display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:11px"><span>Bg</span><input id="w5ScOp" type="range" min="15" max="95" value="55" style="width:58px;margin:0;padding:0"></label>
+   <button class="w5-sc-btn w5-sc-close" id="w5ScHide" type="button">✕ Hide</button>
+  </div>
+  <div class="w5-sc-wrap" id="w5ScWrap">
+   <canvas id="w5ScratchCvs"></canvas>
+   <div class="w5-sc-hint">Finger ya mouse se draw karein • Hide karne par bhi rough work safe rahega</div>
+  </div>`;
+ document.body.appendChild(ov);
+ const cvs=document.getElementById('w5ScratchCvs'),ctx=cvs.getContext('2d');
+ W5_SC.cvs=cvs;W5_SC.ctx=ctx;
+ const ptOf=e=>{const r=cvs.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ cvs.addEventListener('pointerdown',e=>{
+  try{cvs.setPointerCapture(e.pointerId);}catch(_){}
+  W5_SC.drawing=true;
+  const p=ptOf(e);
+  W5_SC.cur={c:W5_SC.color,w:W5_SC.eraser?18:W5_SC.width,er:W5_SC.eraser,pts:[p]};
+  W5_SC.strokes.push(W5_SC.cur);
+ });
+ cvs.addEventListener('pointermove',e=>{
+  if(!W5_SC.drawing||!W5_SC.cur)return;
+  const p=ptOf(e),pr=W5_SC.cur.pts[W5_SC.cur.pts.length-1];
+  W5_SC.cur.pts.push(p);
+  ctx.save();
+  ctx.globalCompositeOperation=W5_SC.cur.er?'destination-out':'source-over';
+  ctx.strokeStyle=W5_SC.cur.c;ctx.lineWidth=W5_SC.cur.w;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(pr.x,pr.y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.restore();
+ });
+ const stop=()=>{W5_SC.drawing=false;W5_SC.cur=null;};
+ cvs.addEventListener('pointerup',stop);cvs.addEventListener('pointercancel',stop);
+ ov.querySelectorAll('.w5-sw').forEach(b=>b.addEventListener('click',()=>{
+  ov.querySelectorAll('.w5-sw').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const dk=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
+  W5_SC.color=b.dataset.c==='auto'?(dk?'#ffffff':'#0b1240'):b.dataset.c;
+  W5_SC.eraser=false;document.getElementById('w5ScErase').classList.remove('on');
+ }));
+ document.getElementById('w5ScThin').onclick=()=>{W5_SC.width=2.6;W5_SC.eraser=false;document.getElementById('w5ScThin').classList.add('on');document.getElementById('w5ScThick').classList.remove('on');document.getElementById('w5ScErase').classList.remove('on');};
+ document.getElementById('w5ScThick').onclick=()=>{W5_SC.width=6;W5_SC.eraser=false;document.getElementById('w5ScThick').classList.add('on');document.getElementById('w5ScThin').classList.remove('on');document.getElementById('w5ScErase').classList.remove('on');};
+ document.getElementById('w5ScErase').onclick=()=>{W5_SC.eraser=!W5_SC.eraser;document.getElementById('w5ScErase').classList.toggle('on',W5_SC.eraser);};
+ document.getElementById('w5ScUndo').onclick=()=>{W5_SC.strokes.pop();w5ScratchRedraw();};
+ document.getElementById('w5ScClr').onclick=()=>{W5_SC.strokes=[];w5ScratchRedraw();toast('Rough sheet cleared');};
+ document.getElementById('w5ScMode').onclick=()=>{
+  W5_SC.side=!W5_SC.side;ov.classList.toggle('side',W5_SC.side);
+  document.getElementById('w5ScMode').textContent=W5_SC.side?'⬜ Full':'◧ Side';
+  requestAnimationFrame(w5ScratchResize);
+ };
+ document.getElementById('w5ScOp').oninput=e=>{W5_SC.op=Number(e.target.value);w5ScratchBg();};
+ document.getElementById('w5ScHide').onclick=()=>w5ScratchToggle(false);
+ window.addEventListener('resize',()=>{if(ov.classList.contains('open'))w5ScratchResize();});
+ try{new MutationObserver(()=>{if(ov.classList.contains('open'))w5ScratchBg();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','data-read']});}catch(_){}
+ W5_SC.inited=true;
+}
+function w5ScratchBg(){
+ const w=document.getElementById('w5ScWrap');if(!w)return;
+ const dk=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
+ w.style.background=`rgba(${dk?'8,17,54':'255,255,255'},${W5_SC.op/100})`;
+ const sw0=document.querySelector('#w5ScratchOv .w5-sw[data-c="auto"]');
+ if(sw0){sw0.style.background=dk?'#ffffff':'#0b1240';if(sw0.classList.contains('on'))W5_SC.color=dk?'#ffffff':'#0b1240';}
+}
+function w5ScratchResize(){
+ const w=document.getElementById('w5ScWrap'),cvs=W5_SC.cvs,ctx=W5_SC.ctx;
+ if(!w||!cvs||!ctx)return;
+ const r=w.getBoundingClientRect();if(!r.width||!r.height)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ cvs.width=Math.floor(r.width*dpr);cvs.height=Math.floor(r.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ w5ScratchRedraw();
+}
+function w5ScratchRedraw(){
+ const cvs=W5_SC.cvs,ctx=W5_SC.ctx;if(!cvs||!ctx)return;
+ ctx.clearRect(0,0,cvs.width,cvs.height);
+ for(const s of W5_SC.strokes){
+  if(s.pts.length<2)continue;
+  ctx.save();ctx.globalCompositeOperation=s.er?'destination-out':'source-over';
+  ctx.strokeStyle=s.c;ctx.lineWidth=s.w;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(s.pts[0].x,s.pts[0].y);
+  for(let i=1;i<s.pts.length;i++)ctx.lineTo(s.pts[i].x,s.pts[i].y);
+  ctx.stroke();ctx.restore();
+ }
+}
+function w5ScratchToggle(force){
+ w5ScratchEnsure();
+ const ov=document.getElementById('w5ScratchOv');
+ const open=typeof force==='boolean'?force:!ov.classList.contains('open');
+ ov.classList.toggle('open',open);
+ if(open){w5ScratchBg();requestAnimationFrame(w5ScratchResize);}
+}
+async function w5ScratchView(){
+ return wrap(back+`<h2 class="pageTitle">✍️ Live Rough Sheet / Scratchpad</h2>`
+  +`<div class="card"><p style="margin:0 0 10px">Mock Test, Daily Quiz, Mini DI ya Reasoning solve karte waqt topbar me <b>✍️</b> icon par tap karke kabhi bhi Rough Sheet khol sakte hain — bina page chhode!</p>`
+  +`<div class="row"><button class="p" onclick="w5ScratchToggle(true)">✍️ Open Rough Sheet Now</button><button class="s" onclick="W5_SC.strokes=[];w5ScratchRedraw();toast('Cleared')">🗑 Clear Saved Strokes</button></div>`
+  +`<small class="mu" style="display:block;margin-top:10px">• Full Transparent Overlay ya Side/Bottom Sheet mode<br>• 4 Ink Colors, Thin/Thick Pen, Eraser, Undo &amp; Opacity slider<br>• 0 Firestore reads/writes (100% browser canvas)</small></div>`);
+}
+
+// ---------- 2. MINI DI SPEED TRAINER ----------
+const W5_DI_TPLS=[
+ {title:'Units Sold by 5 Branches (in hundreds)',rows:['Delhi','Lucknow','Jaipur','Patna','Bhopal'],cols:['Product A','Product B','Product C']},
+ {title:'Students Appeared in Exam (5 Years)',rows:['2021','2022','2023','2024','2025'],cols:['Banking','SSC','Railways']},
+ {title:'Monthly Factory Production (in tonnes)',rows:['Jan','Feb','Mar','Apr','May'],cols:['Plant X','Plant Y','Plant Z']}
+];
+let W5_DI={set:null,qs:[],qi:0,ok:0,tot:0,str:0,sec:30,ans:false,iv:null};
+function w5Gcd(a,b){return b===0?a:w5Gcd(b,a%b);}
+function w5RandStep(mn,mx,st){return mn+Math.floor(Math.random()*(Math.floor((mx-mn)/st)+1))*st;}
+function w5DiNewSet(notify){
+ const tpl=W5_DI_TPLS[Math.floor(Math.random()*W5_DI_TPLS.length)];
+ const data=tpl.rows.map(r=>({label:r,vals:[w5RandStep(40,140,10),w5RandStep(40,140,10),w5RandStep(40,140,10)]}));
+ W5_DI.set={title:tpl.title,cols:tpl.cols,data};
+ const uniq4=(ans,cands)=>{const s=new Set([ans]);for(const c of cands){if(s.size>=4)break;if(c!==ans)s.add(c);}let k=1;while(s.size<4){s.add(String(k++));}return w5Shuffle(Array.from(s));};
+ if(data[0].vals[0]===data[3].vals[1])data[3].vals[1]+=20;
+ const v1=data[0].vals[0],v2=data[3].vals[1],g=w5Gcd(v1,v2),rAns=`${v1/g} : ${v2/g}`;
+ const rOpts=uniq4(rAns,[`${v2/g} : ${v1/g}`,`${v1/g+1} : ${v2/g}`,`${v1/g} : ${v2/g+2}`,`${v1/g+2} : ${v2/g+1}`]);
+ const sum0=data.reduce((s,d)=>s+d.vals[0],0),avg0=Number((sum0/data.length).toFixed(1)),aAns=`${avg0}`;
+ const aOpts=uniq4(aAns,[`${Number((avg0+6).toFixed(1))}`,`${Number(Math.max(1,avg0-4).toFixed(1))}`,`${Number((avg0+12).toFixed(1))}`,`${Number((avg0+8).toFixed(1))}`]);
+ if(data[1].vals[0]===data[2].vals[1])data[2].vals[1]+=10;
+ const base=data[1].vals[0],comp=data[2].vals[1],pct=Number((((comp-base)/base)*100).toFixed(1));
+ const dir=pct>=0?'more':'less',ap=Math.abs(pct),pAns=`${ap}% ${dir}`;
+ const pOpts=uniq4(pAns,[`${Number((ap+5).toFixed(1))}% ${dir}`,`${ap}% ${dir==='more'?'less':'more'}`,`${Number((ap+9.5).toFixed(1))}% ${dir}`,`${Number(Math.max(1.5,ap-4.5).toFixed(1))}% ${dir}`]);
+ const sum1=data.reduce((s,d)=>s+d.vals[1],0),sum2=data.reduce((s,d)=>s+d.vals[2],0),diff=Math.abs(sum1-sum2),dAns=`${diff}`;
+ const dOpts=uniq4(dAns,[`${diff+20}`,`${diff+10}`,`${diff+35}`,`${diff+50}`]);
+ W5_DI.qs=[
+  {type:'RATIO',q:`What is the respective ratio of ${tpl.cols[0]} in ${data[0].label} to ${tpl.cols[1]} in ${data[3].label}?`,opts:rOpts,ans:rOpts.indexOf(rAns),exp:`${tpl.cols[0]} (${data[0].label}) = ${v1}, ${tpl.cols[1]} (${data[3].label}) = ${v2}. Dividing by HCF (${g}) → ${rAns}.`},
+  {type:'AVERAGE',q:`What is the average of ${tpl.cols[0]} across all 5 entries?`,opts:aOpts,ans:aOpts.indexOf(aAns),exp:`Total = ${data.map(d=>d.vals[0]).join(' + ')} = ${sum0}. Average = ${sum0} / 5 = ${avg0}.`},
+  {type:'PERCENTAGE CHANGE',q:`${tpl.cols[1]} in ${data[2].label} is approximately what % more or less than ${tpl.cols[0]} in ${data[1].label}?`,opts:pOpts,ans:pOpts.indexOf(pAns),exp:`Diff = |${comp} − ${base}| = ${Math.abs(comp-base)}. Required % = (${Math.abs(comp-base)} / ${base}) × 100 = ${ap}% ${dir}.`},
+  {type:'TOTAL DIFFERENCE',q:`Find the absolute difference between the total of ${tpl.cols[1]} and total of ${tpl.cols[2]}.`,opts:dOpts,ans:dOpts.indexOf(dAns),exp:`Total ${tpl.cols[1]} = ${sum1}, Total ${tpl.cols[2]} = ${sum2}. Difference = |${sum1} − ${sum2}| = ${diff}.`}
+ ];
+ W5_DI.qi=0;
+ w5DiDraw();
+ if(notify)toast('Fresh DI Set ready!');
+}
+function w5DiStartTimer(){
+ clearInterval(W5_DI.iv);
+ if(W5_DI.ans)return;
+ W5_DI.iv=setInterval(()=>{
+  if(!document.getElementById('w5DiW')){clearInterval(W5_DI.iv);W5_DI.iv=null;return;}
+  W5_DI.sec--;
+  w5DiUpdTimer();
+  if(W5_DI.sec<=0){
+   clearInterval(W5_DI.iv);W5_DI.iv=null;W5_DI.ans=true;W5_DI.tot++;W5_DI.str=0;
+   const it=W5_DI.qs[W5_DI.qi];
+   const box=document.getElementById('w5DiOpts');
+   if(box)box.querySelectorAll('.w5-opt').forEach((b,i)=>{b.disabled=true;if(i===it.ans)b.classList.add('ok');});
+   const ex=document.getElementById('w5DiExp');
+   if(ex){ex.innerHTML=`<b>⏰ Time's up!</b> ${esc(it.exp)}`;ex.classList.add('show');}
+   const sc=document.getElementById('w5DiSc');if(sc)sc.textContent=`${W5_DI.ok}/${W5_DI.tot}`;
+   const st=document.getElementById('w5DiSt');if(st)st.textContent=`${W5_DI.str} 🔥`;
+  }
+ },1000);
+}
+function w5DiUpdTimer(){
+ const t=document.getElementById('w5DiTm'),b=document.getElementById('w5DiTbar');
+ if(t)t.textContent=Math.max(0,W5_DI.sec)+'s';
+ if(b){b.style.width=Math.max(0,(W5_DI.sec/30)*100)+'%';b.style.background=W5_DI.sec<=8?'var(--bad)':W5_DI.sec<=15?'var(--warn,#b26a00)':'var(--okc)';}
+}
+function w5DiPick(i){
+ if(W5_DI.ans)return;
+ W5_DI.ans=true;clearInterval(W5_DI.iv);W5_DI.iv=null;
+ const it=W5_DI.qs[W5_DI.qi];W5_DI.tot++;
+ if(i===it.ans){W5_DI.ok++;W5_DI.str++;if(typeof xpAdd=='function')xpAdd(2);}else W5_DI.str=0;
+ const box=document.getElementById('w5DiOpts');
+ if(box)box.querySelectorAll('.w5-opt').forEach((b,idx)=>{b.disabled=true;if(idx===it.ans)b.classList.add('ok');else if(idx===i)b.classList.add('no');});
+ const ex=document.getElementById('w5DiExp');
+ if(ex){ex.innerHTML=`<b>Short Trick:</b> ${esc(it.exp)}`;ex.classList.add('show');}
+ const sc=document.getElementById('w5DiSc');if(sc)sc.textContent=`${W5_DI.ok}/${W5_DI.tot}`;
+ const st=document.getElementById('w5DiSt');if(st)st.textContent=`${W5_DI.str} 🔥`;
+}
+function w5DiNext(){
+ if(W5_DI.qi+1<W5_DI.qs.length){W5_DI.qi++;w5DiDraw();}
+ else w5DiNewSet(true);
+}
+function w5DiDraw(){
+ const w=document.getElementById('w5DiW');if(!w)return;
+ if(!W5_DI.set){w5DiNewSet(false);return;}
+ const s=W5_DI.set,it=W5_DI.qs[W5_DI.qi],mx=Math.max(...s.data.flatMap(d=>d.vals),100);
+ W5_DI.ans=false;W5_DI.sec=30;
+ const cls=['w5-c1','w5-c2','w5-c3'],hex=['#1a3bcc','#0f9d58','#e67e22'],keys=['A','B','C','D'];
+ w.innerHTML=`
+  <div class="w5-bar">
+   <div class="w5-stats">
+    <span class="w5-stat">Score: <b id="w5DiSc">${W5_DI.ok}/${W5_DI.tot}</b></span>
+    <span class="w5-stat">Streak: <b id="w5DiSt">${W5_DI.str} 🔥</b></span>
+    <span class="w5-stat">Timer: <b id="w5DiTm">30s</b></span>
+   </div>
+   <div class="row" style="margin:0;gap:6px">
+    <button class="s" onclick="w5ScratchToggle()" type="button">✍️ Rough</button>
+    <button class="p" onclick="w5DiNewSet(true)" type="button">🔄 New DI Set</button>
+   </div>
+  </div>
+  <div class="w5-grid2">
+   <div class="card" style="margin:0">
+    <div class="row" style="justify-content:space-between;margin:0 0 6px"><b style="font-size:13.5px">${esc(s.title)}</b><span class="w5-stat">Q ${W5_DI.qi+1}/4</span></div>
+    <div class="w5-tbl-wrap"><table class="w5-tbl"><thead><tr><th>Category</th>${s.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.data.map(d=>`<tr><td><b>${esc(d.label)}</b></td>${d.vals.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="w5-chart">
+     <div class="w5-leg">${s.cols.map((c,i)=>`<span><i class="w5-dot" style="background:${hex[i]}"></i>${esc(c)}</span>`).join('')}</div>
+     ${s.data.map(d=>`<div class="w5-brow"><div>${esc(d.label)}</div><div class="w5-btracks">${d.vals.map((v,i)=>`<div class="w5-btrack"><div class="w5-bfill ${cls[i]}" style="width:${Math.round(v/mx*100)}%">${v}</div></div>`).join('')}</div></div>`).join('')}
+    </div>
+   </div>
+   <div class="card" style="margin:0">
+    <div class="w5-tbar"><div class="w5-tfill" id="w5DiTbar"></div></div>
+    <span class="w5-badge">${esc(it.type)}</span>
+    <div class="w5-qtxt">${esc(it.q)}</div>
+    <div class="w5-opts" id="w5DiOpts">${it.opts.map((o,i)=>`<button type="button" class="w5-opt" onclick="w5DiPick(${i})"><span class="w5-okey">${keys[i]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="w5-exp" id="w5DiExp"></div>
+    <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="p" onclick="w5DiNext()" type="button">Next Question →</button></div>
+   </div>
+  </div>`;
+ w5DiUpdTimer();
+ w5DiStartTimer();
+}
+async function w5DiView(){
+ setTimeout(()=>{if(!W5_DI.set)w5DiNewSet(false);else w5DiDraw();},0);
+ return wrap(back+`<h2 class="pageTitle">📊 Mini DI Speed Trainer</h2><div id="w5DiW"></div>`);
+}
+
+// ---------- 3. INEQUALITY & SYLLOGISM RAPID DRILL ----------
+const W5_BANK_OPTS=[
+ 'Only Conclusion I follows',
+ 'Only Conclusion II follows',
+ 'Either Conclusion I or II follows',
+ 'Neither Conclusion I nor II follows',
+ 'Both Conclusions I and II follow'
+];
+const W5_SYLL_BANK=[
+ {stmt:'All Banks are Offices. Some Offices are Digital. No Digital is Slow.',c1:'I. Some Offices are not Slow.',c2:'II. All Banks being Digital is a possibility.',ans:4,exp:'Some Offices are Digital and No Digital is Slow → that part of Offices is not Slow (I follows). No negative link between Banks and Digital → All Banks being Digital is possible (II follows).'},
+ {stmt:'Some Rivers are Lakes. No Lake is Ocean. All Oceans are Deep.',c1:'I. Some Rivers are not Oceans.',c2:'II. All Deep are Lakes.',ans:0,exp:'Rivers that are Lakes cannot be Oceans (I follows). No Lake is Ocean → All Deep cannot be Lakes (II fails).'},
+ {stmt:'Only a few Pens are Pencils. All Pencils are Erasers.',c1:'I. Some Pens are Erasers.',c2:'II. All Pens can never be Pencils.',ans:4,exp:'"Only a few" = Some + Some Not. Some Pens are Pencils & All Pencils are Erasers → Some Pens are Erasers (I follows). Since Some Pens are NOT Pencils, All Pens can never be Pencils (II follows).'},
+ {stmt:'Some Apples are Mangoes. Some Mangoes are Grapes.',c1:'I. Some Apples are Grapes.',c2:'II. No Apple is Grape.',ans:2,exp:'Both conclusions are individually uncertain with identical elements forming a complementary Some + No pair → Either I or II follows.'},
+ {stmt:'All Trains are Fast. Some Fast are Metro. No Metro is Bus.',c1:'I. Some Trains are Metro.',c2:'II. No Train is Bus.',ans:3,exp:'No definite relation between Trains & Metro or Trains & Bus → Neither I nor II follows.'},
+ {stmt:'Only a few Books are Pages. Some Pages are Notes. No Note is Blank.',c1:'I. Some Pages are not Blank.',c2:'II. All Books can be Pages.',ans:0,exp:'Pages that are Notes cannot be Blank (I follows). "Only a few Books are Pages" means some Books are NOT Pages, so All Books can never be Pages (II fails).'}
+];
+let W5_IQ={mode:'ineq',cur:null,ok:0,tot:0,str:0,si:0,ans:false};
+function w5GenIneq(){
+ const vars=w5Shuffle(['A','B','C','D','E','F']).slice(0,5);
+ const ops=['>','≥','=','<','≤'],edges=[];
+ for(let i=0;i<4;i++)edges.push(ops[Math.floor(Math.random()*ops.length)]);
+ const stmt=`${vars[0]} ${edges[0]} ${vars[1]} ${edges[1]} ${vars[2]} ${edges[2]} ${vars[3]} ${edges[3]} ${vars[4]}`;
+ const flip=o=>o==='>'?'<':o==='<'?'>':o==='≥'?'≤':o==='≤'?'≥':'=';
+ const evalRel=(a,b)=>{
+  const st=a<b?1:-1;let gt=true,eq=true,lt=true;
+  for(let i=a;i!==b;i+=st){
+   const op=st===1?edges[i]:flip(edges[i-1]);
+   if(op==='>'){eq=false;lt=false;}else if(op==='≥'){lt=false;}
+   else if(op==='<'){gt=false;eq=false;}else if(op==='≤'){gt=false;}
+  }
+  if(gt&&!eq&&!lt)return '>';if(gt&&eq&&!lt)return '≥';
+  if(!gt&&!eq&&lt)return '<';if(!gt&&eq&&lt)return '≤';
+  if(!gt&&eq&&!lt)return '=';return '?';
+ };
+ const chk=(r,w)=>w==='>'?r==='>':w==='<'?r==='<':w==='='?r==='=':w==='≥'?(r==='>'||r==='≥'||r==='='):(r==='<'||r==='≤'||r==='=');
+ let p1=[0,3],p2=[1,4],w1=ops[Math.floor(Math.random()*5)],w2=ops[Math.floor(Math.random()*5)];
+ const r03=evalRel(0,3);
+ if((r03==='≥'||r03==='≤')&&Math.random()<0.45){p2=[0,3];w1=r03==='≥'?'>':'<';w2='=';}
+ const r1=evalRel(p1[0],p1[1]),r2=evalRel(p2[0],p2[1]),ok1=chk(r1,w1),ok2=chk(r2,w2);
+ let eo=false;
+ if(!ok1&&!ok2&&p1[0]===p2[0]&&p1[1]===p2[1]){
+  const pr=[w1,w2].sort().join(',');
+  if((r1==='≥'&&pr==='=,>')||(r1==='≤'&&pr==='<,='))eo=true;
+ }
+ const ans=(ok1&&ok2)?4:ok1?0:ok2?1:eo?2:3;
+ const t1=r1==='?'?'opposite signs (no definite link)':`${vars[p1[0]]} ${r1} ${vars[p1[1]]}`;
+ const t2=r2==='?'?'opposite signs (no definite link)':`${vars[p2[0]]} ${r2} ${vars[p2[1]]}`;
+ return{kind:'INEQUALITY',stmt,c1:`I. ${vars[p1[0]]} ${w1} ${vars[p1[1]]}`,c2:`II. ${vars[p2[0]]} ${w2} ${vars[p2[1]]}`,ans,exp:`${vars[p1[0]]} & ${vars[p1[1]]}: ${t1} → I is ${ok1?'TRUE':'FALSE'}. ${vars[p2[0]]} & ${vars[p2[1]]}: ${t2} → II is ${ok2?'TRUE':'FALSE'}.${eo?' Exact relation is ≥/≤ with complementary >/< and = pair → Either–Or!':''}`};
+}
+function w5IqSetMode(m){W5_IQ.mode=m;w5IqNext();}
+function w5IqNext(){
+ const isIneq=W5_IQ.mode==='ineq'||(W5_IQ.mode==='mix'&&Math.random()<0.55);
+ if(isIneq)W5_IQ.cur=w5GenIneq();
+ else{const s=W5_SYLL_BANK[W5_IQ.si%W5_SYLL_BANK.length];W5_IQ.si++;W5_IQ.cur={kind:'SYLLOGISM',...s};}
+ W5_IQ.ans=false;w5IqDraw();
+}
+function w5IqPick(i){
+ if(W5_IQ.ans||!W5_IQ.cur)return;
+ W5_IQ.ans=true;W5_IQ.tot++;
+ if(i===W5_IQ.cur.ans){W5_IQ.ok++;W5_IQ.str++;if(typeof xpAdd=='function')xpAdd(2);}else W5_IQ.str=0;
+ const box=document.getElementById('w5IqOpts');
+ if(box)box.querySelectorAll('.w5-opt').forEach((b,idx)=>{b.disabled=true;if(idx===W5_IQ.cur.ans)b.classList.add('ok');else if(idx===i)b.classList.add('no');});
+ const ex=document.getElementById('w5IqExp');
+ if(ex){ex.innerHTML=`<b>Trick Explanation:</b> ${esc(W5_IQ.cur.exp)}`;ex.classList.add('show');}
+ const sc=document.getElementById('w5IqSc');if(sc)sc.textContent=`${W5_IQ.ok}/${W5_IQ.tot}`;
+ const st=document.getElementById('w5IqSt');if(st)st.textContent=`${W5_IQ.str} 🔥`;
+}
+function w5IqDraw(){
+ const w=document.getElementById('w5IqW');if(!w)return;
+ if(!W5_IQ.cur){w5IqNext();return;}
+ const q=W5_IQ.cur;
+ w.innerHTML=`
+  <div class="w5-bar">
+   <div class="w5-stats">
+    <span class="w5-stat">Score: <b id="w5IqSc">${W5_IQ.ok}/${W5_IQ.tot}</b></span>
+    <span class="w5-stat">Streak: <b id="w5IqSt">${W5_IQ.str} 🔥</b></span>
+   </div>
+   <div class="row" style="margin:0;gap:6px">
+    <button class="s" onclick="w5ScratchToggle()" type="button">✍️ Rough</button>
+    <button class="p" onclick="w5IqNext()" type="button">Next →</button>
+   </div>
+  </div>
+  <div class="card">
+   <div class="w5-pills">
+    <button type="button" class="w5-pill ${W5_IQ.mode==='ineq'?'on':''}" onclick="w5IqSetMode('ineq')">Inequality</button>
+    <button type="button" class="w5-pill ${W5_IQ.mode==='syll'?'on':''}" onclick="w5IqSetMode('syll')">Syllogism</button>
+    <button type="button" class="w5-pill ${W5_IQ.mode==='mix'?'on':''}" onclick="w5IqSetMode('mix')">Mix Drill</button>
+   </div>
+   <div class="w5-stmt"><div class="w5-stmt-lbl">STATEMENTS (${esc(q.kind)})</div><div class="w5-stmt-txt">${esc(q.stmt)}</div></div>
+   <div class="w5-concs"><div class="w5-conc">${esc(q.c1)}</div><div class="w5-conc">${esc(q.c2)}</div></div>
+   <div class="w5-opts" id="w5IqOpts">${W5_BANK_OPTS.map((o,i)=>`<button type="button" class="w5-opt" onclick="w5IqPick(${i})"><span class="w5-okey">${i+1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+   <div class="w5-exp" id="w5IqExp"></div>
+  </div>`;
+}
+async function w5IqView(){
+ setTimeout(()=>{if(!W5_IQ.cur)w5IqNext();else w5IqDraw();},0);
+ return wrap(back+`<h2 class="pageTitle">⚖️ Inequality &amp; Syllogism Drill</h2><div id="w5IqW"></div>`);
+}
+
+// ---------- 4. DESCRIPTIVE WRITING LAB ----------
+const W5_DESC_TOPICS={
+ essay:[
+  'Digital Rupee (e₹) & UPI: Transforming India into a Cashless Economy',
+  'Role of Artificial Intelligence in Indian Banking & Risk Management',
+  'Financial Inclusion in Rural India: Progress and Remaining Challenges',
+  'Climate Change and Sustainable Agriculture in India'
+ ],
+ letter:[
+  'Letter to Bank Manager reporting an unauthorized UPI debit transaction',
+  'Letter to the Editor regarding rising online job & OTP cyber scams',
+  'Letter to Municipal Commissioner about monsoon waterlogging in your locality',
+  'Letter to Branch Manager requesting educational loan sanction for higher studies'
+ ]
+};
+const W5_DESC_GUIDE={
+ essay:'<b>Essay Blueprint (250 Words):</b> 1) Intro (40–50w): Hook + context. 2) Body (140–150w): Key facts, pros/cons, RBI/Govt initiatives. 3) Conclusion (40–50w): Balanced way forward.',
+ letter:'<b>Formal Letter Blueprint (150 Words):</b> Sender Address → Date → Receiver Designation &amp; Address → Subject Line → Salutation → Crisp 3-paragraph Body → Thanking you, Yours faithfully.'
+};
+let W5_DESC={type:'essay',sec:1800,run:false,iv:null,topicIdx:0,text:''};
+function w5DescFmt(){return String(Math.floor(W5_DESC.sec/60)).padStart(2,'0')+':'+String(W5_DESC.sec%60).padStart(2,'0');}
+function w5DescToggleTimer(){
+ if(W5_DESC.run){clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;}
+ else{
+  W5_DESC.run=true;
+  W5_DESC.iv=setInterval(()=>{
+   if(!document.getElementById('w5DescW')){clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;return;}
+   if(W5_DESC.sec>0){W5_DESC.sec--;const t=document.getElementById('w5DescTm');if(t)t.textContent=w5DescFmt();}
+   else{clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;toast('30-minute Descriptive timer finished!');const b=document.getElementById('w5DescStart');if(b)b.textContent='▶ Start';}
+  },1000);
+ }
+ const b=document.getElementById('w5DescStart');if(b)b.textContent=W5_DESC.run?'⏸ Pause':'▶ Start';
+}
+function w5DescResetTimer(){
+ clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;W5_DESC.sec=1800;
+ const t=document.getElementById('w5DescTm');if(t)t.textContent=w5DescFmt();
+ const b=document.getElementById('w5DescStart');if(b)b.textContent='▶ Start';
+}
+function w5DescSetType(tp){W5_DESC.type=tp;W5_DESC.topicIdx=0;w5DescDraw();}
+function w5DescStats(){
+ const ta=document.getElementById('w5DescTa');if(!ta)return;
+ W5_DESC.text=ta.value;
+ const tr=ta.value.trim(),words=tr?tr.split(/\s+/).length:0,chars=ta.value.length,paras=tr?tr.split(/\n\s*\n/).filter(Boolean).length:0;
+ const target=W5_DESC.type==='essay'?250:150,mn=Math.round(target*0.9),mx=Math.round(target*1.1);
+ const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ set('w5Dw',words);set('w5Dc',chars);set('w5Dp',paras);
+ const m=document.getElementById('w5Dm'),st=document.getElementById('w5Ds');
+ if(m)m.style.width=Math.min(100,Math.round(words/target*100))+'%';
+ if(st&&m){
+  if(!words){m.style.background='var(--ac)';st.textContent='Start typing...';st.style.color='var(--mu)';}
+  else if(words<mn){m.style.background='var(--ac)';st.textContent=(mn-words)+' more words to safe zone';st.style.color='var(--tx70)';}
+  else if(words<=mx){m.style.background='var(--okc)';st.textContent='✅ Ideal Exam Word Limit!';st.style.color='var(--okc)';}
+  else{m.style.background='var(--bad)';st.textContent='⚠️ '+(words-mx)+' words over limit';st.style.color='var(--bad)';}
+ }
+}
+function w5DescSave(){
+ const txt=(W5_DESC.text||'').trim();if(!txt){toast('Pehle kuch likhein!');return;}
+ const list=J.get('w5DescDrafts',[]);
+ const sel=document.getElementById('w5DescSel');
+ list.unshift({type:W5_DESC.type,topic:sel?sel.value:W5_DESC_TOPICS[W5_DESC.type][0],text:txt,words:txt.split(/\s+/).length,at:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+ J.set('w5DescDrafts',list.slice(0,12));
+ w5DescDrawDrafts();toast('Draft saved locally (0 Firestore writes!)');
+}
+function w5DescLoad(idx){
+ const d=(J.get('w5DescDrafts',[]))[idx];if(!d)return;
+ W5_DESC.type=d.type||'essay';W5_DESC.text=d.text||'';
+ const ti=W5_DESC_TOPICS[W5_DESC.type].indexOf(d.topic);W5_DESC.topicIdx=ti>=0?ti:0;
+ w5DescDraw();toast('Draft loaded');
+}
+function w5DescDel(idx){
+ const list=J.get('w5DescDrafts',[]);list.splice(idx,1);J.set('w5DescDrafts',list);
+ w5DescDrawDrafts();toast('Draft deleted');
+}
+function w5DescDownload(){
+ const txt=(W5_DESC.text||'').trim();if(!txt){toast('Editor khali hai');return;}
+ const sel=document.getElementById('w5DescSel');
+ const blob=new Blob([`Topic: ${sel?sel.value:''}\n\n${txt}`],{type:'text/plain;charset=utf-8'});
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=`ysh_${W5_DESC.type}_draft.txt`;a.click();URL.revokeObjectURL(u);
+}
+function w5DescDrawDrafts(){
+ const box=document.getElementById('w5Drafts');if(!box)return;
+ const list=J.get('w5DescDrafts',[]);
+ if(!list.length){box.innerHTML='<small class="mu">Abhi koi saved draft nahi hai. Likhein aur Save Local Draft dabayein.</small>';return;}
+ box.innerHTML=list.map((d,i)=>`<div class="w5-draft"><div class="w5-draft-t">${esc(d.type.toUpperCase())}: ${esc(d.topic)}</div><div class="w5-draft-m">${d.words} words • ${esc(d.at)}</div><div class="row" style="margin:0;gap:6px"><button class="s" style="padding:4px 9px;font-size:12px" onclick="w5DescLoad(${i})" type="button">Load</button><button class="s" style="padding:4px 9px;font-size:12px;color:var(--bad);border-color:var(--bad)" onclick="w5DescDel(${i})" type="button">Delete</button></div></div>`).join('');
+}
+function w5DescDraw(){
+ const w=document.getElementById('w5DescW');if(!w)return;
+ const target=W5_DESC.type==='essay'?250:150;
+ const topics=W5_DESC_TOPICS[W5_DESC.type];
+ w.innerHTML=`
+  <div class="w5-bar">
+   <div class="w5-stats">
+    <span class="w5-stat">Timer: <b id="w5DescTm">${w5DescFmt()}</b></span>
+    <button class="p" id="w5DescStart" onclick="w5DescToggleTimer()" type="button">${W5_DESC.run?'⏸ Pause':'▶ Start'}</button>
+    <button class="s" onclick="w5DescResetTimer()" type="button">↺ Reset</button>
+   </div>
+  </div>
+  <div class="w5-desc-grid">
+   <div class="card" style="margin:0">
+    <div class="row" style="justify-content:space-between;margin:0 0 8px">
+     <div class="w5-pills" style="margin:0">
+      <button type="button" class="w5-pill ${W5_DESC.type==='essay'?'on':''}" onclick="w5DescSetType('essay')">Essay (250w)</button>
+      <button type="button" class="w5-pill ${W5_DESC.type==='letter'?'on':''}" onclick="w5DescSetType('letter')">Formal Letter (150w)</button>
+     </div>
+     <button type="button" class="s" onclick="document.getElementById('w5DescG').classList.toggle('show')">💡 Format</button>
+    </div>
+    <select id="w5DescSel" onchange="W5_DESC.topicIdx=this.selectedIndex" style="width:100%;max-width:100%;margin-bottom:8px">${topics.map((t,i)=>`<option value="${esc(t)}" ${i===W5_DESC.topicIdx?'selected':''}>${esc(t)}</option>`).join('')}</select>
+    <div class="w5-exp" id="w5DescG" style="margin-top:0;margin-bottom:8px">${W5_DESC_GUIDE[W5_DESC.type]}</div>
+    <textarea id="w5DescTa" class="w5-ta" placeholder="Start typing your Essay or Formal Letter here..." oninput="w5DescStats()">${esc(W5_DESC.text)}</textarea>
+    <div class="row" style="justify-content:space-between;font-size:12.5px;font-weight:700;margin:8px 0 4px">
+     <span>Words: <b id="w5Dw" style="color:var(--ac)">0</b> / ${target}</span>
+     <span>Chars: <b id="w5Dc">0</b> • Paras: <b id="w5Dp">0</b></span>
+     <span id="w5Ds" style="color:var(--mu)">Start typing...</span>
+    </div>
+    <div class="w5-meter"><div class="w5-mfill" id="w5Dm"></div></div>
+    <div class="row" style="margin:10px 0 0;gap:8px">
+     <button class="p" onclick="w5DescSave()" type="button">💾 Save Local Draft</button>
+     <button class="s" onclick="w5DescDownload()" type="button">⬇ .txt</button>
+     <button class="s" style="color:var(--bad);border-color:var(--bad)" onclick="W5_DESC.text='';document.getElementById('w5DescTa').value='';w5DescStats();toast('Cleared')" type="button">🗑 Clear</button>
+    </div>
+   </div>
+   <div class="card" style="margin:0"><b style="display:block;margin-bottom:8px">🗂 Saved Drafts (Local Device)</b><div id="w5Drafts"></div></div>
+  </div>`;
+ w5DescStats();w5DescDrawDrafts();
+}
+async function w5DescView(){
+ setTimeout(w5DescDraw,0);
+ return wrap(back+`<h2 class="pageTitle">📄 Descriptive Writing Lab (PO / SSC)</h2><div id="w5DescW"></div>`);
+}
+
+// ---------- 5. VISUAL INDIA GK INTERACTIVE MAP QUIZ ----------
+const W5_GK_DATA={
+ states:[
+  {state:'Rajasthan',reg:'West India',fact:'Largest Indian state by area; Capital: Jaipur (Pink City).'},
+  {state:'Uttar Pradesh',reg:'North India',fact:'Most populous state; Capital: Lucknow; Dudhwa National Park.'},
+  {state:'Madhya Pradesh',reg:'Central India',fact:'Known as "Tiger State of India"; Capital: Bhopal.'},
+  {state:'Maharashtra',reg:'West India',fact:'Capital: Mumbai (Financial Capital); Ajanta & Ellora Caves.'},
+  {state:'Gujarat',reg:'West India',fact:'Longest coastline in India (~1,600 km); Gir National Park (Asiatic Lions).'},
+  {state:'Assam',reg:'Northeast India',fact:'Capital: Dispur; Kaziranga NP (One-horned Rhino) & Brahmaputra River.'},
+  {state:'Kerala',reg:'South India',fact:'Highest literacy rate; Capital: Thiruvananthapuram; Silent Valley NP.'},
+  {state:'Odisha',reg:'East India',fact:'Capital: Bhubaneswar; Chilika Lake & Konark Sun Temple.'},
+  {state:'Tamil Nadu',reg:'South India',fact:'Capital: Chennai; Nilgiri Biosphere Reserve & Meenakshi Temple.'},
+  {state:'West Bengal',reg:'East India',fact:'Capital: Kolkata; Sundarbans Mangrove Forest (Royal Bengal Tiger).'},
+  {state:'Karnataka',reg:'South India',fact:'Capital: Bengaluru; Jog Falls & Bandipur National Park.'},
+  {state:'Uttarakhand',reg:'North India',fact:'Capital: Dehradun (Winter) / Gairsain (Summer); Origin of Ganga & Yamuna.'}
+ ],
+ capitals:[
+  {prompt:'Dispur',state:'Assam',reg:'Northeast India',fact:'Dispur became Assam\'s capital in 1973 (earlier Shillong).'},
+  {prompt:'Gandhinagar',state:'Gujarat',reg:'West India',fact:'Planned capital city on the banks of Sabarmati River.'},
+  {prompt:'Bhubaneswar',state:'Odisha',reg:'East India',fact:'Known as the "Temple City of India".'},
+  {prompt:'Raipur',state:'Chhattisgarh',reg:'Central India',fact:'Chhattisgarh was carved out of Madhya Pradesh on 1 Nov 2000.'},
+  {prompt:'Ranchi',state:'Jharkhand',reg:'East India',fact:'"City of Waterfalls"; Tropic of Cancer passes near Ranchi.'},
+  {prompt:'Thiruvananthapuram',state:'Kerala',reg:'South India',fact:'Southernmost state capital of mainland India.'},
+  {prompt:'Imphal',state:'Manipur',reg:'Northeast India',fact:'Near Loktak Lake — world\'s only floating National Park (Keibul Lamjao).'},
+  {prompt:'Shimla',state:'Himachal Pradesh',reg:'North India',fact:'Summer capital of Himachal Pradesh (Winter: Dharamshala).'}
+ ],
+ parks:[
+  {prompt:'Kaziranga National Park',state:'Assam',reg:'Northeast India',fact:'UNESCO Heritage Site; home to two-thirds of world\'s One-Horned Rhinos.'},
+  {prompt:'Jim Corbett National Park',state:'Uttarakhand',reg:'North India',fact:'India\'s oldest National Park (1936); Project Tiger launched here in 1973.'},
+  {prompt:'Gir National Park',state:'Gujarat',reg:'West India',fact:'Only natural habitat of the Asiatic Lion in the world.'},
+  {prompt:'Kanha National Park',state:'Madhya Pradesh',reg:'Central India',fact:'Famous for Barasingha (Hard-ground Swamp Deer) and Tigers.'},
+  {prompt:'Sundarbans National Park',state:'West Bengal',reg:'East India',fact:'World\'s largest tidal mangrove forest in Ganga-Brahmaputra delta.'},
+  {prompt:'Periyar National Park',state:'Kerala',reg:'South India',fact:'Located in Western Ghats; famous for Elephants & Tigers.'},
+  {prompt:'Ranthambore National Park',state:'Rajasthan',reg:'West India',fact:'Junction of Aravalli and Vindhya hill ranges.'},
+  {prompt:'Dudhwa National Park',state:'Uttar Pradesh',reg:'North India',fact:'Located in Lakhimpur Kheri district along the Nepal border.'}
+ ],
+ dams:[
+  {prompt:'Tehri Dam (Highest Dam)',state:'Uttarakhand',reg:'North India',fact:'Built on Bhagirathi River (~260.5 m) — highest dam in India.'},
+  {prompt:'Hirakud Dam (Longest Earthen Dam)',state:'Odisha',reg:'East India',fact:'Built across Mahanadi River near Sambalpur.'},
+  {prompt:'Bhakra Nangal Dam',state:'Himachal Pradesh',reg:'North India',fact:'Built on Sutlej River; reservoir is Gobind Sagar Lake.'},
+  {prompt:'Sardar Sarovar Dam',state:'Gujarat',reg:'West India',fact:'Built on Narmada River; Statue of Unity stands nearby.'},
+  {prompt:'Mettur Dam',state:'Tamil Nadu',reg:'South India',fact:'Built across the Kaveri River.'},
+  {prompt:'Koyna Dam',state:'Maharashtra',reg:'West India',fact:'Built on Koyna River in Satara district.'},
+  {prompt:'Idukki Arch Dam',state:'Kerala',reg:'South India',fact:'Asia\'s first double-curvature parabolic arch dam on Periyar River.'},
+  {prompt:'Nagarjuna Sagar Dam',state:'Telangana',reg:'South India',fact:'Built across Krishna River on Telangana–Andhra Pradesh border.'}
+ ]
+};
+let W5_GK={mode:'states',cur:null,ans:false,ok:0,tot:0,str:0,pi:{states:0,capitals:0,parks:0,dams:0},feats:null,paths:null};
+function w5NormSt(n){
+ if(!n)return '';
+ const s=String(n).trim().toLowerCase().replace(/&/g,'and').replace(/\s+/g,' ');
+ const m={'orissa':'odisha','uttaranchal':'uttarakhand','nct of delhi':'delhi','jammu & kashmir':'jammu and kashmir','andaman & nicobar island':'andaman and nicobar islands','andaman and nicobar':'andaman and nicobar islands','arunanchal pradesh':'arunachal pradesh','pondicherry':'puducherry'};
+ return m[s]||s;
+}
+function w5LoadScript(src){
+ W5_GK._sp=W5_GK._sp||{};
+ if(W5_GK._sp[src])return W5_GK._sp[src];
+ W5_GK._sp[src]=new Promise((res,rej)=>{
+  const s=document.createElement('script');s.src=src;s.async=true;
+  const to=setTimeout(()=>{delete W5_GK._sp[src];rej(new Error('timeout'));},8000);
+  s.onload=()=>{clearTimeout(to);res();};
+  s.onerror=()=>{clearTimeout(to);delete W5_GK._sp[src];rej(new Error('load'));};
+  document.head.appendChild(s);
+ });
+ return W5_GK._sp[src];
+}
+async function w5GkLoadMap(){
+ const svgEl=document.getElementById('w5IndiaSvg'),stEl=document.getElementById('w5MapSt'),fbEl=document.getElementById('w5MapFb'),tip=document.getElementById('w5MapTip');
+ if(!svgEl)return;
+ try{
+  if(!W5_GK.feats){
+   await w5LoadScript('https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js');
+   await w5LoadScript('https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js');
+   const srcs=[
+    {t:'geo',u:'https://cdn.jsdelivr.net/gh/india-in-data/india-states-2019@master/india_states.geojson'},
+    {t:'topo',u:'https://cdn.jsdelivr.net/gh/deldersveld/topojson@master/countries/india/india-states.json'}
+   ];
+   for(const sc of srcs){
+    try{
+     const ac=window.AbortController?new AbortController():null,ft=ac?setTimeout(()=>ac.abort(),8000):null;const r=await fetch(sc.u,ac?{signal:ac.signal}:undefined);if(ft)clearTimeout(ft);if(!r.ok)continue;const j=await r.json();
+     if(sc.t==='geo'&&j.features){W5_GK.feats=j.features;break;}
+     if(sc.t==='topo'&&window.topojson&&j.objects){W5_GK.feats=topojson.feature(j,j.objects[Object.keys(j.objects)[0]]).features;break;}
+    }catch(_){}
+   }
+  }
+  if(!W5_GK.feats||!window.d3)throw new Error('offline');
+  if(!document.getElementById('w5IndiaSvg'))return;
+  if(stEl)stEl.style.display='none';
+  svgEl.style.display='block';
+  const svg=d3.select(svgEl);svg.selectAll('*').remove();
+  const fc={type:'FeatureCollection',features:W5_GK.feats};
+  const proj=d3.geoMercator().fitExtent([[18,18],[582,642]],fc);
+  const pg=d3.geoPath().projection(proj);
+  W5_GK.paths=svg.append('g').selectAll('path').data(W5_GK.feats).join('path')
+   .attr('class','w5-st').attr('d',pg)
+   .attr('data-state',d=>{const p=d.properties||{};return p.st_nm||p.ST_NM||p.NAME_1||p.name||p.state||p.State||'';})
+   .on('mouseenter',function(){const nm=this.getAttribute('data-state');if(nm&&tip){tip.textContent=nm;tip.classList.add('show');}})
+   .on('mouseleave',()=>{if(tip)tip.classList.remove('show');})
+   .on('click',function(){w5GkPick(this.getAttribute('data-state'));});
+ }catch(_){
+  if(stEl)stEl.textContent='Offline mode — Tap a state below:';
+  if(fbEl){
+   fbEl.style.display='grid';
+   const all=Array.from(new Set(Object.values(W5_GK_DATA).flat().map(x=>x.state))).sort();
+   fbEl.innerHTML=all.map(st=>`<button type="button" class="w5-fb-btn" data-st="${esc(st)}" onclick="w5GkPick('${esc(st)}')">${esc(st)}</button>`).join('');
+  }
+ }
+}
+function w5GkHi(name,cls){
+ const tgt=w5NormSt(name);
+ if(W5_GK.paths)W5_GK.paths.each(function(){if(w5NormSt(this.getAttribute('data-state'))===tgt)d3.select(this).classed(cls,true);});
+ document.querySelectorAll('.w5-fb-btn').forEach(b=>{if(w5NormSt(b.dataset.st)===tgt){b.style.background=cls==='ok'?'var(--okc)':'var(--bad)';b.style.color='#fff';}});
+}
+function w5GkClrMap(){
+ if(W5_GK.paths)W5_GK.paths.classed('ok',false).classed('no',false);
+ document.querySelectorAll('.w5-fb-btn').forEach(b=>{b.style.background='';b.style.color='';});
+}
+function w5GkPick(chosen){
+ if(W5_GK.ans||!W5_GK.cur)return;
+ W5_GK.ans=true;W5_GK.tot++;
+ const right=w5NormSt(chosen)===w5NormSt(W5_GK.cur.state);
+ if(right){W5_GK.ok++;W5_GK.str++;if(typeof xpAdd=='function')xpAdd(2);}else W5_GK.str=0;
+ w5GkClrMap();
+ if(!right)w5GkHi(chosen,'no');
+ w5GkHi(W5_GK.cur.state,'ok');
+ const box=document.getElementById('w5GkOpts');
+ if(box)box.querySelectorAll('.w5-opt').forEach(b=>{
+  b.disabled=true;
+  if(w5NormSt(b.dataset.st)===w5NormSt(W5_GK.cur.state))b.classList.add('ok');
+  else if(w5NormSt(b.dataset.st)===w5NormSt(chosen))b.classList.add('no');
+ });
+ const ex=document.getElementById('w5GkExp');
+ if(ex){ex.innerHTML=`<b>${right?'✅ Correct!':'❌ Correct: '+esc(W5_GK.cur.state)}</b> — ${esc(W5_GK.cur.fact)}`;ex.classList.add('show');}
+ const sc=document.getElementById('w5GkSc');if(sc)sc.textContent=`${W5_GK.ok}/${W5_GK.tot}`;
+ const st=document.getElementById('w5GkSt');if(st)st.textContent=`${W5_GK.str} 🔥`;
+}
+function w5GkSetMode(m){W5_GK.mode=m;w5GkNext();}
+function w5GkNext(){
+ const list=W5_GK_DATA[W5_GK.mode];
+ W5_GK.cur=list[W5_GK.pi[W5_GK.mode]%list.length];W5_GK.pi[W5_GK.mode]++;W5_GK.ans=false;
+ w5GkClrMap();
+ w5GkRenderQ();
+}
+function w5GkRenderQ(){
+ const q=W5_GK.cur;if(!q)return;
+ const lbl={
+  states:['STATES MAP QUIZ',`Tap on <b>${esc(q.state)}</b> on the India map:`],
+  capitals:['CAPITALS QUIZ',`Which state has <b>${esc(q.prompt)}</b> as its capital?`],
+  parks:['NATIONAL PARKS QUIZ',`Where is <b>${esc(q.prompt)}</b> located?`],
+  dams:['MAJOR DAMS & RIVERS',`In which state is <b>${esc(q.prompt)}</b> situated?`]
+ }[W5_GK.mode];
+ const b=document.getElementById('w5GkBdg'),p=document.getElementById('w5GkPrm'),o=document.getElementById('w5GkOpts'),ex=document.getElementById('w5GkExp');
+ if(b)b.textContent=lbl[0];if(p)p.innerHTML=lbl[1];if(ex)ex.classList.remove('show');
+ const all=Array.from(new Set(Object.values(W5_GK_DATA).flat().map(x=>x.state)));
+ const dist=w5Shuffle(all.filter(s=>w5NormSt(s)!==w5NormSt(q.state))).slice(0,3);
+ const opts=w5Shuffle([q.state,...dist]),keys=['A','B','C','D'];
+ if(o)o.innerHTML=opts.map((st,i)=>`<button type="button" class="w5-opt" data-st="${esc(st)}" onclick="w5GkPick('${esc(st)}')"><span class="w5-okey">${keys[i]}</span><span>${esc(st)}</span></button>`).join('');
+ document.querySelectorAll('#w5GkModes .w5-pill').forEach(x=>x.classList.toggle('on',x.dataset.m===W5_GK.mode));
+}
+function w5GkDraw(){
+ const w=document.getElementById('w5GkW');if(!w)return;
+ w.innerHTML=`
+  <div class="w5-bar">
+   <div class="w5-stats">
+    <span class="w5-stat">Score: <b id="w5GkSc">${W5_GK.ok}/${W5_GK.tot}</b></span>
+    <span class="w5-stat">Streak: <b id="w5GkSt">${W5_GK.str} 🔥</b></span>
+   </div>
+   <div class="w5-pills" id="w5GkModes" style="margin:0">
+    <button type="button" class="w5-pill ${W5_GK.mode==='states'?'on':''}" data-m="states" onclick="w5GkSetMode('states')">States</button>
+    <button type="button" class="w5-pill ${W5_GK.mode==='capitals'?'on':''}" data-m="capitals" onclick="w5GkSetMode('capitals')">Capitals</button>
+    <button type="button" class="w5-pill ${W5_GK.mode==='parks'?'on':''}" data-m="parks" onclick="w5GkSetMode('parks')">National Parks</button>
+    <button type="button" class="w5-pill ${W5_GK.mode==='dams'?'on':''}" data-m="dams" onclick="w5GkSetMode('dams')">Major Dams</button>
+   </div>
+  </div>
+  <div class="w5-gk-grid">
+   <div class="w5-map-box">
+    <div class="w5-tip" id="w5MapTip">State</div>
+    <div id="w5MapSt" class="mu" style="font-size:13px;font-weight:600">Loading interactive India map…</div>
+    <svg id="w5IndiaSvg" viewBox="0 0 600 660" style="display:none"></svg>
+    <div id="w5MapFb" class="w5-fb-grid" style="display:none"></div>
+   </div>
+   <div class="card" style="margin:0">
+    <span class="w5-badge" id="w5GkBdg">STATES MAP QUIZ</span>
+    <div class="w5-qtxt" id="w5GkPrm"></div>
+    <small class="mu" style="display:block;margin-bottom:8px">💡 Map par direct state tap karo ya neeche 4 options me se select karo:</small>
+    <div class="w5-opts" id="w5GkOpts"></div>
+    <div class="w5-exp" id="w5GkExp"></div>
+    <div class="row" style="justify-content:space-between;margin:12px 0 0">
+     <button class="s" onclick="if(W5_GK.cur&&!W5_GK.ans)toast('Hint: '+W5_GK.cur.reg)" type="button">🔍 Hint</button>
+     <button class="p" onclick="w5GkNext()" type="button">Next Question →</button>
+    </div>
+   </div>
+  </div>`;
+ if(!W5_GK.cur)w5GkNext();else w5GkRenderQ();
+ w5GkLoadMap();
+}
+async function w5GkView(){
+ setTimeout(w5GkDraw,0);
+ return wrap(back+`<h2 class="pageTitle">🗺️ Visual India GK Quiz</h2><div id="w5GkW"></div>`);
+}
+// ===== END YSH 5 NEW ZERO-DB FEATURES =====
+
+const V={scratchpad:()=>w5ScratchView(),minidi:()=>w5DiView(),ineqsyll:()=>w5IqView(),descriptive:()=>w5DescView(),indiagk:()=>w5GkView(),analytics:()=>yAnalytics(),search:()=>ySearch(),backup:()=>yBackup(),tools:()=>yTools(),typing:()=>yTyping(),formulas:()=>yFormulas(),warmup:()=>yWarmup(),smartstudy:()=>ySmartStudyHub(),studytools:()=>yStudyToolsHub(),reading:()=>yReading(),planner:()=>yPlanner(),mistakebook:()=>yMistakeBook(),heatmap:()=>yHeatPro(),edrill:()=>zExamDrill(),engdrill:()=>zEngDrill(),exams:()=>zMultiExams(),audio:()=>zAudioRev(),pdfmarks:()=>zPdfMarks(),studycard:()=>zStudyCard(),idcard:()=>zAspIdCard(),alpha:()=>zAlphaTrainer(),gkmatch:()=>zGkMatch(),rcreader:()=>zRcReader(),cutoff:()=>zCutoffSim(),challenge:()=>zChallenge(),mixer:()=>zSoundMixer(),vocab:()=>yVocab(),pomodoro:()=>V.timer(),admin:()=>adminPage(),
 async revmock(){const tp=window.RMK;if(!tp||!tp.items.length)return wrap(back+'<p class="mu">Open <a href="#/revision">Smart Revision</a> to start.</p>');const Q=tp.items,t={title:'Revision Mock: '+tp.name,questions:Q,durationMinutes:Q.length<5?5:Q.length,marksPerQuestion:1,negativeMarks:0,subject:tp.name};
  window.T={t,Q,id:'',start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi',rev:true};return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
 async notes(){const L=notesSorted();return wrap(back+`<h2 class="pageTitle">My Notes / मेरे नोट्स</h2><div class="row"><input id="nq" placeholder="Search notes / नोट्स खोजें" oninput="notesFilter(this.value)" style="flex:1;min-width:160px;margin:0"><a class="btnlink" href="#/note/new" style="margin:0">+ New note</a></div>`+(L.length?'<div id="nl">'+L.map(noteCard).join('')+'</div>':'<div class="card">No notes yet. Tap “New note”.<br><span class="mu">अभी कोई नोट नहीं। “New note” दबाएँ।</span></div>')+`<p class="mu">Notes are saved on this browser (max 200). / नोट्स इसी ब्राउज़र में सेव होते हैं (अधिकतम 200)।</p>`)},
@@ -2745,7 +3518,8 @@ function drawTest(){const s=T,Q=s.Q;if(s.done)return;const box=document.getEleme
  const palLegend=`<small class="mu" style="display:block;margin-top:2px">🟢 ${answered} · 🟣 ${marked} · ⚪ ${left}</small>${palTabs}`;
  box.classList.add('live');document.body.classList.add('intest');
  box.innerHTML=`<div class="mtop"><span class="mttl">${esc(s.t.title||'')}</span><span class="mqn">Q ${s.i+1}/${Q.length} • +${mp}${ng?' / −'+ng:''}<span class="mans"> • ${answered}/${Q.length} ans${marked?' · 🟣'+marked:''}</span></span><span id="mtime" class="mtime"></span>
- <button class="s mfsbtn" onclick="toggleFS()" title="Full Screen"><span id="mfsb" class="material-icons">${(document.fullscreenElement||document.webkitFullscreenElement)?'fullscreen_exit':'fullscreen'}</span></button>
+ <button class="s" onclick="w5ScratchToggle()" title="Rough Sheet / Scratchpad"><span class="material-icons" style="font-size:18px;vertical-align:middle">draw</span></button>
+  <button class="s mfsbtn" onclick="toggleFS()" title="Full Screen"><span id="mfsb" class="material-icons">${(document.fullscreenElement||document.webkitFullscreenElement)?'fullscreen_exit':'fullscreen'}</span></button>
  <button class="s mpalbtn" onclick="togglePal()" title="Questions"><span class="material-icons">grid_view</span></button>
  <button class="s" onclick="toggleLang()">${hi?'English':'हिंदी'}</button>
  <button class="p" onclick="confirmSubmit()">Submit</button></div>
@@ -3250,7 +4024,7 @@ function drawFq(){const s=FQ,el=document.getElementById('fq');if(!el)return;
  if(s.done){const c=s.ans.filter((a,i)=>a!==null&&a==s.Q[i].correctIndex).length,t=s.Q.length;
   el.innerHTML=`<div class="q" style="background:var(--gold);color:#081136;text-align:center"><div style="font-size:40px;font-weight:800">${c} / ${t}</div><div>Correct answers / सही जवाब</div>${s.mode=='dq'?`<div style="font-size:13px;font-weight:600;margin-top:10px">${t&&c*100/t>=80?'Excellent! 🔥 / शानदार!':t&&c*100/t>=50?'Good, a little more! 💪 / अच्छा है, थोड़ा और!':'No worries, practice daily 🚀 / कोई बात नहीं, रोज़ अभ्यास करो'}</div>`:''}</div>${s.mode=='dq'?'<p class="mu" style="text-align:center;font-size:12px">Wrong questions were added to the "Smart Revision" automatically. / गलत सवाल अपने आप Smart Revision में चले गए हैं।</p>':''}<div class="row"><a class="btnlink" href="${s.mode=='rev'||s.mode=='extra'?'#/revision':'javascript:history.back()'}">Done</a><button class="s" onclick="ssQuiz()">Share Score Card / स्कोर कार्ड शेयर करें</button></div>`;return}
  const q=s.Q[s.i],hi=s.hi,opts=qOpts(q,hi),p=s.picked,ex=qt(q,'explanation',hi);(window.QS=window.QS||{}).fq=s.Q;(window.BMSRC=window.BMSRC||{}).fq=s.title||'';
- el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="mu">Question ${s.i+1} / ${s.Q.length}</span><span>${p!==null?bmBtn('fq',s.i)+' ':''}<button class="s" onclick="fqLang()">${hi?'English':'हिंदी'}</button></span></div>
+ el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="mu">Question ${s.i+1} / ${s.Q.length}</span><span>${p!==null?bmBtn('fq',s.i)+' ':''}<button class="s" onclick="w5ScratchToggle()" title="Rough Sheet / Scratchpad">✍️</button> <button class="s" onclick="fqLang()">${hi?'English':'हिंदी'}</button></span></div>
  <div class="q">${passageHtml(q,hi)}<div class="qtext">${mathHtml(qt(q,'text',hi))}</div>
  ${opts.map((o,j)=>`<div class="opt ${p!==null&&j==q.correctIndex?'okb':''} ${p===j&&j!=q.correctIndex?'nob':''}" onclick="fqPick(${j})"><span class="badge">${'ABCD'[j]}</span><span>${mathHtml(o)}${p===j?(j==q.correctIndex?' ✓':' ✗'):''}</span></div>`).join('')}
  ${p!==null&&ex?`<div class="rep"><b style="color:var(--ac)">Explanation</b><div>${mathHtml(ex)}</div></div>`:''}</div>
@@ -3785,7 +4559,7 @@ async function btOpen(el,bid,silent){
 }
 
 async function route(){
- clearT();document.body.classList.remove('intest');if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}const my=window.RT=(window.RT||0)+1;
+ clearT();document.body.classList.remove('intest');if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
  {const p=document.getElementById('tsPill');if(p)p.style.display='none';}
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
@@ -4423,7 +5197,7 @@ rfInit();
     if (!navigator.onLine) syncNetBar();
   } catch (e) {}
 
-  // 2) Bookmark reminder (shows again only after 30 days once closed)
+  // 2) App Shortcut (Install) reminder (shows again only after 30 days once closed)
   try {
     var ls = {
       get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -4432,42 +5206,39 @@ rfInit();
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     if (standalone) return;
     var DAY = 864e5;
-    if (Date.now() - (+ls.get('ysh_bm_dis') || 0) < 30 * DAY) return;
-
-    var ua = navigator.userAgent || '';
-    var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    var isAndroid = /android/i.test(ua);
-    var isMac = /Mac/i.test(navigator.platform || '') && !isIOS;
-    var how = isIOS ? 'Share (⬆) → Add Bookmark / बुकमार्क जोड़ें'
-            : isAndroid ? 'Chrome menu (⋮) → ☆ Bookmark / बुकमार्क करें'
-            : 'Ctrl + D' + (isMac ? ' (Mac: ⌘ + D)' : '') + ' / बुकमार्क करें';
+    if (Date.now() - (+ls.get('ysh_pwa_dis') || 0) < 30 * DAY) return;
 
     var st = document.createElement('style');
     st.textContent =
-      '#yshBm{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;' +
+      '#yshPwaPop{position:fixed;left:12px;right:12px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;' +
       'background:var(--navy,#000066);color:#fff;border-radius:14px;padding:10px 38px 10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.28);' +
       'display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 13.5px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
-      '#yshBm .t{flex:1;min-width:150px}#yshBm .t small{display:block;font-weight:400;opacity:.9;font-size:12px}' +
-      '#yshBm button{border:0;border-radius:10px;padding:8px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;' +
+      '#yshPwaPop .t{flex:1;min-width:150px}#yshPwaPop .t small{display:block;font-weight:400;opacity:.92;font-size:12px;margin-top:2px}' +
+      '#yshPwaPop button{border:0;border-radius:10px;padding:8px 12px;font:700 13px system-ui,sans-serif;cursor:pointer;' +
       'background:var(--yel,#ffff29);color:var(--navy,#000066)}' +
-      '#yshBm .x{position:absolute;top:2px;right:2px;background:transparent;color:#fff;padding:6px 10px;font-size:16px}' +
-      '@media(min-width:900px){#yshBm{bottom:16px;left:auto;right:16px;margin:0}}html.land #yshBm{bottom:12px}';
+      '#yshPwaPop .x{position:absolute;top:2px;right:2px;background:transparent;color:#fff;padding:6px 10px;font-size:16px}' +
+      '@media(min-width:900px){#yshPwaPop{bottom:16px;left:auto;right:16px;margin:0;width:440px}}html.land #yshPwaPop{bottom:12px}';
     document.head.appendChild(st);
 
     function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt) n.textContent = txt; return n; }
     function show() {
-      if (document.getElementById('yshBm')) return;
-      var bar = el('div'); bar.id = 'yshBm'; bar.setAttribute('role', 'region');
-      var t = el('div', 't');
-      t.appendChild(document.createTextNode('📌 Is website ko Bookmark kar lein'));
-      t.appendChild(el('small', '', how));
-      t.appendChild(el('small', '', 'Taaki link yaad na rakhna pade / हर बार लिंक ढूँढने की ज़रूरत नहीं'));
-      bar.appendChild(t);
-      var close = function () { ls.set('ysh_bm_dis', String(Date.now())); bar.remove(); };
-      var ok = el('button', '', 'Theek hai'); ok.type = 'button'; ok.onclick = close;
-      var x = el('button', 'x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = close;
-      bar.appendChild(ok); bar.appendChild(x);
-      document.body.appendChild(bar);
+      if (document.getElementById('yshPwaPop')) return;
+      var pwa = el('div'); pwa.id = 'yshPwaPop'; pwa.setAttribute('role', 'region');
+      var pt = el('div', 't');
+      pt.appendChild(document.createTextNode('📲 App Shortcut banayein / ऐप शॉर्टकट बनाएँ'));
+      pt.appendChild(el('small', '', 'Use Web like an App without installing — tap Install to add an App Shortcut on your phone'));
+      pt.appendChild(el('small', '', 'वेब को बिना इंस्टॉल किए ऐप की तरह चलाने के लिए Install बटन पर टैप करके अपने फ़ोन पर App Shortcut बना लें'));
+      pwa.appendChild(pt);
+      var closePwa = function () { ls.set('ysh_pwa_dis', String(Date.now())); pwa.remove(); };
+      var ins = el('button', '', '📲 Install'); ins.type = 'button';
+      ins.onclick = function () {
+        ls.set('ysh_pwa_dis', String(Date.now()));
+        pwa.remove();
+        if (typeof zInstallPwa === 'function') zInstallPwa();
+      };
+      var px = el('button', 'x', '✕'); px.type = 'button'; px.setAttribute('aria-label', 'Close'); px.onclick = closePwa;
+      pwa.appendChild(ins); pwa.appendChild(px);
+      document.body.appendChild(pwa);
     }
     setTimeout(show, 3000);
   } catch (e) {}
