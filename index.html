@@ -1859,6 +1859,21 @@ function zExAdd(){
 function zExDel(id){if(!confirm('Remove this exam?'))return;J.set('multiExams',zExAll().filter(x=>x.id!=id));route()}
 function zExTog(id,ti){const L=zExAll(),ex=L.find(x=>x.id==id);if(ex&&ex.tasks&&ex.tasks[ti]){ex.tasks[ti].d=!ex.tasks[ti].d;J.set('multiExams',L);route()}}
 function zExAddTask(id){const t=prompt('Add checklist task / टास्क लिखें:');if(!t||!t.trim())return;const L=zExAll(),ex=L.find(x=>x.id==id);if(ex){ex.tasks=ex.tasks||[];ex.tasks.push({t:t.trim().slice(0,70),d:false});J.set('multiExams',L);route()}}
+function homeMultiExamsCard(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const L=zExAll().slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ const fmt=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})};
+ if(!L.length){
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b>🎯 Multi Exams &amp; Dates</b><a href="#/exams" style="font-size:12.5px;font-weight:700;color:var(--ac)">+ Add Exam →</a></div><small class="mu" style="display:block;margin-top:6px">Apne target exams aur unki dates add karein — live countdown yahin Homescreen par dikhega.</small></div>`;
+ }
+ const rows=L.slice(0,5).map(ex=>{
+  const dt=new Date(ex.date+'T00:00:00'),diff=isNaN(dt)?null:Math.ceil((dt-today)/864e5);
+  const badge=diff===null?'':diff>0?`⏳ ${diff}d left`:diff===0?'🔥 Today!':`✅ ${Math.abs(diff)}d ago`;
+  const col=diff!==null&&diff>=0&&diff<=7?'var(--bad)':'var(--ac)';
+  return `<div class="row" style="justify-content:space-between;align-items:center;margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)"><span style="min-width:0;flex:1"><b>${esc(ex.name)}</b><br><small class="mu">📅 ${esc(fmt(ex.date))}</small></span><span style="font-size:12px;font-weight:800;color:${col};white-space:nowrap">${badge}</span></div>`;
+ }).join('');
+ return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center;margin:0"><b>🎯 Multi Exams &amp; Dates (${L.length})</b><a href="#/exams" style="font-size:12.5px;font-weight:700;color:var(--ac)">Manage →</a></div>${rows}${L.length>5?`<div style="margin-top:8px;text-align:right"><a href="#/exams" style="font-size:12px;font-weight:700;color:var(--ac)">View all ${L.length} exams →</a></div>`:''}</div>`;
+}
 async function zMultiExams(){
  const today=new Date();today.setHours(0,0,0,0);
  const L=zExAll().slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
@@ -3285,22 +3300,18 @@ async fmq(sid){const ix=await fmIndex();const m=(ix?.sets||[]).find(x=>x.id==sid
  window.T={t,Q:set.Q,id:m.id,start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi'};
  return wrap(back+`<h2 class="pageTitle">${esc(nm)}</h2><div id="mtest"></div>`)},
 async home(){
- const [items,banners,st]=await Promise.all([
-  db.doc('appConfig/latestVideos').get().then(d=>d.data()?.items||[]).catch(()=>[]),
+ const [banners,st]=await Promise.all([
   db.collection('banners').orderBy('order').get().then(s=>s.docs.map(d=>({id:d.id,...d.data()}))).catch(()=>[]),
   db.doc('students/'+auth.currentUser.uid).get().then(d=>d.data()||{}).catch(()=>({}))]);
- let vids=items.filter(v=>yid(v.youtubeLink)).slice(0,10);
- if(!vids.length)vids=await list(db.collection('videos').where('source','==','youtube_auto').limit(50)).then(a=>a.filter(v=>!v.hidden&&yid(v.youtubeLink)).sort((a,b)=>(b.publishedAt?.seconds||0)-(a.publishedAt?.seconds||0)).slice(0,10)).catch(()=>[]);
  const name=String(st.name||'').trim();J.set('stuName',name);
  const bn=banners.length?`<div class="ban"><div class="track" id="trk">${banners.map(b=>`<img src="${esc(b.imageUrl)}" data-b="${esc(b.batchId||'')}" data-l="${esc(b.linkUrl||'')}" alt="">`).join('')}</div></div><div class="dots">${banners.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'';
  return topBar()+`<div class="wrap">`+zSmartGreeting(name)+bn
  +yResumeBanner()+yRecentBar()+hsRender(
  `<div class="tiles">${TILES.filter(tileOn).map(t=>`<a class="tile" id="tl_${t[0]}" href="#/${t[0]}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`,
  `<div id="soc" class="soc"></div>`,
- studyCard(),
+ homeMultiExamsCard(),
  gyanCard(),
- `<div class="sec">YouTube Videos <a href="${esc(cfg.youtubeUrl)}" target="_blank" rel="noopener">Channel</a></div>`
- +(vids.length?`<div class="strip">${vids.map(v=>{const id=yid(v.youtubeLink);return `<a class="vc" href="#/play/${id}/${encodeURIComponent(v.title||'')}"><img loading="lazy" src="${esc(v.thumbUrl||'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg')}" alt=""><div>${esc(v.title)}</div></a>`}).join('')}</div>`:'<p class="mu">New videos will show up here.</p>'))
+ '')
  +`</div>`},
 async videos(){
  const [f,v]=await Promise.all([cl('vfree',db.collection('videoFolders').where('batchId','==','free'),6,['newVideosAt','newBatchesAt']),cl('vnull',db.collection('videos').where('batchId','==',null),1,['newVideosAt'])]);
@@ -3397,7 +3408,7 @@ async progress(){const h=J.get('history',[]),m=J.get('mistakes',[]);
  const avg=sx?Math.round(sm/sx*100):0,acc=(sc+sw)?Math.round(sc/(sc+sw)*100):0;
  const subj={};h.forEach(x=>{const k=x.subject||'General';subj[k]=subj[k]||{c:0,w:0};subj[k].c+=x.correct;subj[k].w+=x.wrong});
  const recent=h.slice(0,10);
- return wrap(`<h2 class="pageTitle">My Progress / मेरी प्रगति</h2><div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+ return wrap(`<h2 class="pageTitle">My Progress / मेरी प्रगति</h2>`+studyCard()+`<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
  <div class="tile"><span class="e">${h.length}</span><span class="l">Tests</span></div><div class="tile"><span class="e">${avg}%</span><span class="l">Avg score</span></div><div class="tile"><span class="e">${acc}%</span><span class="l">Accuracy</span></div></div>
  <div class="sec">Recent tests (%)</div>`+(recent.length?recent.map(x=>`<div class="card"><div>${esc(x.title)}</div><div class="bar"><i style="width:${x.maxMarks?Math.max(0,x.marks/x.maxMarks*100):0}%"></i></div><small class="mu">${x.marks} / ${x.maxMarks}</small></div>`).join(''):empty)
  +`<div class="sec">Subject-wise accuracy</div>`+(Object.keys(subj).length?Object.entries(subj).map(([k,v])=>{const p=(v.c+v.w)?Math.round(v.c/(v.c+v.w)*100):0;return `<div class="card"><b>${esc(k)}</b> — ${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`}).join(''):'<p class="mu">Abhi subject ka data nahi hai.</p>')
