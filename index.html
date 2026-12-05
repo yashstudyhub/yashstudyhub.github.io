@@ -2510,8 +2510,14 @@ function zTotalUsageSec(){
  setInterval(()=>{
   try{
    if(document.hidden||Date.now()-lastAct>180000)return;
+   if(typeof auth==='undefined'||!auth||!auth.currentUser)return;
    const h=(location.hash||'').toLowerCase();
-   const cat=/#\/(pdf|pdfb|dlview|pdfs|pf)/.test(h)?'pdf':/#\/(test|fmq|quiz|revmock|mocks|fmcq|edrill|engdrill|alpha|gkmatch|rcreader|speed|reasoning|gk|warmup|minidi|ineqsyll|descriptive|indiagk|scratchpad)/.test(h)?'mocks':/#\/(play|playb|playv|playvb|videos|vf)/.test(h)?'videos':'study';
+   const isPdf=/^#\/(pdf|pdfb|dlview|pdfs|pf)(\/|$)/.test(h);
+   const isMock=/^#\/(test|fmq|fmcq|fmx|fms|mf|ms|quiz|revq|revmock|mocks|batch|batches|mycourse|edrill|engdrill|alpha|gkmatch|rcreader|audio|speed|speedplay|reasoning|gk|warmup|minidi|ineqsyll|descriptive|indiagk|typing|flashcards|vocab|mistakebook|formulas|reckoner|saved)(\/|$)/.test(h);
+   const isVid=/^#\/(play|playb|playv|playvb|videos|vf)(\/|$)/.test(h);
+   const isStudy=/^#\/(ca|revision)(\/|$)/.test(h);
+   if(!isPdf&&!isMock&&!isVid&&!isStudy)return;
+   const cat=isPdf?'pdf':isMock?'mocks':isVid?'videos':'study';
    studyAdd(15);
    J.set('totalUsageSec',Math.max(zTotalUsageSec(),0)+15);
    const by=J.get('usageByType',{});by[cat]=(by[cat]||0)+15;J.set('usageByType',by);
