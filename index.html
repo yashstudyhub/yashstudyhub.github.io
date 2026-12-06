@@ -2841,17 +2841,17 @@ function w5Cleanup(){clearTimeout(window._festTo);if(window._festRaf){cancelAnim
 }
 
 // ---------- 1. LIVE ROUGH SHEET / SCRATCHPAD OVERLAY ----------
-const W5_SC={inited:false,drawing:false,color:'#0b1240',width:2.6,eraser:false,strokes:[],cur:null,side:false,op:55};
+const W5_SC={inited:false,drawing:false,color:'#1d4ed8',width:2.6,eraser:false,strokes:[],cur:null,side:false,op:55};
 function w5ScratchEnsure(){
  if(W5_SC.inited&&document.getElementById('w5ScratchOv'))return;
  const isDark=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
- W5_SC.color=isDark?'#ffffff':'#0b1240';
+ W5_SC.color=isDark?'#60a5fa':'#1d4ed8';
  const ov=document.createElement('div');
  ov.id='w5ScratchOv';
  ov.innerHTML=`
   <div class="w5-sc-bar">
    <strong style="margin-right:2px">✍️ Rough Sheet</strong>
-   <button class="w5-sw on" data-c="auto" style="background:${isDark?'#ffffff':'#0b1240'}" title="Primary Ink" type="button"></button>
+   <button class="w5-sw on" data-c="auto" style="background:${isDark?'#60a5fa':'#1d4ed8'}" title="Blue Ink" type="button"></button>
    <button class="w5-sw" data-c="#e53935" style="background:#e53935" title="Red Ink" type="button"></button>
    <button class="w5-sw" data-c="#1b8a3a" style="background:#1b8a3a" title="Green Ink" type="button"></button>
    <button class="w5-sw" data-c="#ffd400" style="background:#ffd400" title="Yellow Highlight" type="button"></button>
@@ -2893,7 +2893,7 @@ function w5ScratchEnsure(){
   ov.querySelectorAll('.w5-sw').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
   const dk=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
-  W5_SC.color=b.dataset.c==='auto'?(dk?'#ffffff':'#0b1240'):b.dataset.c;
+  W5_SC.color=b.dataset.c==='auto'?(dk?'#60a5fa':'#1d4ed8'):b.dataset.c;
   W5_SC.eraser=false;document.getElementById('w5ScErase').classList.remove('on');
  }));
  document.getElementById('w5ScThin').onclick=()=>{W5_SC.width=2.6;W5_SC.eraser=false;document.getElementById('w5ScThin').classList.add('on');document.getElementById('w5ScThick').classList.remove('on');document.getElementById('w5ScErase').classList.remove('on');};
@@ -2917,7 +2917,7 @@ function w5ScratchBg(){
  const dk=document.documentElement.getAttribute('data-theme')==='dark'||document.documentElement.getAttribute('data-read')==='night';
  w.style.background=`rgba(${dk?'8,17,54':'255,255,255'},${W5_SC.op/100})`;
  const sw0=document.querySelector('#w5ScratchOv .w5-sw[data-c="auto"]');
- if(sw0){sw0.style.background=dk?'#ffffff':'#0b1240';if(sw0.classList.contains('on'))W5_SC.color=dk?'#ffffff':'#0b1240';}
+ if(sw0){sw0.style.background=dk?'#60a5fa':'#1d4ed8';if(sw0.classList.contains('on'))W5_SC.color=dk?'#60a5fa':'#1d4ed8';}
 }
 function w5ScratchResize(){
  const w=document.getElementById('w5ScWrap'),cvs=W5_SC.cvs,ctx=W5_SC.ctx;
