@@ -671,21 +671,22 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 /* ===== END YSH SOFT GOLD SHIMMER ===== */
 
 /* ===== YSH SLIM CINEMATIC 3D FESTIVAL WELCOME CARD (0 Firestore) ===== */
-.w5-fstage{perspective:1000px;margin:0 0 10px}
-.w5-fcard{position:relative;overflow:hidden;border-radius:16px;min-height:68px;padding:8px 12px;background:var(--fc-bg,linear-gradient(135deg,#000066,#1a3bcc));border:1.5px solid var(--fc-rim,rgba(255,212,0,.5));box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.26);transform-style:preserve-3d;transition:transform .18s ease-out;display:flex;align-items:center;gap:10px}
-.w5-fcard::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 50%,var(--fc-spot,rgba(255,200,50,.28)),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09) 0%,transparent 42%,rgba(0,0,0,.26) 100%);pointer-events:none;z-index:1}
-#w5FestCvs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.w5-fmed-w{position:relative;z-index:3;width:44px;height:48px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d}
-.w5-fmed{width:40px;height:40px;border-radius:50%;background:var(--fm-bg,radial-gradient(circle at 30% 25%,#fff7cc,#f59e0b 65%,#92400e));border:1.8px solid rgba(255,255,255,.68);box-shadow:0 0 18px var(--fm-glow,rgba(255,196,0,.62)),inset 0 2px 5px rgba(255,255,255,.65),inset 0 -3px 6px rgba(0,0,0,.32);display:grid;place-items:center;font-size:21px;position:relative;transform-style:preserve-3d;animation:w5CineFloat 3.6s ease-in-out infinite}
+.w5-fstage{perspective:1000px;margin:12px 0 10px}
+.w5-fcard{position:relative;overflow:hidden;border-radius:16px;min-height:74px;padding:10px 12px;background:var(--fc-bg,linear-gradient(135deg,#000066,#1a3bcc));border:1.5px solid var(--fc-rim,rgba(255,212,0,.5));box-shadow:0 8px 22px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.26);transform-style:preserve-3d;transition:transform .18s ease-out;display:flex;align-items:center;gap:10px}
+.w5-fcard::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 50%,var(--fc-spot,rgba(255,200,50,.28)),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09) 0%,transparent 42%,rgba(0,0,0,.24) 100%);pointer-events:none;z-index:1}
+#w5FestCvs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.w5-fmed-w{position:relative;z-index:3;width:42px;height:48px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d}
+.w5-fmed{width:39px;height:39px;border-radius:50%;background:var(--fm-bg,radial-gradient(circle at 30% 25%,#fff7cc,#f59e0b 65%,#92400e));border:1.8px solid rgba(255,255,255,.68);box-shadow:0 0 18px var(--fm-glow,rgba(255,196,0,.62)),inset 0 2px 5px rgba(255,255,255,.65),inset 0 -3px 6px rgba(0,0,0,.32);display:grid;place-items:center;font-size:19px;position:relative;transform-style:preserve-3d;animation:w5CineFloat 3.6s ease-in-out infinite}
 .w5-fmed::after{content:"";position:absolute;inset:2px;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,transparent 48%);pointer-events:none}
 .w5-fmed span{display:inline-block;transform:translateZ(14px);filter:drop-shadow(0 3px 5px rgba(0,0,0,.38))}
-.w5-fsh{width:24px;height:5px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.52),transparent 72%);margin-top:3px;animation:w5ShPulse 3.6s ease-in-out infinite}
-.w5-ftxt{position:relative;z-index:3;flex:1;min-width:0;color:#fff}
-.w5-ftag{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;padding:1.5px 7px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#ffe875;margin-bottom:2px}
-.w5-fttl{font-size:13.5px;font-weight:800;line-height:1.18;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px rgba(0,0,0,.4)}
-.w5-fsub{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.88);margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.w5-factions{position:relative;z-index:3;display:flex;align-items:center;gap:5px;flex:none}
-.w5-fid{text-decoration:none!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.w5-fsh{width:23px;height:5px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 72%);margin-top:3px;animation:w5ShPulse 3.6s ease-in-out infinite}
+.w5-ftxt{position:relative;z-index:3;flex:1;min-width:0;color:#fff;display:flex;flex-direction:column;gap:2px}
+.w5-ftop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.w5-ftag{display:inline-flex;align-items:center;gap:4px;min-width:0;font-size:8.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#ffe875;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w5-fid{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:3px;text-decoration:none!important;background:rgba(255,255,255,.18)!important;border:1px solid rgba(255,255,255,.42)!important;color:#fff!important;border-radius:999px;padding:2.5px 8px;font-size:9.5px;font-weight:700;white-space:nowrap;line-height:1.25}
+.w5-fttl{font-size:13.5px;font-weight:800;line-height:1.22;color:#fff;white-space:normal;word-break:break-word;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.w5-fname{color:#ffe875}
+.w5-fsub{font-size:10.5px;font-weight:500;color:rgba(255,255,255,.92);line-height:1.32;white-space:normal;text-shadow:0 1px 5px rgba(0,0,0,.4)}
 .w5-ftri{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:linear-gradient(90deg,#ff9933 0%,#ff9933 33%,#ffffff 33%,#ffffff 66%,#138808 66%,#138808 100%)}
 @keyframes w5CineFloat{0%,100%{transform:translateY(0) rotateY(-15deg) rotateX(7deg)}50%{transform:translateY(-4px) rotateY(16deg) rotateX(-6deg)}}
 @keyframes w5ShPulse{0%,100%{transform:scale(1);opacity:.68}50%{transform:scale(.75);opacity:.35}}
@@ -2120,40 +2121,33 @@ function zMemberCode(){
  if(!c){const n=1000+Math.floor(Math.random()*9000);c='YSH-'+new Date().getFullYear()+'-'+n;J.set('memberCode',c)}
  return c;
 }
-let _zgdSeen=false;
-function zGreetDotOpen(){
- _zgdSeen=true;
- const b=document.getElementById('zgdBtn');if(b)b.style.display='none';
- const t=document.getElementById('zgdTip');if(t)t.style.display='flex';
-}
-function zGreetDotClose(){const t=document.getElementById('zgdTip');if(t)t.style.display='none'}
 function zTodayFestival(){
  const now=new Date(),y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
  const ymd=`${y}-${m}-${d}`,md=`${m}-${d}`;
  const T={
-  diwali:{ico:'🪔',tag:'✨ SHUBH DEEPAVALI',t:'Happy Diwali',sub:'शुभ दीपावली! May your hard work shine bright.',bg:'radial-gradient(circle at 18% 35%,#6e3206 0%,#2b1003 55%,#120602 100%)',rim:'rgba(255,204,51,.65)',spot:'rgba(255,190,40,.38)',mBg:'radial-gradient(circle at 30% 25%,#fff7cc,#f59e0b 65%,#92400e)',mGlow:'rgba(255,190,0,.72)',fx:'embers',cols:['#ffd400','#ff9f1c','#fff3b0','#ff6b35']},
-  republic:{ico:'🇮🇳',tag:'🇮🇳 REPUBLIC DAY',t:'Happy Republic Day',sub:'गणतंत्र दिवस की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.65)',spot:'rgba(255,180,80,.28)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#dbeafe 65%,#1d4ed8)',mGlow:'rgba(255,153,51,.58)',fx:'embers',cols:['#ff9933','#ffffff','#138808','#60a5fa'],tri:1},
-  indep:{ico:'🇮🇳',tag:'🇮🇳 INDEPENDENCE DAY',t:'Happy Independence Day',sub:'स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ! जय हिंद!',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.65)',spot:'rgba(255,180,80,.28)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#dbeafe 65%,#1d4ed8)',mGlow:'rgba(255,153,51,.58)',fx:'embers',cols:['#ff9933','#ffffff','#138808','#60a5fa'],tri:1},
+  diwali:{ico:'🪔',tag:'✨ SHUBH DEEPAVALI',t:'Happy Diwali',sub:'शुभ दीपावली! May your hard work shine bright.',bg:'radial-gradient(circle at 18% 35%,#6e3206 0%,#2b1003 55%,#120602 100%)',rim:'rgba(255,204,51,.65)',spot:'rgba(255,190,40,.38)',mBg:'radial-gradient(circle at 30% 25%,#fff7cc,#f59e0b 65%,#92400e)',mGlow:'rgba(255,190,0,.72)',fx:'flames',cols:['#ffd400','#ff9f1c','#fff3b0','#ff5722']},
+  republic:{ico:'🇮🇳',tag:'🇮🇳 REPUBLIC DAY',t:'Happy Republic Day',sub:'गणतंत्र दिवस की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.65)',spot:'rgba(255,180,80,.28)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#dbeafe 65%,#1d4ed8)',mGlow:'rgba(255,153,51,.58)',fx:'tricolor',cols:['#ff9933','#ffffff','#138808'],tri:1},
+  indep:{ico:'🇮🇳',tag:'🇮🇳 INDEPENDENCE DAY',t:'Happy Independence Day',sub:'स्वतंत्रता दिवस की हार्दिक शुभकामनाएँ! जय हिंद!',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.65)',spot:'rgba(255,180,80,.28)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#dbeafe 65%,#1d4ed8)',mGlow:'rgba(255,153,51,.58)',fx:'tricolor',cols:['#ff9933','#ffffff','#138808'],tri:1},
   holi:{ico:'🎨',tag:'🌈 FESTIVAL OF COLOURS',t:'Happy Holi',sub:'होली की हार्दिक शुभकामनाएँ! रंगों भरा उज्ज्वल भविष्य।',bg:'linear-gradient(135deg,#4a0e3a 0%,#172554 52%,#3b2a06 100%)',rim:'rgba(244,114,182,.65)',spot:'rgba(236,72,153,.32)',mBg:'radial-gradient(circle at 30% 25%,#fce7f3,#ec4899 65%,#701a75)',mGlow:'rgba(236,72,153,.65)',fx:'gulal',cols:['#f472b6','#38bdf8','#facc15','#34d399','#c084fc']},
-  christmas:{ico:'🎄',tag:'❄️ MERRY CHRISTMAS',t:'Merry Christmas',sub:'क्रिसमस की हार्दिक शुभकामनाएँ! Joy, peace & success.',bg:'radial-gradient(circle at 20% 30%,#7f1d1d 0%,#14532d 55%,#052e16 100%)',rim:'rgba(255,212,0,.6)',spot:'rgba(255,255,255,.26)',mBg:'radial-gradient(circle at 30% 25%,#fff1f2,#dc2626 65%,#14532d)',mGlow:'rgba(248,113,113,.6)',fx:'snow',cols:['#ffffff','#e0f2fe','#ffd400']},
+  christmas:{ico:'🎄',tag:'❄️ MERRY CHRISTMAS',t:'Merry Christmas',sub:'क्रिसमस की हार्दिक शुभकामनाएँ! Joy, peace & success.',bg:'linear-gradient(135deg,#0b3b24 0%,#0f172a 55%,#5c1018 100%)',rim:'rgba(248,113,113,.62)',spot:'rgba(255,255,255,.22)',mBg:'radial-gradient(circle at 30% 25%,#dcfce7,#16a34a 65%,#14532d)',mGlow:'rgba(74,222,128,.58)',fx:'snow',cols:['#ffffff','#e0f2fe','#fef08a']},
   newyear:{ico:'🎆',tag:`🎯 HAPPY NEW YEAR ${y}`,t:'Happy New Year',sub:'नव वर्ष की शुभकामनाएँ! This year is YOUR selection year.',bg:'radial-gradient(circle at 20% 30%,#1e1b6b 0%,#090d2e 65%,#04071a 100%)',rim:'rgba(255,212,0,.6)',spot:'rgba(99,102,241,.38)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#eab308 65%,#4338ca)',mGlow:'rgba(250,204,21,.65)',fx:'fireworks',cols:['#ffd400','#38bdf8','#f472b6','#4ade80']},
-  dussehra:{ico:'🏹',tag:'✨ VIJAYADASHAMI',t:'Happy Dussehra',sub:'विजयादशमी की शुभकामनाएँ! हर लक्ष्य पर जीत हासिल करें।',bg:'radial-gradient(circle at 20% 35%,#7c2d12 0%,#331005 60%,#140602 100%)',rim:'rgba(251,146,60,.65)',spot:'rgba(249,115,22,.35)',mBg:'radial-gradient(circle at 30% 25%,#ffedd5,#ea580c 65%,#7c2d12)',mGlow:'rgba(249,115,22,.65)',fx:'embers',cols:['#fb923c','#facc15','#fde047']},
-  eid:{ico:'🌙',tag:'✨ EID MUBARAK',t:'Eid Mubarak',sub:'ईद मुबारक! Wishing you peace, prosperity & success.',bg:'radial-gradient(circle at 20% 30%,#064e3b 0%,#022c22 60%,#041715 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(52,211,153,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#10b981 65%,#064e3b)',mGlow:'rgba(52,211,153,.6)',fx:'dust',cols:['#ffd400','#6ee7b7','#ffffff']},
-  rakhi:{ico:'🧵',tag:'✨ RAKSHA BANDHAN',t:'Happy Raksha Bandhan',sub:'रक्षाबंधन की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#581c87 0%,#831843 60%,#3b0764 100%)',rim:'rgba(249,168,212,.6)',spot:'rgba(244,114,182,.32)',mBg:'radial-gradient(circle at 30% 25%,#fdf2f8,#db2777 65%,#581c87)',mGlow:'rgba(244,114,182,.6)',fx:'dust',cols:['#f9a8d4','#fde047','#ffffff']},
-  ganesh:{ico:'🐘',tag:'✨ GANESH CHATURTHI',t:'Ganpati Bappa Morya',sub:'गणेश चतुर्थी की शुभकामनाएँ! बुद्धि और सफलता का आशीर्वाद।',bg:'radial-gradient(circle at 20% 35%,#7c2d12 0%,#451a03 60%,#1c0a02 100%)',rim:'rgba(251,191,36,.65)',spot:'rgba(251,146,60,.34)',mBg:'radial-gradient(circle at 30% 25%,#fef3c7,#f97316 65%,#9a3412)',mGlow:'rgba(251,146,60,.62)',fx:'embers',cols:['#fbbf24','#fb923c','#fff7ed']},
-  teachers:{ico:'📚',tag:'🙏 TEACHERS\' DAY',t:'Happy Teachers\' Day',sub:'शिक्षक दिवस की शुभकामनाएँ! ज्ञान ही सबसे बड़ी शक्ति है।',bg:'radial-gradient(circle at 22% 35%,#5c4308 0%,#241904 62%,#110c02 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(250,204,21,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#ca8a04 65%,#713f12)',mGlow:'rgba(250,204,21,.58)',fx:'dust',cols:['#fde047','#ffffff','#fbbf24']},
-  women:{ico:'💐',tag:'✨ WOMEN\'S DAY',t:'Happy Women\'s Day',sub:'अंतर्राष्ट्रीय महिला दिवस की शुभकामनाएँ! Celebrate strength.',bg:'linear-gradient(135deg,#4c1d95 0%,#831843 100%)',rim:'rgba(244,114,182,.6)',spot:'rgba(232,121,249,.3)',mBg:'radial-gradient(circle at 30% 25%,#fce7f3,#c026d3 65%,#4c1d95)',mGlow:'rgba(232,121,249,.58)',fx:'dust',cols:['#f9a8d4','#e879f9','#ffffff']},
-  yoga:{ico:'🧘',tag:'☀️ INTERNATIONAL YOGA DAY',t:'Happy Yoga Day',sub:'अंतर्राष्ट्रीय योग दिवस! Healthy mind, sharper focus.',bg:'linear-gradient(135deg,#0c4a6e 0%,#065f46 100%)',rim:'rgba(110,231,183,.55)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#ecfeff,#10b981 65%,#0c4a6e)',mGlow:'rgba(52,211,153,.55)',fx:'dust',cols:['#6ee7b7','#7dd3fc','#fde047']},
-  earth:{ico:'🌍',tag:'🌱 EARTH / ENVIRONMENT DAY',t:'Save Our Planet',sub:'पर्यावरण संरक्षण का संकल्प लें — Green Earth, Bright Future!',bg:'linear-gradient(135deg,#064e3b 0%,#0c4a6e 100%)',rim:'rgba(74,222,128,.55)',spot:'rgba(52,211,153,.3)',mBg:'radial-gradient(circle at 30% 25%,#dcfce7,#16a34a 65%,#0369a1)',mGlow:'rgba(74,222,128,.55)',fx:'dust',cols:['#4ade80','#38bdf8','#ffffff']},
-  gandhi:{ico:'🕊️',tag:'🇮🇳 GANDHI JAYANTI',t:'Gandhi Jayanti',sub:'गांधी जयंती की शुभकामनाएँ! सत्य और अहिंसा का मार्ग।',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.55)',spot:'rgba(255,255,255,.22)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#e2e8f0 65%,#334155)',mGlow:'rgba(255,255,255,.45)',fx:'dust',cols:['#ff9933','#ffffff','#138808'],tri:1},
-  sankranti:{ico:'🪁',tag:'☀️ MAKAR SANKRANTI / PONGAL',t:'Happy Makar Sankranti',sub:'मकर संक्रांति और पोंगल की शुभकामनाएँ! Aim high like a kite.',bg:'linear-gradient(135deg,#78350f 0%,#1e3a8a 100%)',rim:'rgba(251,191,36,.6)',spot:'rgba(251,191,36,.32)',mBg:'radial-gradient(circle at 30% 25%,#fef3c7,#f59e0b 65%,#1d4ed8)',mGlow:'rgba(251,191,36,.58)',fx:'embers',cols:['#fbbf24','#38bdf8','#f472b6']},
-  science:{ico:'🔬',tag:'🇮🇳 NATIONAL SCIENCE DAY',t:'National Science Day',sub:'राष्ट्रीय विज्ञान दिवस! Curiosities build toppers.',bg:'linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0c4a6e 100%)',rim:'rgba(56,189,248,.6)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#e0f2fe,#0284c7 65%,#1e3a8a)',mGlow:'rgba(56,189,248,.6)',fx:'dust',cols:['#38bdf8','#ffd400','#ffffff']},
+  dussehra:{ico:'🏹',tag:'✨ VIJAYADASHAMI',t:'Happy Dussehra',sub:'विजयादशमी की शुभकामनाएँ! हर लक्ष्य पर जीत हासिल करें।',bg:'radial-gradient(circle at 20% 35%,#7c2d12 0%,#331005 60%,#140602 100%)',rim:'rgba(251,146,60,.65)',spot:'rgba(249,115,22,.35)',mBg:'radial-gradient(circle at 30% 25%,#ffedd5,#ea580c 65%,#7c2d12)',mGlow:'rgba(249,115,22,.65)',fx:'flames',cols:['#fb923c','#facc15','#fde047']},
+  eid:{ico:'🌙',tag:'✨ EID MUBARAK',t:'Eid Mubarak',sub:'ईद मुबारक! Wishing you peace, prosperity & success.',bg:'radial-gradient(circle at 20% 30%,#064e3b 0%,#022c22 60%,#041715 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(52,211,153,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#10b981 65%,#064e3b)',mGlow:'rgba(52,211,153,.6)',fx:'crescent',cols:['#fde047','#fef9c3','#34d399']},
+  rakhi:{ico:'🌸',tag:'🌸 RAKSHA BANDHAN',t:'Happy Raksha Bandhan',sub:'रक्षाबंधन की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#701a75 0%,#3b0764 55%,#1e1b4b 100%)',rim:'rgba(249,168,212,.6)',spot:'rgba(244,114,182,.32)',mBg:'radial-gradient(circle at 30% 25%,#fdf2f8,#f472b6 65%,#9d174d)',mGlow:'rgba(244,114,182,.6)',fx:'petals',cols:['#f9a8d4','#fbcfe8','#fde047','#e879f9']},
+  ganesh:{ico:'🐘',tag:'✨ GANESH CHATURTHI',t:'Ganpati Bappa Morya',sub:'गणेश चतुर्थी की शुभकामनाएँ! बुद्धि और सफलता का आशीर्वाद।',bg:'radial-gradient(circle at 20% 35%,#7c2d12 0%,#451a03 60%,#1c0a02 100%)',rim:'rgba(251,191,36,.65)',spot:'rgba(251,146,60,.34)',mBg:'radial-gradient(circle at 30% 25%,#fef3c7,#f97316 65%,#9a3412)',mGlow:'rgba(251,146,60,.62)',fx:'flames',cols:['#fbbf24','#fb923c','#fff7ed']},
+  teachers:{ico:'📚',tag:'🙏 TEACHERS\' DAY',t:'Happy Teachers\' Day',sub:'शिक्षक दिवस की शुभकामनाएँ! ज्ञान ही सबसे बड़ी शक्ति है।',bg:'radial-gradient(circle at 22% 35%,#5c4308 0%,#241904 62%,#110c02 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(250,204,21,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#ca8a04 65%,#713f12)',mGlow:'rgba(250,204,21,.58)',fx:'petals',cols:['#fde047','#fef9c3','#fbbf24']},
+  women:{ico:'💐',tag:'✨ WOMEN\'S DAY',t:'Happy Women\'s Day',sub:'अंतर्राष्ट्रीय महिला दिवस की शुभकामनाएँ! Celebrate strength.',bg:'linear-gradient(135deg,#4c1d95 0%,#831843 100%)',rim:'rgba(244,114,182,.6)',spot:'rgba(232,121,249,.3)',mBg:'radial-gradient(circle at 30% 25%,#fce7f3,#c026d3 65%,#4c1d95)',mGlow:'rgba(232,121,249,.58)',fx:'petals',cols:['#f9a8d4','#e879f9','#ffffff']},
+  yoga:{ico:'🧘',tag:'☀️ INTERNATIONAL YOGA DAY',t:'Happy Yoga Day',sub:'अंतर्राष्ट्रीय योग दिवस! Healthy mind, sharper focus.',bg:'linear-gradient(135deg,#0c4a6e 0%,#065f46 100%)',rim:'rgba(110,231,183,.55)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#ecfeff,#10b981 65%,#0c4a6e)',mGlow:'rgba(52,211,153,.55)',fx:'petals',cols:['#6ee7b7','#7dd3fc','#fde047']},
+  earth:{ico:'🌍',tag:'🌱 EARTH / ENVIRONMENT DAY',t:'Save Our Planet',sub:'पर्यावरण संरक्षण का संकल्प लें — Green Earth, Bright Future!',bg:'linear-gradient(135deg,#064e3b 0%,#0c4a6e 100%)',rim:'rgba(74,222,128,.55)',spot:'rgba(52,211,153,.3)',mBg:'radial-gradient(circle at 30% 25%,#dcfce7,#16a34a 65%,#0369a1)',mGlow:'rgba(74,222,128,.55)',fx:'petals',cols:['#4ade80','#86efac','#38bdf8']},
+  gandhi:{ico:'🕊️',tag:'🇮🇳 GANDHI JAYANTI',t:'Gandhi Jayanti',sub:'गांधी जयंती की शुभकामनाएँ! सत्य और अहिंसा का मार्ग।',bg:'linear-gradient(135deg,#4d2204 0%,#0b1952 52%,#07331b 100%)',rim:'rgba(255,153,51,.55)',spot:'rgba(255,255,255,.22)',mBg:'radial-gradient(circle at 30% 25%,#ffffff,#e2e8f0 65%,#334155)',mGlow:'rgba(255,255,255,.45)',fx:'tricolor',cols:['#ff9933','#ffffff','#138808'],tri:1},
+  sankranti:{ico:'🪁',tag:'☀️ MAKAR SANKRANTI / PONGAL',t:'Happy Makar Sankranti',sub:'मकर संक्रांति और पोंगल की शुभकामनाएँ! Aim high like a kite.',bg:'linear-gradient(135deg,#78350f 0%,#1e3a8a 100%)',rim:'rgba(251,191,36,.6)',spot:'rgba(251,191,36,.32)',mBg:'radial-gradient(circle at 30% 25%,#fef3c7,#f59e0b 65%,#1d4ed8)',mGlow:'rgba(251,191,36,.58)',fx:'flames',cols:['#fbbf24','#38bdf8','#f472b6']},
+  science:{ico:'🔬',tag:'🇮🇳 NATIONAL SCIENCE DAY',t:'National Science Day',sub:'राष्ट्रीय विज्ञान दिवस! Curiosities build toppers.',bg:'linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#0c4a6e 100%)',rim:'rgba(56,189,248,.6)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#e0f2fe,#0284c7 65%,#1e3a8a)',mGlow:'rgba(56,189,248,.6)',fx:'focus',cols:['#38bdf8','#ffd400','#ffffff']},
   children:{ico:'🎈',tag:'✨ CHILDREN\'S DAY',t:'Happy Children\'s Day',sub:'बाल दिवस की शुभकामनाएँ! Keep learning with curiosity.',bg:'linear-gradient(135deg,#312e81 0%,#9d174d 100%)',rim:'rgba(250,204,21,.55)',spot:'rgba(244,114,182,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#ec4899 65%,#4338ca)',mGlow:'rgba(244,114,182,.58)',fx:'gulal',cols:['#facc15','#f472b6','#38bdf8','#4ade80']},
-  valentine:{ico:'❤️',tag:'✨ SPREAD KINDNESS',t:'Happy Valentine\'s Day',sub:'Love your goals & stay consistent every day!',bg:'linear-gradient(135deg,#881337 0%,#4c0519 100%)',rim:'rgba(251,113,133,.6)',spot:'rgba(244,63,94,.32)',mBg:'radial-gradient(circle at 30% 25%,#ffe4e6,#e11d48 65%,#881337)',mGlow:'rgba(244,63,94,.6)',fx:'dust',cols:['#fda4af','#fb7185','#ffffff']},
-  shiv:{ico:'🔱',tag:'🙏 MAHA SHIVRATRI',t:'Har Har Mahadev',sub:'महाशिवरात्रि की हार्दिक शुभकामनाएँ! शक्ति और धैर्य।',bg:'radial-gradient(circle at 20% 30%,#1e1b4b 0%,#0f172a 65%,#020617 100%)',rim:'rgba(129,140,248,.6)',spot:'rgba(99,102,241,.35)',mBg:'radial-gradient(circle at 30% 25%,#e0e7ff,#4f46e5 65%,#1e1b4b)',mGlow:'rgba(129,140,248,.6)',fx:'dust',cols:['#a5b4fc','#ffd400','#ffffff']},
-  janm:{ico:'🦚',tag:'✨ JANMASHTAMI',t:'Happy Janmashtami',sub:'श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#172554 0%,#064e3b 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#0ea5e9 65%,#1e3a8a)',mGlow:'rgba(56,189,248,.6)',fx:'dust',cols:['#fde047','#38bdf8','#34d399']},
-  constit:{ico:'⚖️',tag:'🇮🇳 CONSTITUTION DAY',t:'Samvidhan Diwas',sub:'संविधान दिवस की शुभकामनाएँ! Know your rights & Polity.',bg:'linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%)',rim:'rgba(255,212,0,.55)',spot:'rgba(255,212,0,.25)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#d97706 65%,#1e3a8a)',mGlow:'rgba(250,204,21,.55)',fx:'dust',cols:['#ff9933','#ffffff','#138808'],tri:1},
-  youth:{ico:'🔥',tag:'🇮🇳 NATIONAL YOUTH DAY',t:'National Youth Day',sub:'उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए!',bg:'linear-gradient(135deg,#7c2d12 0%,#1e1b4b 100%)',rim:'rgba(251,146,60,.6)',spot:'rgba(251,146,60,.3)',mBg:'radial-gradient(circle at 30% 25%,#ffedd5,#ea580c 65%,#312e81)',mGlow:'rgba(251,146,60,.58)',fx:'embers',cols:['#fb923c','#fde047','#ffffff']}
+  valentine:{ico:'❤️',tag:'✨ SPREAD KINDNESS',t:'Happy Valentine\'s Day',sub:'Love your goals & stay consistent every day!',bg:'linear-gradient(135deg,#881337 0%,#4c0519 100%)',rim:'rgba(251,113,133,.6)',spot:'rgba(244,63,94,.32)',mBg:'radial-gradient(circle at 30% 25%,#ffe4e6,#e11d48 65%,#881337)',mGlow:'rgba(244,63,94,.6)',fx:'petals',cols:['#fda4af','#fb7185','#fecdd3']},
+  shiv:{ico:'🔱',tag:'🙏 MAHA SHIVRATRI',t:'Har Har Mahadev',sub:'महाशिवरात्रि की हार्दिक शुभकामनाएँ! शक्ति और धैर्य।',bg:'radial-gradient(circle at 20% 30%,#1e1b4b 0%,#0f172a 65%,#020617 100%)',rim:'rgba(129,140,248,.6)',spot:'rgba(99,102,241,.35)',mBg:'radial-gradient(circle at 30% 25%,#e0e7ff,#4f46e5 65%,#1e1b4b)',mGlow:'rgba(129,140,248,.6)',fx:'crescent',cols:['#e0e7ff','#a5b4fc','#ffd400']},
+  janm:{ico:'🦚',tag:'✨ JANMASHTAMI',t:'Happy Janmashtami',sub:'श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ!',bg:'linear-gradient(135deg,#172554 0%,#064e3b 100%)',rim:'rgba(250,204,21,.6)',spot:'rgba(56,189,248,.3)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#0ea5e9 65%,#1e3a8a)',mGlow:'rgba(56,189,248,.6)',fx:'crescent',cols:['#fde047','#38bdf8','#34d399']},
+  constit:{ico:'⚖️',tag:'🇮🇳 CONSTITUTION DAY',t:'Samvidhan Diwas',sub:'संविधान दिवस की शुभकामनाएँ! Know your rights & Polity.',bg:'linear-gradient(135deg,#1e3a8a 0%,#0f172a 100%)',rim:'rgba(255,212,0,.55)',spot:'rgba(255,212,0,.25)',mBg:'radial-gradient(circle at 30% 25%,#fef9c3,#d97706 65%,#1e3a8a)',mGlow:'rgba(250,204,21,.55)',fx:'tricolor',cols:['#ff9933','#ffffff','#138808'],tri:1},
+  youth:{ico:'🔥',tag:'🇮🇳 NATIONAL YOUTH DAY',t:'National Youth Day',sub:'उठो, जागो और तब तक मत रुको जब तक लक्ष्य प्राप्त न हो जाए!',bg:'linear-gradient(135deg,#7c2d12 0%,#1e1b4b 100%)',rim:'rgba(251,146,60,.6)',spot:'rgba(251,146,60,.3)',mBg:'radial-gradient(circle at 30% 25%,#ffedd5,#ea580c 65%,#312e81)',mGlow:'rgba(251,146,60,.58)',fx:'flames',cols:['#fb923c','#fde047','#ffffff']}
  };
  const MOV={
   '2026-01-23':'teachers','2027-02-11':'teachers',
@@ -2185,31 +2179,78 @@ function w5StartFestFx(fx,cols){
  const card=document.getElementById('w5FestCard'),cvs=document.getElementById('w5FestCvs');
  if(!card||!cvs)return;
  const ctx=cvs.getContext('2d');if(!ctx)return;
- let cw=320,ch=72;
- const sz=()=>{const r=card.getBoundingClientRect();cw=r.width||320;ch=r.height||72;const dpr=Math.min(window.devicePixelRatio||1,2);cvs.width=Math.floor(cw*dpr);cvs.height=Math.floor(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
- sz();if(window._festRz)window.removeEventListener('resize',window._festRz);window._festRz=sz;window.addEventListener('resize',sz);
+ let cw=320,ch=76,fr=0;
+ const sz=()=>{const r=card.getBoundingClientRect();cw=r.width||320;ch=r.height||76;const dpr=Math.min(window.devicePixelRatio||1,2);cvs.width=Math.floor(cw*dpr);cvs.height=Math.floor(ch*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
+ sz();window._festRz=sz;window.addEventListener('resize',sz);
+ const ps=[];
+ const burst=()=>{const cx=cw*(.22+Math.random()*.68),cy=ch*(.2+Math.random()*.55),c=cols[Math.floor(Math.random()*cols.length)];for(let k=0;k<12;k++){const a=(Math.PI*2*k)/12+(Math.random()-.5)*.25,sp=.8+Math.random()*1.4;ps.push({x:cx,y:cy,px:cx,py:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,a:1,c,l:34+Math.random()*18,ml:52});}};
  const mk=ry=>{
   const c=cols[Math.floor(Math.random()*cols.length)];
-  if(fx==='fireworks'){const a=Math.random()*Math.PI*2,sp=.45+Math.random()*1.4;return{x:cw*(.25+Math.random()*.68),y:ch*(.2+Math.random()*.55),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:1.2+Math.random()*1.6,a:1,c,l:32+Math.random()*32};}
-  if(fx==='gulal')return{x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*.45,vy:-.2-Math.random()*.3,r:6+Math.random()*11,a:.14+Math.random()*.16,c,l:999};
-  if(fx==='snow')return{x:Math.random()*cw,y:ry?Math.random()*ch:-6,vx:(Math.random()-.5)*.4,vy:.45+Math.random()*.65,r:1.2+Math.random()*2,a:.45+Math.random()*.45,c,l:999};
-  return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+6,vx:(Math.random()-.5)*.4,vy:-.3-Math.random()*.65,r:1.1+Math.random()*2.1,a:.38+Math.random()*.5,c,l:999};
+  if(fx==='snow')return{x:Math.random()*cw,y:ry?Math.random()*ch:-10,vx:(Math.random()-.5)*.3,vy:.4+Math.random()*.55,r:3+Math.random()*4.2,a:.55+Math.random()*.4,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.04,ph:Math.random()*6.28,cr:Math.random()>.35,c};
+  if(fx==='flames')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+8,vx:(Math.random()-.5)*.3,vy:-.45-Math.random()*.75,r:2.4+Math.random()*3.2,a:.6+Math.random()*.4,ph:Math.random()*6.28,st:Math.random()>.65,c};
+  if(fx==='tricolor')return{x:Math.random()*cw,y:ry?Math.random()*ch:-10,vx:.25+Math.random()*.45,vy:.35+Math.random()*.45,w:6+Math.random()*4.5,h:3+Math.random()*2,rot:Math.random()*6.28,vr:.05+Math.random()*.07,fl:Math.random()*6.28,vf:.08+Math.random()*.08,a:.72+Math.random()*.25,c};
+  if(fx==='gulal')return{x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.25,r:4,mr:15+Math.random()*17,gr:.16+Math.random()*.14,c};
+  if(fx==='crescent')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+10,vx:(Math.random()-.5)*.2,vy:-.22-Math.random()*.3,r:3.8+Math.random()*3.2,a:.55+Math.random()*.4,rot:(Math.random()-.5)*.8,ph:Math.random()*6.28,mn:Math.random()>.55,c};
+  if(fx==='petals')return{x:Math.random()*cw,y:ry?Math.random()*ch:-10,vx:.2+Math.random()*.35,vy:.35+Math.random()*.45,r:3.8+Math.random()*3.2,rot:Math.random()*6.28,vr:(Math.random()-.5)*.05,ph:Math.random()*6.28,a:.6+Math.random()*.35,c};
+  return{x:Math.random()*cw,y:Math.random()*ch,vx:.15+Math.random()*.2,vy:-.08-Math.random()*.12,r:2+Math.random()*2.4,ph:Math.random()*6.28,a:.25+Math.random()*.35,c};
  };
- const n=fx==='gulal'?14:fx==='fireworks'?26:20,ps=[];
- for(let i=0;i<n;i++)ps.push(mk(true));
+ if(fx==='fireworks'){burst();burst();}else{const cnt={snow:16,flames:16,tricolor:16,gulal:10,crescent:13,petals:15,focus:9}[fx]||12;for(let i=0;i<cnt;i++)ps.push(mk(true));}
+ const dStar=(x,y,r)=>{ctx.beginPath();for(let i=0;i<8;i++){const rad=i%2===0?r:r*.28,a=i*Math.PI/4;if(i===0)ctx.moveTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad);else ctx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad);}ctx.closePath();ctx.fill();};
+ const dSnow=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.strokeStyle='#fff';ctx.lineWidth=1.1;ctx.lineCap='round';for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-r*.55);ctx.lineTo(r*.25,-r*.78);ctx.moveTo(0,-r*.55);ctx.lineTo(-r*.25,-r*.78);ctx.stroke();}ctx.restore();};
+ const dFlame=(x,y,r)=>{ctx.beginPath();ctx.moveTo(x,y-r*1.45);ctx.bezierCurveTo(x+r*.9,y-r*.2,x+r*.75,y+r*.95,x,y+r);ctx.bezierCurveTo(x-r*.75,y+r*.95,x-r*.9,y-r*.2,x,y-r*1.45);ctx.closePath();ctx.fill();};
+ const dMoon=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.arc(0,0,r,.35*Math.PI,1.65*Math.PI,false);ctx.arc(r*.38,0,r*.76,1.55*Math.PI,.45*Math.PI,true);ctx.closePath();ctx.fill();ctx.restore();};
+ const dPetal=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(0,-r);ctx.bezierCurveTo(r*.85,-r*.45,r*.7,r*.75,0,r);ctx.bezierCurveTo(-r*.7,r*.75,-r*.85,-r*.45,0,-r);ctx.closePath();ctx.fill();ctx.restore();};
  card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`rotateX(${(((e.clientY-r.top)/r.height-.5)*-10).toFixed(1)}deg) rotateY(${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}deg)`;};
  card.onpointerleave=()=>{card.style.transform='';};
  const loop=()=>{
-  if(!document.getElementById('w5FestCvs')){window._festRaf=0;return;}
+  if(!document.getElementById('w5FestCvs')){window._festRaf=0;if(window._festRz){window.removeEventListener('resize',window._festRz);window._festRz=null;}return;}
   if(!document.hidden){
-   ctx.clearRect(0,0,cw,ch);
-   for(let i=0;i<ps.length;i++){
-    const p=ps[i];p.x+=p.vx;p.y+=p.vy;
-    if(fx==='fireworks'){p.vy+=.022;p.l--;p.a=Math.max(0,p.l/55);if(p.l<=0){ps[i]=mk(false);continue;}}
-    else if(fx==='snow'){if(p.y>ch+10){ps[i]=mk(false);continue;}}
-    else{if(p.y<-16||p.x<-16||p.x>cw+16){ps[i]=mk(false);continue;}}
-    ctx.save();ctx.globalAlpha=p.a;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=fx==='gulal'?12:6;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore();
+   fr++;ctx.clearRect(0,0,cw,ch);
+   if(fx==='fireworks'){
+    if(fr%36===0&&ps.length<44)burst();
+    for(let i=ps.length-1;i>=0;i--){
+     const p=ps[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.028;p.l--;p.a=Math.max(0,p.l/p.ml);
+     if(p.l<=0){ps.splice(i,1);continue;}
+     ctx.save();ctx.globalAlpha=p.a;ctx.strokeStyle=p.c;ctx.lineWidth=1.8;ctx.lineCap='round';ctx.shadowColor=p.c;ctx.shadowBlur=6;
+     ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,1.1,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+   }else{
+    for(let i=0;i<ps.length;i++){
+     const p=ps[i];ctx.save();
+     if(fx==='snow'){
+      p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.03+p.ph)*.35;p.rot+=p.vr;
+      if(p.y>ch+12||p.x<-14||p.x>cw+14){ps[i]=mk(false);ctx.restore();continue;}
+      ctx.globalAlpha=p.a;if(p.cr)dSnow(p.x,p.y,p.r,p.rot);else{ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r*.35,0,Math.PI*2);ctx.fill();}
+     }else if(fx==='flames'){
+      p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.06+p.ph)*.4;
+      if(p.y<-12){ps[i]=mk(false);ctx.restore();continue;}
+      ctx.globalAlpha=p.a*(.72+Math.sin(fr*.2+p.ph)*.28);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=7;
+      if(p.st)dStar(p.x,p.y,p.r*1.1);else dFlame(p.x,p.y,p.r);
+     }else if(fx==='tricolor'){
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.fl+=p.vf;
+      if(p.y>ch+12||p.x>cw+14){ps[i]=mk(false);ctx.restore();continue;}
+      ctx.globalAlpha=p.a;ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(Math.cos(p.fl),1);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+     }else if(fx==='gulal'){
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.gr;const pr=p.r/p.mr;
+      if(pr>=1){ps[i]=mk(false);ctx.restore();continue;}
+      const gd=ctx.createRadialGradient(p.x,p.y,1,p.x,p.y,p.r);gd.addColorStop(0,p.c);gd.addColorStop(1,'transparent');
+      ctx.globalAlpha=(1-pr)*.42;ctx.fillStyle=gd;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+     }else if(fx==='crescent'){
+      p.y+=p.vy;p.x+=p.vx;
+      if(p.y<-12){ps[i]=mk(false);ctx.restore();continue;}
+      ctx.globalAlpha=p.a*(.65+Math.sin(fr*.08+p.ph)*.35);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=6;
+      if(p.mn)dMoon(p.x,p.y,p.r,p.rot);else dStar(p.x,p.y,p.r*.85);
+     }else if(fx==='petals'){
+      p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.04+p.ph)*.45;p.rot+=p.vr;
+      if(p.y>ch+12||p.x>cw+14){ps[i]=mk(false);ctx.restore();continue;}
+      ctx.globalAlpha=p.a;ctx.fillStyle=p.c;dPetal(p.x,p.y,p.r,p.rot);
+     }else{
+      p.x+=p.vx;p.y+=p.vy;if(p.x>cw+10)p.x=-8;if(p.y<-10)p.y=ch+8;
+      ctx.globalAlpha=p.a*(.45+Math.sin(fr*.05+p.ph)*.45);ctx.fillStyle=p.c;dStar(p.x,p.y,p.r);
+     }
+     ctx.restore();
+    }
    }
   }
   window._festRaf=requestAnimationFrame(loop);
@@ -2222,26 +2263,26 @@ function zSmartGreeting(name){
   :hr>=12&&hr<17?['🌤️','Good Afternoon','Dopahar ka 15-min revision rank badha deta hai!']
   :hr>=17&&hr<22?['🌆','Good Evening','Shaam ka ek Mock Test ya Daily Quiz lagayein!']
   :['🌙','Late Night Warrior','Shant raat ki mehnat sabse zyada yaad rehti hai!'];
- const nm=String(name||'').trim()||'Aspirant',dr=J.get('dreamExam','');
+ const nm=String(name||'').trim()||'Aspirant';
  const f=zTodayFestival();
- const ico=f?f.ico:g[0],tag=f?f.tag:(dr?`🎯 ${dr}`:'🎯 DAILY FOCUS');
- const ttl=f?`${f.t}, ${nm}!`:`${g[1]}, ${nm}!`;
+ const ico=f?f.ico:g[0],tag=f?f.tag:'✨ WELCOME BACK';
+ const wish=f?f.t:g[1];
  const sub=f?f.sub:g[2];
  const bg=f?f.bg:'linear-gradient(135deg,#000066 0%,#1a3bcc 100%)';
  const rim=f?f.rim:'rgba(255,212,0,.48)',spot=f?f.spot:'rgba(96,165,250,.28)';
- const mBg=f?f.mBg:'radial-gradient(circle at 30% 25%,#ffffff,#93c5fd 65%,#1d4ed8)',mGlow=f?f.mGlow:'rgba(96,165,250,.5)';
- const fx=f?f.fx:'dust',cols=f?f.cols:['#93c5fd','#ffd400','#ffffff'];
+ const mBg=f?f.mBg:'radial-gradient(circle at 30% 25%,#ffffff,#93c5fd 65%,#1d4ed8)',mGlow=f?f.mGlow:'rgba(96,165,250,.55)';
+ const fx=f?f.fx:'focus',cols=f?f.cols:['#93c5fd','#ffd400','#ffffff'];
  clearTimeout(window._festTo);window._festTo=setTimeout(()=>w5StartFestFx(fx,cols),60);
  return `<div class="w5-fstage"><div class="w5-fcard" id="w5FestCard" style="--fc-bg:${bg};--fc-rim:${rim};--fc-spot:${spot};--fm-bg:${mBg};--fm-glow:${mGlow}">`
   +`<canvas id="w5FestCvs"></canvas>`
   +`<div class="w5-fmed-w"><div class="w5-fmed"><span>${ico}</span></div><div class="w5-fsh"></div></div>`
-  +`<div class="w5-ftxt"><div class="w5-ftag">${esc(tag)}</div><div class="w5-fttl">${esc(ttl)}</div><div class="w5-fsub">${esc(sub)}</div></div>`
-  +`<div class="w5-factions">`
-  +(_zgdSeen?'':`<button type="button" id="zgdBtn" class="zgd-btn" onclick="zGreetDotOpen()" title="Daily Reminder"><span class="zgd-dot"></span></button>`)
-  +`<a href="#/idcard" class="w5-fid">🪪 ID</a></div>`
+  +`<div class="w5-ftxt">`
+  +`<div class="w5-ftop"><div class="w5-ftag">${esc(tag)}</div><a href="#/idcard" class="w5-fid">🪪 ID Card</a></div>`
+  +`<div class="w5-fttl">${esc(wish)}, <span class="w5-fname">${esc(nm)}!</span></div>`
+  +`<div class="w5-fsub">${esc(sub)}</div>`
+  +`</div>`
   +(f&&f.tri?'<div class="w5-ftri"></div>':'')
-  +`</div></div>`
-  +`<div id="zgdTip" class="card" style="display:none;margin:-4px 0 10px;padding:9px 12px;align-items:center;justify-content:space-between;gap:8px;font-size:12px"><span>${ico} <b>Reminder:</b> ${esc(sub)}</span><button type="button" class="s" style="padding:3px 9px;font-size:11px" onclick="document.getElementById('zgdTip').style.display='none'">OK</button></div>`;
+  +`</div></div>`;
 }
 function zWelcomePick(exam){
  if(exam)J.set('dreamExam',exam);
@@ -2673,7 +2714,7 @@ function w5Shuffle(arr){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;
 }
-function w5Cleanup(){if(window._festRaf){cancelAnimationFrame(window._festRaf);window._festRaf=0;}
+function w5Cleanup(){clearTimeout(window._festTo);if(window._festRaf){cancelAnimationFrame(window._festRaf);window._festRaf=0;}if(window._festRz){window.removeEventListener('resize',window._festRz);window._festRz=null;}
  if(window.W5_DI&&W5_DI.iv){clearInterval(W5_DI.iv);W5_DI.iv=null;}
  if(window.W5_DESC&&W5_DESC.iv){clearInterval(W5_DESC.iv);W5_DESC.iv=null;W5_DESC.run=false;}
  const ov=document.getElementById('w5ScratchOv');
