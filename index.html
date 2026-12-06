@@ -501,6 +501,103 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 @keyframes zgdPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.22);opacity:.72}}
 /* ===== END YSH 3D UI SYSTEM ===== */
 
+
+/* ===== YSH HOMEPAGE 3D UPGRADE (1: 3D SVG Icons, 2: Category Palette, 3: Tactile 3D + Wave + Parallax) ===== */
+:root:not([data-theme="dark"]):not([data-read]) body{background:radial-gradient(circle at 12% 8%,#eef4ff 0%,#f8faff 42%,#fffdf7 78%,#f1f5fe 100%)!important;background-attachment:fixed}
+
+/* Header Glass Sheen (Light Mode) & Spinning Theme Icon */
+:root:not([data-theme="dark"]) .topbar{position:relative;overflow:hidden;border-bottom-left-radius:20px;border-bottom-right-radius:20px;box-shadow:0 8px 22px rgba(10,16,96,.26)}
+:root:not([data-theme="dark"]) .topbar::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.15) 0%,transparent 45%,rgba(255,255,255,.05) 100%);pointer-events:none}
+:root:not([data-theme="dark"]) .topbar>*{position:relative;z-index:2}
+#thm.ysh-spin{animation:yshMoonSpin .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes yshMoonSpin{0%{transform:rotate(0deg) scale(.75)}100%{transform:rotate(360deg) scale(1)}}
+
+/* Parallax Banner Frame & Stretched Active Pill Dots */
+.ban{box-shadow:0 12px 26px rgba(15,23,82,.22),inset 0 0 0 1px rgba(255,255,255,.22);border-radius:18px}
+.track img{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.dots{align-items:center;gap:6px;margin:9px 0 0}
+.dots i{width:7px;height:7px;border-radius:999px;background:rgba(100,116,139,.38);transition:width .35s cubic-bezier(.34,1.56,.64,1),background .3s ease}
+.dots i.on{width:22px;background:linear-gradient(90deg,#1d4ed8,#3b82f6)}
+:root[data-theme="dark"] .dots i.on{background:linear-gradient(90deg,#ffd400,#f59e0b)}
+
+/* 4 Smart Category Colour Families + 3D Clay/Plush Tiles */
+.tiles{gap:11px 10px!important}
+.tiles .tile{
+  position:relative;overflow:hidden;border-radius:18px!important;
+  padding:12px 6px 10px!important;gap:7px!important;
+  border:1.5px solid var(--yt-border,rgba(59,130,246,.34))!important;
+  box-shadow:0 4px 0 var(--yt-bevel,#93c5fd),0 8px 16px var(--yt-shadow,rgba(37,99,235,.14)),inset 0 1.5px 0 rgba(255,255,255,.88)!important;
+  transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .14s ease,border-color .25s ease!important;
+}
+:root[data-theme="dark"] .tiles .tile{
+  background:linear-gradient(160deg,#161f38 0%,#10182d 100%)!important;
+  box-shadow:0 4px 0 var(--yt-bevel,#1e3a8a),0 10px 18px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.tiles .tile:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 6px 0 var(--yt-bevel,#93c5fd),0 12px 22px var(--yt-shadow,rgba(37,99,235,.18)),inset 0 1.5px 0 rgba(255,255,255,.94)!important;
+}
+.tiles .tile:active{
+  transform:translateY(3px) scale(.97)!important;
+  box-shadow:0 1px 0 var(--yt-bevel,#93c5fd),0 3px 6px var(--yt-shadow,rgba(37,99,235,.14))!important;
+}
+.tiles .tile.y3d-tap-blink{
+  transform:translateY(3px) scale(.97)!important;
+  box-shadow:0 1px 0 var(--yt-bevel,#93c5fd),0 0 18px var(--y3d-bglow)!important;
+  border-color:var(--y3d-bring)!important;
+}
+
+/* Category Tokens (Light + Dark) */
+.tile.ycat-blue{--yt-border:rgba(59,130,246,.34);--yt-bevel:#93c5fd;--yt-shadow:rgba(37,99,235,.14);--ysq-bg:linear-gradient(145deg,#eff6ff 0%,#dbeafe 100%);--ysq-bd:rgba(59,130,246,.28);--ysq-sh:0 5px 12px rgba(37,99,235,.2),inset 0 2px 3px rgba(255,255,255,.95)}
+:root[data-theme="dark"] .tile.ycat-blue{--yt-border:rgba(96,165,250,.38);--yt-bevel:#1e3a8a;--ysq-bg:linear-gradient(145deg,#1e3a8a 0%,#172554 100%);--ysq-bd:rgba(96,165,250,.4);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+
+.tile.ycat-gold{--yt-border:rgba(245,158,11,.46);--yt-bevel:#fcd34d;--yt-shadow:rgba(217,119,6,.16);--ysq-bg:linear-gradient(145deg,#fffbeb 0%,#fef3c7 100%);--ysq-bd:rgba(245,158,11,.35);--ysq-sh:0 5px 12px rgba(217,119,6,.22),inset 0 2px 3px rgba(255,255,255,.95)}
+:root[data-theme="dark"] .tile.ycat-gold{--yt-border:rgba(251,191,36,.45);--yt-bevel:#78350f;--ysq-bg:linear-gradient(145deg,#78350f 0%,#451a03 100%);--ysq-bd:rgba(251,191,36,.45);--ysq-sh:0 5px 12px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.22)}
+
+.tile.ycat-teal{--yt-border:rgba(16,185,129,.36);--yt-bevel:#6ee7b7;--yt-shadow:rgba(5,150,105,.14);--ysq-bg:linear-gradient(145deg,#ecfdf5 0%,#d1fae5 100%);--ysq-bd:rgba(16,185,129,.3);--ysq-sh:0 5px 12px rgba(5,150,105,.18),inset 0 2px 3px rgba(255,255,255,.95)}
+:root[data-theme="dark"] .tile.ycat-teal{--yt-border:rgba(52,211,153,.38);--yt-bevel:#065f46;--ysq-bg:linear-gradient(145deg,#065f46 0%,#064e3b 100%);--ysq-bd:rgba(52,211,153,.4);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+
+.tile.ycat-violet{--yt-border:rgba(139,92,246,.32);--yt-bevel:#c4b5fd;--yt-shadow:rgba(124,58,237,.13);--ysq-bg:linear-gradient(145deg,#f5f3ff 0%,#ede9fe 100%);--ysq-bd:rgba(139,92,246,.28);--ysq-sh:0 5px 12px rgba(124,58,237,.18),inset 0 2px 3px rgba(255,255,255,.95)}
+:root[data-theme="dark"] .tile.ycat-violet{--yt-border:rgba(167,139,250,.38);--yt-bevel:#4c1d95;--ysq-bg:linear-gradient(145deg,#4c1d95 0%,#2e1065 100%);--ysq-bd:rgba(167,139,250,.42);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+
+/* Moving Gold Sheen on Paid Batches (uses ::after so Style #3 .tile::before shimmer stays 100% conflict-free) */
+.tiles .tile.ysheen::after{content:"";position:absolute;top:-30%;left:-125%;width:65%;height:160%;background:linear-gradient(105deg,transparent 20%,rgba(255,215,0,.36) 50%,transparent 80%);transform:skewX(-18deg);animation:yshGoldSheen 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes yshGoldSheen{0%,55%{left:-125%}100%{left:165%}}
+
+/* 3D Glossy Squircle Icon Badge */
+.tiles .tile .e{
+  width:48px!important;height:48px!important;border-radius:15px!important;
+  background:var(--ysq-bg,linear-gradient(145deg,#eff6ff,#dbeafe))!important;
+  border:1.2px solid var(--ysq-bd,rgba(59,130,246,.28))!important;
+  box-shadow:var(--ysq-sh,0 5px 12px rgba(37,99,235,.2))!important;
+  display:grid!important;place-items:center!important;
+  position:relative;z-index:2;filter:none!important;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.tiles .tile:hover .e{transform:translateY(-2px) scale(1.06)}
+.tiles .tile .e::after{content:"";position:absolute;top:2px;left:6px;right:6px;height:40%;border-radius:10px 10px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,0));pointer-events:none}
+:root[data-theme="dark"] .tiles .tile .e::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.tiles .tile .e svg{width:28px;height:28px;display:block;position:relative;z-index:2;filter:drop-shadow(0 3px 4px rgba(15,23,42,.22))}
+.tiles .tile .l{position:relative;z-index:2;font-size:11.5px;font-weight:800;line-height:1.18}
+
+/* Micro-Animated Hero Icons & Radar Pulse Dot */
+.tiles .tile .rdot{z-index:4;top:7px;right:8px}
+.tiles .tile .rdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;animation:yshRadar 1.8s ease-out infinite;pointer-events:none}
+@keyframes yshRadar{0%{transform:scale(.65);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+#tl_smartstudy .e svg{animation:yshRocketBob 2.6s ease-in-out infinite}
+@keyframes yshRocketBob{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(1.5px,-3px) rotate(3deg)}}
+#tl_formulas .e svg{animation:yshBoltGlint 3.2s ease-in-out infinite}
+@keyframes yshBoltGlint{0%,75%,100%{transform:scale(1);filter:drop-shadow(0 3px 4px rgba(245,158,11,.28))}85%{transform:scale(1.13);filter:drop-shadow(0 0 10px rgba(250,204,21,.9))}}
+
+/* Staggered Entrance Wave (First Home load per session) */
+.tiles .tile.ywave{animation:yshTileWave .46s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--ti,0) * 26ms)}
+@keyframes yshTileWave{0%{opacity:0;transform:translateY(14px) scale(.93)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+@media(prefers-reduced-motion:reduce){
+  .tiles .tile.ysheen::after,.tiles .tile .rdot::after,#tl_smartstudy .e svg,#tl_formulas .e svg,.tiles .tile.ywave,#thm.ysh-spin{animation:none!important}
+}
+/* ===== END YSH HOMEPAGE 3D UPGRADE ===== */
+
 </style><style id="yread">
 .caimg{float:right;width:84px;height:84px;object-fit:cover;border-radius:10px;margin:0 0 6px 10px;background:var(--card2)}
 .cacard:has(.caimg){display:flow-root}
@@ -873,6 +970,28 @@ document.addEventListener('fullscreenchange',_syncFsIcons);document.addEventList
 const topBar=()=>`<div class="topbar"><img src="${esc(cfg.logoUrl||'logo.png')}" onerror="if(this.src.indexOf('logo.png')<0)this.src='logo.png'" alt=""><div class="nm"><b>${esc(cfg.appName)}</b><small>${esc(cfg.tagline)}</small></div><a id="thm" class="bell material-icons" onclick="toggleTheme()" title="${themeDark()?'Light theme':'Dark theme'}" style="cursor:pointer;color:var(--yel);padding:6px 2px">${themeDark()?'light_mode':'dark_mode'}</a><a id="bell" class="bell material-icons" href="#/notifications" title="Notifications">notifications</a></div>`;
 const wrap=h=>`<div class="wrap">${h}</div>`;
 const TILES=[['mocks','📝','Mock Tests'],['pdfs','📚','PDF Library'],['fmcq','✅','Free MCQs'],['batches','🎓','Paid Batches'],['mycourse','📖','My Course'],['queries','💬','Queries'],['quiz','🧠','Daily Quiz'],['revision','🔁','Smart Revision'],['progress','📊','Progress'],['downloads','📥','Downloads'],['mistakebook','📕','Mistake Book'],['formulas','⚡','Pocket Formulas'],['tools','🧰','More Tools'],['smartstudy','🚀','Smart Study'],['studytools','🛠️','Study Tools']];
+const YSH_TILE_CAT={mocks:'ycat-blue',fmcq:'ycat-blue',quiz:'ycat-blue',pdfs:'ycat-gold',batches:'ycat-gold ysheen',mycourse:'ycat-gold',revision:'ycat-teal',progress:'ycat-teal',mistakebook:'ycat-teal',queries:'ycat-violet',downloads:'ycat-violet',formulas:'ycat-violet',tools:'ycat-violet',smartstudy:'ycat-violet',studytools:'ycat-violet'};
+const YSH_TILE_SVG={
+ mocks:`<svg viewBox="0 0 36 36" fill="none"><rect x="6" y="4" width="20" height="26" rx="4" fill="url(#y3g_b1)"/><rect x="10" y="10" width="10" height="2.4" rx="1.2" fill="#fff"/><rect x="10" y="15" width="12" height="2.4" rx="1.2" fill="#bfdbfe"/><rect x="10" y="20" width="8" height="2.4" rx="1.2" fill="#bfdbfe"/><path d="M23 19L30 12L33 15L26 22L22 23L23 19Z" fill="url(#y3g_am)"/><defs><linearGradient id="y3g_b1" x1="6" y1="4" x2="26" y2="30"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient><linearGradient id="y3g_am" x1="22" y1="12" x2="33" y2="23"><stop stop-color="#fde047"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs></svg>`,
+ pdfs:`<svg viewBox="0 0 36 36" fill="none"><rect x="5" y="21" width="26" height="8" rx="3" fill="#2563eb"/><rect x="7" y="14" width="22" height="8" rx="3" fill="#10b981"/><rect x="9" y="7" width="18" height="8" rx="3" fill="url(#y3g_rd)"/><rect x="12" y="10" width="10" height="2" rx="1" fill="#fff" opacity=".85"/><defs><linearGradient id="y3g_rd" x1="9" y1="7" x2="27" y2="15"><stop stop-color="#f87171"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs></svg>`,
+ fmcq:`<svg viewBox="0 0 36 36" fill="none"><rect x="5" y="5" width="26" height="26" rx="8" fill="url(#y3g_mq)"/><path d="M12 18.5L16.2 22.5L24.5 13.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="y3g_mq" x1="5" y1="5" x2="31" y2="31"><stop stop-color="#38bdf8"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs></svg>`,
+ batches:`<svg viewBox="0 0 36 36" fill="none"><path d="M18 6L33 13.5L18 21L3 13.5L18 6Z" fill="url(#y3g_c1)"/><path d="M9 17.5V24C9 26.8 13 29 18 29C23 29 27 26.8 27 24V17.5" fill="url(#y3g_c2)"/><circle cx="30" cy="21" r="2.2" fill="#f59e0b"/><path d="M30 14.5V20" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="y3g_c1" x1="3" y1="6" x2="33" y2="21"><stop stop-color="#fde047"/><stop offset="1" stop-color="#d97706"/></linearGradient><linearGradient id="y3g_c2" x1="9" y1="17" x2="27" y2="29"><stop stop-color="#334155"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs></svg>`,
+ mycourse:`<svg viewBox="0 0 36 36" fill="none"><path d="M5 10C5 8.5 6.5 7.5 8 7.5H16C17.1 7.5 18 8.4 18 9.5V28C18 27 16.5 26 15 26H7C5.9 26 5 25.1 5 24V10Z" fill="url(#y3g_k1)"/><path d="M31 10C31 8.5 29.5 7.5 28 7.5H20C18.9 7.5 18 8.4 18 9.5V28C18 27 19.5 26 21 26H29C30.1 26 31 25.1 31 24V10Z" fill="url(#y3g_k2)"/><rect x="8.5" y="12" width="6" height="2" rx="1" fill="#fff" opacity=".85"/><rect x="21.5" y="12" width="6" height="2" rx="1" fill="#fff" opacity=".85"/><defs><linearGradient id="y3g_k1" x1="5" y1="7" x2="18" y2="28"><stop stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient><linearGradient id="y3g_k2" x1="18" y1="7" x2="31" y2="28"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs></svg>`,
+ queries:`<svg viewBox="0 0 36 36" fill="none"><path d="M6 16C6 10.5 11.4 6 18 6C24.6 6 30 10.5 30 16C30 21.5 24.6 26 18 26C16.2 26 14.5 25.7 13 25L7 28L8.8 22.5C7 20.7 6 18.5 6 16Z" fill="url(#y3g_ch)"/><circle cx="13" cy="16" r="2" fill="#fff"/><circle cx="18" cy="16" r="2" fill="#fff"/><circle cx="23" cy="16" r="2" fill="#fff"/><defs><linearGradient id="y3g_ch" x1="6" y1="6" x2="30" y2="28"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs></svg>`,
+ quiz:`<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" fill="url(#y3g_qz)"/><path d="M14.5 14.5C14.5 12.5 16 11 18.2 11C20.4 11 22 12.3 22 14.2C22 15.8 20.8 16.7 19.4 17.5C18.5 18 18 18.6 18 19.7V20.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><circle cx="18" cy="24.5" r="1.8" fill="#fde047"/><defs><linearGradient id="y3g_qz" x1="5" y1="5" x2="31" y2="31"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>`,
+ revision:`<svg viewBox="0 0 36 36" fill="none"><rect x="5" y="5" width="26" height="26" rx="8" fill="url(#y3g_rv)"/><path d="M11 15.5H23.5L20 12M25 20.5H12.5L16 24" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="y3g_rv" x1="5" y1="5" x2="31" y2="31"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient></defs></svg>`,
+ progress:`<svg viewBox="0 0 36 36" fill="none"><rect x="6" y="20" width="6" height="10" rx="2.5" fill="#34d399"/><rect x="15" y="14" width="6" height="16" rx="2.5" fill="#10b981"/><rect x="24" y="8" width="6" height="22" rx="2.5" fill="#047857"/><path d="M7 15L16 10L27 5" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ downloads:`<svg viewBox="0 0 36 36" fill="none"><rect x="6" y="22" width="24" height="8" rx="3.5" fill="url(#y3g_dl)"/><path d="M18 6V20M18 20L12.5 14.5M18 20L23.5 14.5" stroke="#7c3aed" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="y3g_dl" x1="6" y1="22" x2="30" y2="30"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs></svg>`,
+ mistakebook:`<svg viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="url(#y3g_ms)"/><rect x="8" y="5" width="5" height="26" rx="2" fill="#065f46"/><path d="M17 14L23 20M23 14L17 20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="y3g_ms" x1="8" y1="5" x2="28" y2="31"><stop stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs></svg>`,
+ formulas:`<svg viewBox="0 0 36 36" fill="none"><path d="M20.5 4L8.5 20H17.5L15.5 32L27.5 16H18.5L20.5 4Z" fill="url(#y3g_bt)"/><defs><linearGradient id="y3g_bt" x1="10" y1="4" x2="26" y2="32"><stop stop-color="#fde047"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs></svg>`,
+ tools:`<svg viewBox="0 0 36 36" fill="none"><rect x="5" y="11" width="26" height="19" rx="4.5" fill="url(#y3g_bx)"/><path d="M13 11V8.5C13 7.4 13.9 6.5 15 6.5H21C22.1 6.5 23 7.4 23 8.5V11" stroke="#6d28d9" stroke-width="2.6"/><rect x="15" y="17" width="6" height="4" rx="1.5" fill="#fde047"/><defs><linearGradient id="y3g_bx" x1="5" y1="11" x2="31" y2="30"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>`,
+ smartstudy:`<svg viewBox="0 0 36 36" fill="none"><path d="M27 9C21 9 15 12.5 12 19L17 24C23.5 21 27 15 27 9Z" fill="url(#y3g_rk)"/><circle cx="21" cy="15" r="2.5" fill="#fff"/><path d="M12 19L7.5 20.5L10.5 23.5M17 24L15.5 28.5L12.5 25.5" fill="#f97316"/><path d="M9 27C9 27 11 23 13 25C15 27 9 27 9 27Z" fill="#fde047"/><defs><linearGradient id="y3g_rk" x1="12" y1="9" x2="27" y2="24"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs></svg>`,
+ studytools:`<svg viewBox="0 0 36 36" fill="none"><path d="M25.5 7.5C23 6.2 19.8 7 18.2 9.4C17.2 10.9 17.1 12.8 17.8 14.4L9.2 23C8 24.2 8 26.2 9.2 27.4C10.4 28.6 12.4 28.6 13.6 27.4L22.2 18.8C23.8 19.5 25.7 19.4 27.2 18.4C29.6 16.8 30.4 13.6 29.1 11.1L25.4 14.8L21.8 11.2L25.5 7.5Z" fill="url(#y3g_tl)"/><defs><linearGradient id="y3g_tl" x1="8" y1="7" x2="30" y2="28"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs></svg>`
+};
+function yshRenderHomeTiles(){
+ const w=!window._yshHomeWaved;window._yshHomeWaved=true;
+ return `<div class="tiles">${TILES.filter(tileOn).map((t,i)=>`<a class="tile ${YSH_TILE_CAT[t[0]]||'ycat-blue'}${w?' ywave':''}" id="tl_${t[0]}" href="#/${t[0]}"${w?` style="--ti:${i}"`:''}>${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${YSH_TILE_SVG[t[0]]||t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`;
+}
 const BN=[['home','home','Home'],['videos','play_circle','Videos'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
 
 // ---------- local study data (phone-saved, same idea as the app) ----------
@@ -3478,7 +3597,7 @@ async home(){
  const bn=banners.length?`<div class="ban"><div class="track" id="trk">${banners.map(b=>`<img src="${esc(b.imageUrl)}" data-b="${esc(b.batchId||'')}" data-l="${esc(b.linkUrl||'')}" alt="">`).join('')}</div></div><div class="dots">${banners.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'';
  return topBar()+`<div class="wrap">`+zSmartGreeting(name)+bn
  +yResumeBanner()+yRecentBar()+hsRender(
- `<div class="tiles">${TILES.filter(tileOn).map(t=>`<a class="tile" id="tl_${t[0]}" href="#/${t[0]}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`,
+ yshRenderHomeTiles(),
  `<div id="soc" class="soc"></div>`,
  homeMultiExamsCard(),
  gyanCard(),
@@ -4704,7 +4823,7 @@ function applyTheme(d){const h=document.documentElement;if(d)h.setAttribute('dat
  try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}
  const m=document.getElementById('tc');if(m)m.content=d?'#0a1440':'#000066';
  document.querySelectorAll('#thm').forEach(e=>{e.textContent=d?'light_mode':'dark_mode';e.title=d?'Light theme':'Dark theme'});spaceSync()}
-function toggleTheme(){applyTheme(!themeDark())}
+function toggleTheme(){applyTheme(!themeDark());const e=document.getElementById('thm');if(e){e.classList.remove('ysh-spin');void e.offsetWidth;e.classList.add('ysh-spin')}}
 function spaceSize(){const c=SP.c,d=Math.min(window.devicePixelRatio||1,2);SP.w=innerWidth;SP.h=innerHeight;c.width=Math.round(SP.w*d);c.height=Math.round(SP.h*d);SP.x.setTransform(d,0,0,d,0,0);
  SP.stars=Array.from({length:Math.min(Math.round(SP.w*SP.h/9000),170)},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:Math.random()*1.2+.3,p:Math.random()*6.28,s:.5+Math.random()*1.3}));
  SP.ast=Array.from({length:4},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:8+Math.random()*10,vx:3+Math.random()*5,vy:1+Math.random()*3,rot:Math.random()*6,vr:(Math.random()-.5)*.2,sh:Array.from({length:7},()=>.75+Math.random()*.35)}));spaceDraw(0)}
