@@ -503,7 +503,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 
 
 /* ===== YSH HOMEPAGE 3D UPGRADE (1: 3D SVG Icons, 2: Category Palette, 3: Tactile 3D + Wave + Parallax) ===== */
-:root:not([data-theme="dark"]):not([data-read]) body{background:radial-gradient(circle at 12% 8%,#eef4ff 0%,#f8faff 42%,#fffdf7 78%,#f1f5fe 100%)!important;background-attachment:fixed}
+:root:not([data-theme="dark"]):not([data-read]) body{background:linear-gradient(180deg,#eef4ff 0%,#f8faff 45%,#fffdf7 100%)!important}
 
 /* Header Glass Sheen (Light Mode) & Spinning Theme Icon */
 :root:not([data-theme="dark"]) .topbar{position:relative;overflow:hidden;border-bottom-left-radius:20px;border-bottom-right-radius:20px;box-shadow:0 8px 22px rgba(10,16,96,.26)}
@@ -523,7 +523,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 /* 4 Smart Category Colour Families + 3D Clay/Plush Tiles */
 .tiles{gap:11px 10px!important}
 .tiles .tile{
-  position:relative;overflow:hidden;border-radius:18px!important;
+  position:relative;overflow:hidden;contain:layout style paint;border-radius:18px!important;
   padding:12px 6px 10px!important;gap:7px!important;
   border:1.5px solid var(--yt-border,rgba(59,130,246,.34))!important;
   box-shadow:0 4px 0 var(--yt-bevel,#93c5fd),0 8px 16px var(--yt-shadow,rgba(37,99,235,.14)),inset 0 1.5px 0 rgba(255,255,255,.88)!important;
@@ -577,7 +577,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 .tiles .tile:hover .e{transform:translateY(-2px) scale(1.06)}
 .tiles .tile .e::after{content:"";position:absolute;top:2px;left:6px;right:6px;height:40%;border-radius:10px 10px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,0));pointer-events:none}
 :root[data-theme="dark"] .tiles .tile .e::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
-.tiles .tile .e svg{width:28px;height:28px;display:block;position:relative;z-index:2;filter:drop-shadow(0 3px 4px rgba(15,23,42,.22))}
+.tiles .tile .e svg{width:28px;height:28px;display:block;position:relative;z-index:2}
 .tiles .tile .l{position:relative;z-index:2;font-size:11.5px;font-weight:800;line-height:1.18}
 
 /* Micro-Animated Hero Icons & Radar Pulse Dot */
@@ -597,24 +597,17 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
   .tiles .tile.ysheen::after,.tiles .tile .rdot::after,#tl_smartstudy .e svg,#tl_formulas .e svg,.tiles .tile.ywave,#thm.ysh-spin{animation:none!important}
 }
 
-/* 3D Slow Heartbeat Wave on all 15 Grid Icons (calm 3.6s average pace, GPU-only) */
-.tiles .tile .e{animation:yshSqBreathe 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);will-change:transform}
-.tiles .tile .e svg{animation:yshIconHeartbeat 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);will-change:transform}
+/* Ultra-Light 60fps 3D Slow Heartbeat Wave (single GPU transform layer per tile, zero repaint, smooth scroll) */
+#tl_smartstudy .e svg,#tl_formulas .e svg{animation:none!important}
+.tiles .tile .e{animation:yshSqBreathe 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);transform:translateZ(0)}
 @keyframes yshSqBreathe{
-  0%,100%{transform:translateY(0) scale(1)}
-  24%{transform:translateY(-2.4px) scale(1.055)}
-  40%{transform:translateY(-.5px) scale(1.01)}
-  56%{transform:translateY(-1.6px) scale(1.04)}
-  78%{transform:translateY(0) scale(1)}
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  24%{transform:translate3d(0,-2.5px,0) scale(1.09)}
+  40%{transform:translate3d(0,-.4px,0) scale(1.01)}
+  56%{transform:translate3d(0,-1.6px,0) scale(1.06)}
+  78%{transform:translate3d(0,0,0) scale(1)}
 }
-@keyframes yshIconHeartbeat{
-  0%,100%{transform:scale(1)}
-  24%{transform:scale(1.12)}
-  40%{transform:scale(1.01)}
-  56%{transform:scale(1.07)}
-  78%{transform:scale(1)}
-}
-@media(prefers-reduced-motion:reduce){.tiles .tile .e,.tiles .tile .e svg{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tiles .tile .e{animation:none!important}}
 /* ===== END YSH HOMEPAGE 3D UPGRADE ===== */
 
 </style><style id="yread">
