@@ -596,6 +596,25 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 @media(prefers-reduced-motion:reduce){
   .tiles .tile.ysheen::after,.tiles .tile .rdot::after,#tl_smartstudy .e svg,#tl_formulas .e svg,.tiles .tile.ywave,#thm.ysh-spin{animation:none!important}
 }
+
+/* 3D Slow Heartbeat Wave on all 15 Grid Icons (calm 3.6s average pace, GPU-only) */
+.tiles .tile .e{animation:yshSqBreathe 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);will-change:transform}
+.tiles .tile .e svg{animation:yshIconHeartbeat 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);will-change:transform}
+@keyframes yshSqBreathe{
+  0%,100%{transform:translateY(0) scale(1)}
+  24%{transform:translateY(-2.4px) scale(1.055)}
+  40%{transform:translateY(-.5px) scale(1.01)}
+  56%{transform:translateY(-1.6px) scale(1.04)}
+  78%{transform:translateY(0) scale(1)}
+}
+@keyframes yshIconHeartbeat{
+  0%,100%{transform:scale(1)}
+  24%{transform:scale(1.12)}
+  40%{transform:scale(1.01)}
+  56%{transform:scale(1.07)}
+  78%{transform:scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.tiles .tile .e,.tiles .tile .e svg{animation:none!important}}
 /* ===== END YSH HOMEPAGE 3D UPGRADE ===== */
 
 </style><style id="yread">
@@ -990,7 +1009,7 @@ const YSH_TILE_SVG={
 };
 function yshRenderHomeTiles(){
  const w=!window._yshHomeWaved;window._yshHomeWaved=true;
- return `<div class="tiles">${TILES.filter(tileOn).map((t,i)=>`<a class="tile ${YSH_TILE_CAT[t[0]]||'ycat-blue'}${w?' ywave':''}" id="tl_${t[0]}" href="#/${t[0]}"${w?` style="--ti:${i}"`:''}>${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${YSH_TILE_SVG[t[0]]||t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`;
+ return `<div class="tiles">${TILES.filter(tileOn).map((t,i)=>`<a class="tile ${YSH_TILE_CAT[t[0]]||'ycat-blue'}${w?' ywave':''}" id="tl_${t[0]}" href="#/${t[0]}" style="--ti:${i}">${tileDot(t[0])?'<i class="rdot"></i>':''}<span class="e">${YSH_TILE_SVG[t[0]]||t[1]}</span><span class="l">${esc(t[2])}</span></a>`).join('')}</div>`;
 }
 const BN=[['home','home','Home'],['videos','play_circle','Videos'],['pdfs','picture_as_pdf','PDFs'],['ca','account_balance','C.Affairs'],['profile','person','Profile']];
 
