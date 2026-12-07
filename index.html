@@ -444,7 +444,7 @@ html.land main.content>*{animation:none;transform:none}
 .tile{
   box-shadow:0 5px 0 #d4b233,0 9px 18px rgba(0,0,102,.12),inset 0 1.5px 0 rgba(255,255,255,.9);
   transition:transform .12s ease,box-shadow .12s ease;
-  will-change:transform;
+  
 }
 .tile .e{box-shadow:0 3px 0 rgba(212,178,51,.35),inset 0 1px 0 rgba(255,255,255,.8);filter:drop-shadow(0 2px 2px rgba(0,0,0,.14))}
 .tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d4b233,0 13px 22px rgba(0,0,102,.16),inset 0 1.5px 0 rgba(255,255,255,.95)}
@@ -456,20 +456,20 @@ html.land main.content>*{animation:none;transform:none}
 /* 2. 3D Tactile Cards & Study Tool Tiles */
 .card{box-shadow:0 4px 0 rgba(16,28,90,.09),0 8px 18px rgba(16,28,90,.07)}
 :root[data-theme=dark] .card{box-shadow:0 4px 0 rgba(0,0,0,.42),0 8px 20px rgba(0,0,0,.35)}
-a.card,.stool{transition:transform .12s ease,box-shadow .12s ease;will-change:transform}
+a.card,.stool{transition:transform .12s ease,box-shadow .12s ease}
 .stool{box-shadow:0 3px 0 rgba(16,28,90,.1),inset 0 1px 0 rgba(255,255,255,.7)}
 :root[data-theme=dark] .stool{box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
 a.card:active,.stool:active{transform:translateY(2.5px)!important;box-shadow:0 1px 0 rgba(16,28,90,.08)!important}
 
 /* 3. 3D Depth & Holographic Glare on XP & Word of the Day Cards */
 .xpl{box-shadow:0 4px 0 #b89400,0 7px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.75)}
-.xpc,.card.gyan{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .16s ease-out,box-shadow .16s ease-out;will-change:transform}
+.xpc,.card.gyan{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .16s ease-out,box-shadow .16s ease-out}
 .xpc::after,.card.gyan::after{content:"";position:absolute;inset:-35%;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.26),transparent 52%)}
 .xpc.y3d-on::after,.card.gyan.y3d-on::after{opacity:1}
 
 /* 4. 3D Bottom Navigation Bar (Isolated active lift + tactile press) */
 nav.bn{box-shadow:0 -6px 20px rgba(0,0,60,.26),inset 0 1px 0 rgba(255,255,255,.16)}
-nav.bn a{margin:0 3px;padding:4px 2px;transition:transform .14s ease,box-shadow .14s ease,background .15s ease,color .15s ease;will-change:transform}
+nav.bn a{margin:0 3px;padding:4px 2px;transition:transform .14s ease,box-shadow .14s ease,background .15s ease,color .15s ease}
 nav.bn a.on{transform:translateY(-2px);background:rgba(255,255,255,.14);box-shadow:0 4px 0 rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.24)}
 nav.bn a:active{transform:translateY(1px)!important;box-shadow:0 1px 0 rgba(0,0,0,.28)!important}
 
@@ -561,8 +561,8 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 :root[data-theme="dark"] .tile.ycat-violet{--yt-dkbg:linear-gradient(160deg,#20163d 0%,#120d26 100%);--yt-border:rgba(196,181,253,.78);--yt-bevel:#7c3aed;--yt-glow:rgba(167,139,250,.26);--ysq-bg:linear-gradient(145deg,#faf5ff 0%,#ddd6fe 100%);--ysq-bd:#ffffff;--ysq-sh:0 6px 16px rgba(167,139,250,.38)}
 
 /* Moving Gold Sheen on Paid Batches (uses ::after so Style #3 .tile::before shimmer stays 100% conflict-free) */
-.tiles .tile.ysheen::after{content:"";position:absolute;top:-30%;left:-125%;width:65%;height:160%;background:linear-gradient(105deg,transparent 20%,rgba(255,215,0,.36) 50%,transparent 80%);transform:skewX(-18deg);animation:yshGoldSheen 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
-@keyframes yshGoldSheen{0%,55%{left:-125%}100%{left:165%}}
+.tiles .tile.ysheen::after{content:"";position:absolute;top:-30%;left:0;width:65%;height:160%;background:linear-gradient(105deg,transparent 20%,rgba(255,215,0,.36) 50%,transparent 80%);transform:translate3d(-190%,0,0) skewX(-18deg);animation:yshGoldSheen 4.2s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes yshGoldSheen{0%,58%{transform:translate3d(-190%,0,0) skewX(-18deg)}100%{transform:translate3d(260%,0,0) skewX(-18deg)}}
 
 /* 3D Glossy Squircle Icon Badge */
 .tiles .tile .e{
@@ -2196,11 +2196,7 @@ async function zStudyCard(){
   if(el!==active)reset();
   if(el)move(el,e.clientX,e.clientY);
  },{passive:true});
- document.addEventListener('touchmove',e=>{
-  const t=e.touches&&e.touches[0];if(!t)return;
-  const el=e.target&&e.target.closest?e.target.closest('.xpc,.card.gyan'):null;
-  if(el)move(el,t.clientX,t.clientY);else reset();
- },{passive:true});
+
  document.addEventListener('touchend',reset,{passive:true});
  document.addEventListener('touchcancel',reset,{passive:true});
  document.addEventListener('pointerleave',reset,{passive:true});
@@ -2335,7 +2331,7 @@ function w5StartFestFx(fx,cols){
  card.onpointerleave=()=>{card.style.transform='';};
  const loop=()=>{
   if(!document.getElementById('w5FestCvs')){window._festRaf=0;if(window._festRz){window.removeEventListener('resize',window._festRz);window._festRz=null;}return;}
-  if(!document.hidden){
+  if(!document.hidden&&!window._yshScr){
    fr++;ctx.clearRect(0,0,cw,ch);
    if(fx==='fireworks'){
     if(fr%36===0&&ps.length<44)burst();
@@ -4836,7 +4832,8 @@ function applyTheme(d){const h=document.documentElement;if(d)h.setAttribute('dat
  const m=document.getElementById('tc');if(m)m.content=d?'#0a1440':'#000066';
  document.querySelectorAll('#thm').forEach(e=>{e.textContent=d?'light_mode':'dark_mode';e.title=d?'Light theme':'Dark theme'});spaceSync()}
 function toggleTheme(){applyTheme(!themeDark());const e=document.getElementById('thm');if(e){e.classList.remove('ysh-spin');void e.offsetWidth;e.classList.add('ysh-spin')}}
-function spaceSize(){const c=SP.c,d=Math.min(window.devicePixelRatio||1,2);SP.w=innerWidth;SP.h=innerHeight;c.width=Math.round(SP.w*d);c.height=Math.round(SP.h*d);SP.x.setTransform(d,0,0,d,0,0);
+window._yshScr=false;let _yshScrT=0;window.addEventListener('scroll',()=>{window._yshScr=true;clearTimeout(_yshScrT);_yshScrT=setTimeout(()=>{window._yshScr=false},160)},{passive:true});
+function spaceSize(){const c=SP.c,d=1;SP.w=innerWidth;SP.h=innerHeight;c.width=Math.round(SP.w*d);c.height=Math.round(SP.h*d);SP.x.setTransform(d,0,0,d,0,0);
  SP.stars=Array.from({length:Math.min(Math.round(SP.w*SP.h/9000),170)},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:Math.random()*1.2+.3,p:Math.random()*6.28,s:.5+Math.random()*1.3}));
  SP.ast=Array.from({length:4},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:8+Math.random()*10,vx:3+Math.random()*5,vy:1+Math.random()*3,rot:Math.random()*6,vr:(Math.random()-.5)*.2,sh:Array.from({length:7},()=>.75+Math.random()*.35)}));spaceDraw(0)}
 function spaceDraw(t){const x=SP.x;if(!x)return;x.clearRect(0,0,SP.w,SP.h);
@@ -4844,7 +4841,7 @@ function spaceDraw(t){const x=SP.x;if(!x)return;x.clearRect(0,0,SP.w,SP.h);
  x.globalAlpha=.85;x.fillStyle='#2e3040';
  for(const a of SP.ast){const W=SP.w+60,H=SP.h+60,px=(((a.x+a.vx*t)%W)+W)%W-30,py=(((a.y+a.vy*t)%H)+H)%H-30;x.save();x.translate(px,py);x.rotate(a.rot+a.vr*t);x.beginPath();a.sh.forEach((m,k)=>{const an=k/7*6.283,X=Math.cos(an)*a.r*m,Y=Math.sin(an)*a.r*m;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.fill();x.restore()}
  x.globalAlpha=1}
-function spaceLoop(ms){SP.raf=0;if(!SP.run)return;if(ms-SP.last>=40){SP.last=ms;spaceDraw(ms/1000)}SP.raf=requestAnimationFrame(spaceLoop)}
+function spaceLoop(ms){SP.raf=0;if(!SP.run)return;if(!window._yshScr&&ms-SP.last>=55){SP.last=ms;spaceDraw(ms/1000)}SP.raf=requestAnimationFrame(spaceLoop)}
 function spaceSync(){
  if(!themeDark()){SP.run=false;if(SP.c)SP.c.style.display='none';return}
  if(!SP.c){const c=document.createElement('canvas');c.id='space';document.body.prepend(c);SP.c=c;SP.x=c.getContext('2d');addEventListener('resize',spaceSize);spaceSize()}
