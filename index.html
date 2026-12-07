@@ -530,8 +530,8 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
   transition:transform .14s cubic-bezier(.34,1.56,.64,1),box-shadow .14s ease,border-color .25s ease!important;
 }
 :root[data-theme="dark"] .tiles .tile{
-  background:linear-gradient(160deg,#161f38 0%,#10182d 100%)!important;
-  box-shadow:0 4px 0 var(--yt-bevel,#1e3a8a),0 10px 18px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  background:var(--yt-dkbg,linear-gradient(160deg,#131f42 0%,#0c142e 100%))!important;
+  box-shadow:0 4px 0 var(--yt-bevel,#2563eb),0 8px 18px var(--yt-glow,rgba(59,130,246,.24)),inset 0 1px 0 rgba(255,255,255,.16)!important;
 }
 .tiles .tile:hover{
   transform:translateY(-2px)!important;
@@ -549,16 +549,16 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 
 /* Category Tokens (Light + Dark) */
 .tile.ycat-blue{--yt-border:rgba(59,130,246,.34);--yt-bevel:#93c5fd;--yt-shadow:rgba(37,99,235,.14);--ysq-bg:linear-gradient(145deg,#eff6ff 0%,#dbeafe 100%);--ysq-bd:rgba(59,130,246,.28);--ysq-sh:0 5px 12px rgba(37,99,235,.2),inset 0 2px 3px rgba(255,255,255,.95)}
-:root[data-theme="dark"] .tile.ycat-blue{--yt-border:rgba(96,165,250,.38);--yt-bevel:#1e3a8a;--ysq-bg:linear-gradient(145deg,#1e3a8a 0%,#172554 100%);--ysq-bd:rgba(96,165,250,.4);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+:root[data-theme="dark"] .tile.ycat-blue{--yt-dkbg:linear-gradient(160deg,#131f42 0%,#0c142e 100%);--yt-border:rgba(96,165,250,.78);--yt-bevel:#2563eb;--yt-glow:rgba(59,130,246,.24);--ysq-bg:linear-gradient(145deg,#f0f9ff 0%,#bae6fd 100%);--ysq-bd:#ffffff;--ysq-sh:0 6px 16px rgba(56,189,248,.38)}
 
 .tile.ycat-gold{--yt-border:rgba(245,158,11,.46);--yt-bevel:#fcd34d;--yt-shadow:rgba(217,119,6,.16);--ysq-bg:linear-gradient(145deg,#fffbeb 0%,#fef3c7 100%);--ysq-bd:rgba(245,158,11,.35);--ysq-sh:0 5px 12px rgba(217,119,6,.22),inset 0 2px 3px rgba(255,255,255,.95)}
-:root[data-theme="dark"] .tile.ycat-gold{--yt-border:rgba(251,191,36,.45);--yt-bevel:#78350f;--ysq-bg:linear-gradient(145deg,#78350f 0%,#451a03 100%);--ysq-bd:rgba(251,191,36,.45);--ysq-sh:0 5px 12px rgba(0,0,0,.45),inset 0 1px 2px rgba(255,255,255,.22)}
+:root[data-theme="dark"] .tile.ycat-gold{--yt-dkbg:linear-gradient(160deg,#241e12 0%,#14110a 100%);--yt-border:rgba(255,212,0,.82);--yt-bevel:#d97706;--yt-glow:rgba(250,204,21,.26);--ysq-bg:linear-gradient(145deg,#fffbeb 0%,#fde68a 100%);--ysq-bd:#ffffff;--ysq-sh:0 6px 16px rgba(250,204,21,.42)}
 
 .tile.ycat-teal{--yt-border:rgba(16,185,129,.36);--yt-bevel:#6ee7b7;--yt-shadow:rgba(5,150,105,.14);--ysq-bg:linear-gradient(145deg,#ecfdf5 0%,#d1fae5 100%);--ysq-bd:rgba(16,185,129,.3);--ysq-sh:0 5px 12px rgba(5,150,105,.18),inset 0 2px 3px rgba(255,255,255,.95)}
-:root[data-theme="dark"] .tile.ycat-teal{--yt-border:rgba(52,211,153,.38);--yt-bevel:#065f46;--ysq-bg:linear-gradient(145deg,#065f46 0%,#064e3b 100%);--ysq-bd:rgba(52,211,153,.4);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+:root[data-theme="dark"] .tile.ycat-teal{--yt-dkbg:linear-gradient(160deg,#0e2623 0%,#081716 100%);--yt-border:rgba(52,211,153,.78);--yt-bevel:#059669;--yt-glow:rgba(16,185,129,.24);--ysq-bg:linear-gradient(145deg,#ecfdf5 0%,#a7f3d0 100%);--ysq-bd:#ffffff;--ysq-sh:0 6px 16px rgba(52,211,153,.36)}
 
 .tile.ycat-violet{--yt-border:rgba(139,92,246,.32);--yt-bevel:#c4b5fd;--yt-shadow:rgba(124,58,237,.13);--ysq-bg:linear-gradient(145deg,#f5f3ff 0%,#ede9fe 100%);--ysq-bd:rgba(139,92,246,.28);--ysq-sh:0 5px 12px rgba(124,58,237,.18),inset 0 2px 3px rgba(255,255,255,.95)}
-:root[data-theme="dark"] .tile.ycat-violet{--yt-border:rgba(167,139,250,.38);--yt-bevel:#4c1d95;--ysq-bg:linear-gradient(145deg,#4c1d95 0%,#2e1065 100%);--ysq-bd:rgba(167,139,250,.42);--ysq-sh:0 5px 12px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.2)}
+:root[data-theme="dark"] .tile.ycat-violet{--yt-dkbg:linear-gradient(160deg,#20163d 0%,#120d26 100%);--yt-border:rgba(196,181,253,.78);--yt-bevel:#7c3aed;--yt-glow:rgba(167,139,250,.26);--ysq-bg:linear-gradient(145deg,#faf5ff 0%,#ddd6fe 100%);--ysq-bd:#ffffff;--ysq-sh:0 6px 16px rgba(167,139,250,.38)}
 
 /* Moving Gold Sheen on Paid Batches (uses ::after so Style #3 .tile::before shimmer stays 100% conflict-free) */
 .tiles .tile.ysheen::after{content:"";position:absolute;top:-30%;left:-125%;width:65%;height:160%;background:linear-gradient(105deg,transparent 20%,rgba(255,215,0,.36) 50%,transparent 80%);transform:skewX(-18deg);animation:yshGoldSheen 3.8s ease-in-out infinite;pointer-events:none;z-index:1}
@@ -576,7 +576,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 }
 .tiles .tile:hover .e{transform:translateY(-2px) scale(1.06)}
 .tiles .tile .e::after{content:"";position:absolute;top:2px;left:6px;right:6px;height:40%;border-radius:10px 10px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,0));pointer-events:none}
-:root[data-theme="dark"] .tiles .tile .e::after{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+:root[data-theme="dark"] .tiles .tile .e::after{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0))}
 .tiles .tile .e svg{width:28px;height:28px;display:block;position:relative;z-index:2}
 .tiles .tile .l{position:relative;z-index:2;font-size:11.5px;font-weight:800;line-height:1.18}
 
