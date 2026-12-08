@@ -581,7 +581,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 .tiles .tile .l{position:relative;z-index:2;font-size:11.5px;font-weight:800;line-height:1.18}
 
 /* Micro-Animated Hero Icons & Radar Pulse Dot */
-.tiles .tile .rdot{z-index:4;top:7px;right:8px}
+.tiles .tile>.rdot{position:absolute!important;top:8px!important;right:8px!important;z-index:6!important;pointer-events:none}
 .tiles .tile .rdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;animation:yshRadar 1.8s ease-out infinite;pointer-events:none}
 @keyframes yshRadar{0%{transform:scale(.65);opacity:.9}100%{transform:scale(2.1);opacity:0}}
 #tl_smartstudy .e svg{animation:yshRocketBob 2.6s ease-in-out infinite}
@@ -4325,7 +4325,7 @@ function fmSettings(r){const m=r&&typeof r=='object'?r:{},mi=Number.isFinite(+m.
  return{durationMinutes:(!(mi>=0)||mi>300)?25:mi,marksPerQuestion:(!(mk>0)||mk>100)?1:mk,negativeMarks:(!(ng>=0)||m.negativeMarks===null||m.negativeMarks==='')?0:ng}}
 async function fmFetchSettings(fb){try{const d=await db.doc('appConfig/freeMcq').get();return d.exists?fmSettings(d.data()):fmSettings(fb)}catch(e){return fmSettings(fb)}}
 function fmSub(m,st){return m.count+' questions • '+(st.durationMinutes>0?st.durationMinutes+' min':'No timer')+' • '+fmM(m.count*st.marksPerQuestion)+' marks'+(st.negativeMarks>0?' • −'+fmM(st.negativeMarks)+' negative':'')}
-async function fmIndexRaw(){const c=J.get('fmIndex',null);if(c&&Date.now()-c.at<432e5)return c.data;
+async function fmIndexRaw(){const c=J.get('fmIndex',null);if(c&&Date.now()-c.at<18e5&&(!MK.newFreeMcqsAt||c.at>=MK.newFreeMcqsAt))return c.data;
  try{const d=(await db.doc('freeMcqIndex/current').get()).data();if(!d)return c?c.data:null;const st=await fmFetchSettings(c&&c.data&&c.data.settings);const data={exams:d.exams||[],subjects:d.subjects||[],sets:(d.sets||[]).filter(s=>s&&s.id&&s.examId&&s.subjectId),settings:st};J.set('fmIndex',{at:Date.now(),data});return data}
  catch(e){if(c)return c.data;throw e}}
 function fmGood(raw){return (raw||[]).filter(q=>q&&String(q.text||'').trim()&&Array.isArray(q.options)&&q.options.length==4&&q.correctIndex>=0&&q.correctIndex<=3)}
@@ -4915,7 +4915,7 @@ async function route(){
   clearTimeout(window._ldT);
   if(my!==window.RT)return;
   app.innerHTML=(p=='home'?'':topBar())+body;
-  if(p=='home'){initHome();qDot();fmDot();dlHomeBadge()}
+  if(p=='home'){initHome();qDot();fmDot();dlDot();dlHomeBadge()}
   if(p=='downloads')dlListDraw()
   if(p=='dlview'&&a)dlOpenView(a)
   if((p=='pdf'||p=='pdfb')&&window.CUR_PDF)dlMarkBtn()
@@ -4927,7 +4927,7 @@ async function route(){
   if(p=='speedplay')smInit();
   if(p=='days')idDraw();
   if(p=='reckoner')rrDraw();
-  if(p=='age')ageInit();if(p=='mocks'||p=='pdfs'||p=='batches')cuSeen(p);if(p=='fmcq'||p=='fmx'||p=='fms')fmSeen();
+  if(p=='age')ageInit();gridMarkSeen(p);
  }catch(e){clearTimeout(window._ldT);if(my!==window.RT)return;app.innerHTML=topBar()+'<div class="wrap"><p class="err">Failed to load / लोड नहीं हुआ: '+esc(e.message)+'</p></div>'}
  const _tPos=_same?_curPos:(window._isPop&&window._scrollMem[_curH]?window._scrollMem[_curH]:{m:0,w:0});
  window._isPop=false;
@@ -4983,13 +4983,38 @@ const tileOn=t=>TF[t[0]]?rfOn(TF[t[0]]):true;
 // ---- Red dots on Home tiles (new content / unread reply / quiz not played) ----
 const SEEN={get:k=>(J.get('seenTs',{}))[k],set:(k,v)=>{const m=J.get('seenTs',{});if((m[k]||0)>=v)return;m[k]=v;J.set('seenTs',m)}};
 const CUK={mocks:'newMocksAt',pdfs:'newPdfsAt',batches:'newBatchesAt',fmcq:'newFreeMcqsAt'};
+const DAILY_GRIDS=['formulas','tools','smartstudy','studytools'];
 function cuUnread(key){const ts=MK[CUK[key]]||0;if(!ts)return false;const s=SEEN.get(key);if(s==null){if(Date.now()-ts<7*864e5)return true;SEEN.set(key,ts);return false}return ts>s}
 function cuSeen(key){const ts=MK[CUK[key]]||0;SEEN.set(key,ts||Date.now())}
+function myCourseTs(){return Math.max(MK.newBatchesAt||0,MK.newVideosAt||0,MK.newPdfsAt||0,MK.newMocksAt||0)}
+function myCourseUnread(){const ts=myCourseTs();if(!ts)return false;const s=SEEN.get('mycourse');if(s==null){if(Date.now()-ts<7*864e5)return true;SEEN.set('mycourse',ts);return false}return ts>s}
+function mistakeSig(){const m=J.get('mistakes',[]);if(!m.length)return '';const last=m[0]||{};return m.length+'|'+(last.at||last.text||'')}
+function progSig(){const xp=J.get('xp',0),st=J.get('streak',0),qd=Object.keys(J.get('quizDone',{})).length,sl=(J.get('studyLog',[])||[]).length;return (xp||st||qd||sl)?`${xp}|${st}|${qd}|${sl}`:''}
 function fmSig(ix){const sets=(ix&&ix.sets)||[];if(!sets.length)return '';return sets.map(s=>s.id).sort().join('|')}
 function fmLatestTs(ix){let mx=MK.newFreeMcqsAt||0;for(const s of ((ix&&ix.sets)||[])){const t=tsMs(s.createdAt)||tsMs(s.publishedAt)||(s.weekStart?Date.parse(s.weekStart):0)||(s.date?Date.parse(s.date):0)||0;if(t>mx)mx=t}return mx}
 function fmSeen(ix){try{cuSeen('fmcq');const c=ix||(J.get('fmIndex',null)||{}).data;const sig=fmSig(c);if(sig)J.set('fmSeenSig',sig);const lt=fmLatestTs(c);if(lt)SEEN.set('fmcq',lt)}catch(e){}}
-async function fmDot(){try{const ix=await fmIndex();if(!ix||!ix.sets||!ix.sets.length)return;const sig=fmSig(ix),prev=J.get('fmSeenSig','');let un=false;if(!prev){const lt=fmLatestTs(ix);un=!lt||(Date.now()-lt<14*864e5)}else if(sig&&sig!==prev){un=true}if(cuUnread('fmcq'))un=true;const e=document.getElementById('tl_fmcq');if(e&&un&&!e.querySelector('.rdot')){const i=document.createElement('i');i.className='rdot';e.insertBefore(i,e.firstChild)}}catch(e){}}
-function tileDot(id){try{if(id=='revision')return revOverview().due>0;if(id=='fmcq'){const c=(J.get('fmIndex',null)||{}).data;if(c&&c.sets&&c.sets.length){const sig=fmSig(c),prev=J.get('fmSeenSig','');if(prev&&sig&&sig!==prev)return true;if(!prev){const lt=fmLatestTs(c);if(!lt||Date.now()-lt<14*864e5)return true}}return cuUnread('fmcq')}if(CUK[id])return cuUnread(id);if(id=='quiz')return !J.get('quizDone',{})[dayKey()]}catch(e){}return false}
+function setGridDot(id,on){try{const e=document.getElementById('tl_'+id);if(!e)return;const d=e.querySelector(':scope > .rdot');if(on&&!d){const i=document.createElement('i');i.className='rdot';e.insertBefore(i,e.firstChild)}else if(!on&&d){d.remove()}}catch(e){}}
+function gridMarkSeen(p){try{
+ if(p=='mocks'||p=='pdfs'||p=='batches')cuSeen(p);
+ if(p=='fmcq'||p=='fmx'||p=='fms')fmSeen();
+ if(p=='mycourse'||p=='batch'){const ts=myCourseTs();if(ts)SEEN.set('mycourse',ts);}
+ if(p=='mistakebook'){const s=mistakeSig();if(s)J.set('seenMistakeSig',s);}
+ if(p=='progress'){const s=progSig();if(s)J.set('seenProgSig',s);}
+ if(p=='downloads'){if(window._dlLatestSig)J.set('seenDlSig',window._dlLatestSig);else if(typeof dlAll==='function')dlAll().then(a=>{if(a&&a.length){const s=a.length+'|'+(a[0].at||a[0].id||'');window._dlLatestSig=s;J.set('seenDlSig',s)}}).catch(()=>{});}
+ if(DAILY_GRIDS.includes(p)){const m=J.get('seenDay',{});m[p]=dayKey();J.set('seenDay',m);}
+}catch(e){}}
+async function fmDot(){try{const ix=await fmIndex();if(!ix||!ix.sets||!ix.sets.length)return;const sig=fmSig(ix),prev=J.get('fmSeenSig','');let un=false;if(!prev){const lt=fmLatestTs(ix);un=!lt||(Date.now()-lt<14*864e5)}else if(sig&&sig!==prev){un=true}if(cuUnread('fmcq'))un=true;setGridDot('fmcq',un)}catch(e){}}
+async function dlDot(){try{if(typeof dlAll!=='function')return;const all=await dlAll();if(!all||!all.length)return;const sig=all.length+'|'+(all[0].at||all[0].id||'');window._dlLatestSig=sig;const prev=J.get('seenDlSig','');if(sig!==prev)setGridDot('downloads',true)}catch(e){}}
+function tileDot(id){try{
+ if(id=='revision')return revOverview().due>0;
+ if(id=='quiz')return !J.get('quizDone',{})[dayKey()];
+ if(id=='mycourse')return myCourseUnread();
+ if(id=='mistakebook'){const s=mistakeSig();return !!s&&s!==J.get('seenMistakeSig','')}
+ if(id=='progress'){const s=progSig();return !!s&&s!==J.get('seenProgSig','')}
+ if(DAILY_GRIDS.includes(id))return (J.get('seenDay',{})[id]||'')!==dayKey();
+ if(id=='fmcq'){const c=(J.get('fmIndex',null)||{}).data;if(c&&c.sets&&c.sets.length){const sig=fmSig(c),prev=J.get('fmSeenSig','');if(prev&&sig&&sig!==prev)return true;if(!prev){const lt=fmLatestTs(c);if(!lt||Date.now()-lt<14*864e5)return true}}return cuUnread('fmcq')}
+ if(CUK[id])return cuUnread(id);
+}catch(e){}return false}
 const qKey=(id,x)=>id+'@'+tsMs(x.repliedAt);
 async function qDot(){try{const now=Date.now(),c=window.QDC;let un;
  if(c&&now-c.t<3e5)un=c.v;else{const q=await db.collection('queries').where('uid','==',auth.currentUser.uid).get(),seen=new Set(J.get('qSeen',[]));un=q.docs.some(d=>{const x=d.data();return String(x.reply||'').trim()&&!seen.has(qKey(d.id,x))});window.QDC={t:now,v:un}}
