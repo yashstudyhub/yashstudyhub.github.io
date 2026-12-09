@@ -3650,7 +3650,7 @@ async batches(){const bs=(await cl('batches',db.collection('batches'),3,['newBat
  return wrap(`<h2 class="pageTitle">Paid Batches</h2>`+(bs.length?[...bs.filter(b=>g.has(b.id)),...bs.filter(b=>!g.has(b.id))].map(row).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No batch found</p>'))},
 async batch(id){
  const d=await db.doc('batches/'+id).get();if(!d.exists)return wrap(back+empty);const b=d.data();let exp=null;
- if(b.price>0&&!isAdminUser()){const r=await bchk(id,ls.get('code_'+id)||'');
+ if(b.price>0){const r=await bchk(id,ls.get('code_'+id)||'');
   if(!r.granted)return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2>`+lockedView(b,id,r));
   exp=r.exp||null}
  const mo=b.mockOnly===true;
@@ -4767,7 +4767,7 @@ async function bchk(id,code){
   if(exp&&new Date()>=exp)return{expired:true,exp};
   return{granted:true,exp}
  }catch(e){if(e&&e.code=='permission-denied')return{expired:true};throw e}}
-async function bgranted(bs){const g=new Set();if(isAdminUser()){bs.forEach(b=>g.add(b.id));return g}
+async function bgranted(bs){const g=new Set();
  await Promise.all(bs.map(async b=>{try{const r=await bchk(b.id,ls.get('code_'+b.id)||'');if(r.granted)g.add(b.id)}catch(e){}}));return g}
 const fmD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function lockedView(b,id,r){
@@ -4851,7 +4851,7 @@ async function ppOpen(el){if(!el.open||el.dataset.done)return;el.dataset.done='1
   body.innerHTML=f.length?f.map(x=>`<a class="card cr bxr" href="javascript:void 0" onclick="ppFolder('${esc(id)}','${esc(x.id)}')"><span style="font-size:22px">📁</span><span style="flex:1"><b>${esc(x.name)}</b></span><span class="material-icons mu">chevron_right</span></a>`).join(''):'<p class="mu" style="margin:8px 6px">No folder in this batch yet</p>'}
  catch(e){body.innerHTML='<p class="err" style="margin:8px 6px">Couldn\'t load folders.</p>'}}
 async function ppFolder(bid,fid){
- try{if(!isAdminUser()){const r=await bchk(bid,ls.get('code_'+bid)||'');
+ try{if(true){const r=await bchk(bid,ls.get('code_'+bid)||'');
    if(!r.granted){toast(r.expired?'Your access to this batch has expired — renew it under Paid Batches. / एक्सेस खत्म हो गया — Paid Batches में रिन्यू करें।':'This batch is locked — unlock it first (under Paid Batches).');return}}
   location.hash='#/pf/'+fid}
  catch(e){toast("Couldn't verify your access. Check your internet connection and try again.")}}
