@@ -238,7 +238,7 @@ details.bx>summary .bico{width:36px;height:36px;border-radius:8px;font-size:18px
 .how{margin-top:20px;background:var(--card);border-radius:12px;padding:16px;text-align:left}
 .stp{display:flex;gap:10px;margin-top:12px;font-size:13px}.stp small{display:block;margin-top:2px;font-size:12px}
 .stp .n{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
-.ysh-upi-btn{width:100%;border:0;border-radius:13px;background:linear-gradient(135deg,#0b1987,#1d4ed8);color:#fff;padding:13px 14px;margin-top:12px;cursor:pointer;box-shadow:0 8px 18px rgba(29,78,216,.24);text-align:center;font:inherit}.ysh-upi-btn b{display:block;font-size:15px}.ysh-upi-btn small{display:block;font-size:11.5px;opacity:.92;margin-top:2px}.ysh-paid-btn{width:100%;border:1.5px solid #16a34a;border-radius:13px;background:rgba(22,163,74,.08);color:#15803d;padding:11px 14px;margin-top:9px;cursor:pointer;text-align:center;font:inherit;transition:all .15s ease}.ysh-paid-btn.ready{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.24)}.ysh-paid-btn b{display:block;font-size:14px}.ysh-paid-btn small{display:block;font-size:11px;opacity:.92;margin-top:1px}body.dark .ysh-paid-btn{color:#4ade80;border-color:#22c55e;background:rgba(34,197,94,.12)}body.dark .ysh-paid-btn.ready{color:#fff}.ysh-pend{background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:14px;padding:13px;margin-top:12px;text-align:center}.ysh-pend b{display:block;font-size:14px;color:#b45309;margin-bottom:4px}body.dark .ysh-pend b{color:#fbbf24}.ysh-pend p{font-size:12px;margin:0 0 10px;line-height:1.45}.ysh-bkp-btn{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:10px}.ysh-ord-pill{display:inline-block;background:rgba(29,78,216,.12);color:var(--ac);font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px;letter-spacing:.4px}
+.ysh-paid-btn{width:100%;border:1.5px solid #16a34a;border-radius:13px;background:rgba(22,163,74,.08);color:#15803d;padding:11px 14px;margin-top:9px;cursor:pointer;text-align:center;font:inherit;transition:all .15s ease}.ysh-paid-btn.ready{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.24)}.ysh-paid-btn b{display:block;font-size:14px}.ysh-paid-btn small{display:block;font-size:11px;opacity:.92;margin-top:1px}body.dark .ysh-paid-btn{color:#4ade80;border-color:#22c55e;background:rgba(34,197,94,.12)}body.dark .ysh-paid-btn.ready{color:#fff}.ysh-pend{background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:14px;padding:13px;margin-top:12px;text-align:center}.ysh-pend b{display:block;font-size:14px;color:#b45309;margin-bottom:4px}body.dark .ysh-pend b{color:#fbbf24}.ysh-pend p{font-size:12px;margin:0 0 10px;line-height:1.45}.ysh-bkp-btn{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:10px}.ysh-ord-pill{display:inline-block;background:rgba(29,78,216,.12);color:var(--ac);font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px;letter-spacing:.4px}
 .sbs{display:flex;gap:10px}.sbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;border-radius:10px;padding:10px 6px;font-size:12.5px;line-height:1.3}
 .sbtn.tg{background:#229ED9}.sbtn.gm{background:#EA4335}.sbtn .material-icons{font-size:18px}
 .who{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:10px;padding:12px 14px;margin-top:20px}
@@ -4788,13 +4788,12 @@ function lockedView(b,id,r){
  +(vm>0?`<p class="mu" style="margin:6px 0 0;font-size:13px">Validity / वैधता: ${monthsText(vm)}</p>`:'')
  +`<div class="upi" onclick="bUpi('${sid}')"><small class="mu">UPI ID · tap to copy / कॉपी करने के लिए टैप करें</small><div><b id="upiid">${esc(cfg.upiId)}</b> 📋</div></div>`
  +`<div id="lkacts"${isPend?' style="display:none"':''}>`
- +`<button class="ysh-upi-btn" type="button" onclick="bPayUpi('${sid}',${Number(price)||0})"><b>Pay ₹${esc(price)} via UPI App</b><small>UPI ऐप से ₹${esc(price)} भुगतान करें</small></button>`
- +`<button class="ysh-paid-btn" id="lkpaid" type="button" onclick="bPaySubmit('${sid}')"><b>I Have Paid · Submit for Verification</b><small>मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें</small></button>`
+ +`<button class="ysh-paid-btn ready" id="lkpaid" type="button" onclick="bPaySubmit('${sid}')" style="margin-top:12px"><b>I Have Paid · Submit for Verification</b><small>मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें</small></button>`
  +`</div>`
  +`<div class="ysh-pend" id="lkpend"${isPend?'':' style="display:none"'}><b>⏳ Verification Pending / सत्यापन लंबित है</b><p>Your ₹${esc(price)} payment confirmation has been sent to Admin.<br>Once verified, this batch will unlock automatically on your account.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="p" id="lkb" onclick="bCheck('${sid}')" style="margin:0;flex:1;min-width:140px">Check Status / स्टेटस देखें</button><button class="s" type="button" onclick="bPayReset('${sid}')" style="margin:0;font-size:12px">Pay again / दोबारा भुगतान करें</button></div></div>`
  +`<p class="lkm" id="lkm"></p>`
  +`<div class="how"><b style="color:var(--ac)">How to unlock / अनलॉक कैसे करें</b>`
- +stp(1,`Tap "Pay ₹${esc(price)} via UPI App" (or copy ${esc(cfg.upiId)} and pay ₹${esc(price)} in GPay / PhonePe / Paytm).`,`"Pay ₹${esc(price)} via UPI App" पर टैप करें (या ${esc(cfg.upiId)} कॉपी करके GPay / PhonePe / Paytm से ₹${esc(price)} भुगतान करें)।`)
+ +stp(1,`Tap the UPI ID above to copy (${esc(cfg.upiId)}) and pay ₹${esc(price)} in GPay / PhonePe / Paytm.`,`ऊपर UPI ID (${esc(cfg.upiId)}) पर टैप करके कॉपी करें और GPay / PhonePe / Paytm से ₹${esc(price)} का भुगतान करें।`)
  +stp(2,'Return here and tap "I Have Paid · Submit for Verification".','यहाँ वापस आकर "मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें" दबाएँ।')
  +stp(3,'Once Admin verifies, this batch unlocks automatically on your account (no screenshot or access code needed).','Admin के सत्यापन के बाद यह बैच आपके अकाउंट पर अपने आप अनलॉक हो जाएगा (स्क्रीनशॉट या एक्सेस कोड की ज़रूरत नहीं)।')
  +`</div>`
@@ -4811,12 +4810,6 @@ function bPayReset(id){
  ls.set(bKey('pend_',id),'');
  const acts=document.getElementById('lkacts'),pend=document.getElementById('lkpend'),msg=document.getElementById('lkm');
  if(pend)pend.style.display='none';if(acts)acts.style.display='block';if(msg)msg.textContent='';
-}
-function bPayUpi(id,amt){
- const pa=String(cfg.upiId||'').trim(),o=bOrd(id),a=Math.max(0,Number(amt)||0),url='upi://pay?pa='+encodeURIComponent(pa).replace(/%40/gi,'@')+'&pn='+encodeURIComponent('Yash Study Hub')+'&am='+encodeURIComponent(a)+'&cu=INR&tn='+encodeURIComponent(o);
- const pb=document.getElementById('lkpaid');if(pb)pb.classList.add('ready');
- toast('Opening UPI app... Complete payment and tap "I Have Paid". / UPI ऐप खुल रहा है...');
- try{window.location.href=url}catch(e){}
 }
 async function bPaySubmit(id){
  const btn=document.getElementById('lkpaid'),msg=document.getElementById('lkm');
