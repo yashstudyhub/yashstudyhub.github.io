@@ -4813,7 +4813,7 @@ function bPayReset(id){
  if(pend)pend.style.display='none';if(acts)acts.style.display='block';if(msg)msg.textContent='';
 }
 function bPayUpi(id,amt){
- const pa=String(cfg.upiId||'').trim(),o=bOrd(id),a=Math.max(0,Number(amt)||0),url='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent('Yash Study Hub')+'&am='+encodeURIComponent(a)+'&cu=INR&tn='+encodeURIComponent(o);
+ const pa=String(cfg.upiId||'').trim(),o=bOrd(id),a=Math.max(0,Number(amt)||0),url='upi://pay?pa='+encodeURIComponent(pa).replace(/%40/gi,'@')+'&pn='+encodeURIComponent('Yash Study Hub')+'&am='+encodeURIComponent(a)+'&cu=INR&tn='+encodeURIComponent(o);
  const pb=document.getElementById('lkpaid');if(pb)pb.classList.add('ready');
  toast('Opening UPI app... Complete payment and tap "I Have Paid". / UPI ऐप खुल रहा है...');
  try{window.location.href=url}catch(e){}
