@@ -3668,7 +3668,7 @@ async batch(id){
   +`<div class="btabs" role="tablist">${T.map(t=>`<div class="btab${t[0]==cur?' on':''}" role="tab" data-t="${t[0]}" onclick="btTab('${esc(id)}','${t[0]}')">${t[1]}</div>`).join('')}</div>`
   +T.map(t=>`<div class="btp" data-t="${t[0]}"${t[0]==cur?'':' hidden'}>${panel[t[0]]()}</div>`).join(''))},
 async mycourse(){
- const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).filter(b=>b.price>0).sort(ord),g=await bgranted(bs),got=bs.filter(b=>g.has(b.id));
+ const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).filter(b=>b.price>0).sort(ord),g=await bgranted(bs),got=bs.filter(b=>g.has(b.id));{const em=mcEm();if(em&&window._mcLatestSig!==undefined){J.set('mcSeenSig_'+em,window._mcLatestSig);setGridDot('mycourse',false);}}
  return wrap(`<h2 class="pageTitle">My Course / मेरा कोर्स</h2>`+(got.length?got.map(b=>`<a class="card cr" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b><br><small class="mu">${esc(bsub(b))}</small></span><span style="font-size:16px">✅</span></a>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No active course yet. Buy a batch from Paid Batches.<br>अभी कोई एक्टिव कोर्स नहीं है। Paid Batches से बैच खरीदें।</p>'))},
 async queries(){
  const now=Date.now(),when=x=>x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().getTime():now;
@@ -4287,7 +4287,7 @@ async function admGrant0(email,bid,months,manual){
  email=String(email).trim().toLowerCase();if(months===undefined||months===null)months=admDefault(bid);
  const id=email+'_'+bid,code=manual?'':String(100000+Math.floor(Math.random()*900000)),exp=months>0?addMonthsEnd(new Date(),months):null;
  try{await db.collection('batchAccess').doc(id).set({studentEmail:email,batchId:bid,status:'granted',accessCode:code,codeRequired:!manual,grantedAt:firebase.firestore.FieldValue.serverTimestamp(),grantedBy:'admin',validityMonths:months,expiresAt:exp?firebase.firestore.Timestamp.fromDate(exp):null});
-  await db.collection('accessRequests').doc(id).delete().catch(()=>{});return{code,exp}}
+  await db.collection('accessRequests').doc(id).delete().catch(()=>{});window.MCC=null;return{code,exp}}
  catch(e){alert('Could not grant access: '+e.message);return null}
 }
 async function admGrant(email,bid,months,manual,phone){
@@ -4306,7 +4306,7 @@ function admManual(){const email=document.getElementById('ge').value.trim().toLo
 function admDismiss(id){if(!confirm('Dismiss this payment request? / क्या इस पेमेंट रिक्वेस्ट को हटा दें?'))return;db.collection('accessRequests').doc(id).delete().then(route).catch(e=>alert(e.message))}
 async function admRevoke(id){try{const d=(await db.collection('batchAccess').doc(id).get()).data()||{},bn=(window.ADBN||{})[d.batchId]||'(deleted batch)';
  if(!confirm('Take access back?\n'+(d.studentEmail||id)+' will no longer be able to open "'+bn+'".'))return;
- await db.collection('batchAccess').doc(id).set({status:'revoked'},{merge:true});toast('Access taken back');route()}catch(e){alert('Could not take access back: '+e.message)}}
+ await db.collection('batchAccess').doc(id).set({status:'revoked',revokedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});ls.set('pend_'+id,'');ls.set('ord_'+id,'');window.MCC=null;toast('Access taken back');route()}catch(e){alert('Could not take access back: '+e.message)}}
 async function admChange(id){try{const d=(await db.collection('batchAccess').doc(id).get()).data();if(!d)return alert('No access record found for this student.');
  const e=d.expiresAt&&d.expiresAt.toDate?d.expiresAt.toDate():null,ex=e&&e<=new Date(),bn=(window.ADBN||{})[d.batchId]||'(deleted batch)',dm=(window.ADM||{})[d.batchId]||0,
  st=!e?'Now: lifetime access (no time limit).':(ex?'Now: expired on ':'Now: valid till ')+admFmtD(e)+'.';
@@ -4757,18 +4757,24 @@ const prow=(x,batch)=>`<a class="card cr bxr" href="#/${batch?'pdfb':'pdf'}/${en
 async function bchk(id,code){
  const em=String(auth.currentUser.email||'').trim().toLowerCase();
  try{const sn=await db.doc(`batchAccess/${em}_${id}`).get(),a=sn.exists?sn.data():null;
-  if(!a||a.status!='granted')return{};
-  /* Same login ID = same access on App and Web. The access code is only stored on the
-     device where it was typed (App: phone, Web: this browser), so a batch bought / unlocked
-     in the App has no code in the Web browser. This record is readable ONLY by the account
-     whose email is in the document id (Firestore rules: isMyAccessId), and it is 'granted'
-     by the admin, so the logged-in email is enough — no code needed on Web. */
-  const exp=a.expiresAt?a.expiresAt.toDate():null;
+  if(!a)return{};
+  if(a.status=='revoked'){
+   const pk=bKey('pend_',id),pv=ls.get(pk),pt=Number(pv)||0,rt=tsMs(a.revokedAt);
+   if(pv&&(!rt||pt<=rt)){ls.set(pk,'');ls.set(bKey('ord_',id),'');}
+   return{revoked:true};
+  }
+  if(a.status!='granted')return{};
+  /* Once granted (even if later expired), clear any old pending submission flag so
+     revoking/expiring never traps the student on "Verification Pending". */
+  ls.set(bKey('pend_',id),'');ls.set(bKey('ord_',id),'');
+  const exp=a.expiresAt?a.expiresAt.toDate():null,gt=tsMs(a.grantedAt)||1;
   if(exp&&new Date()>=exp)return{expired:true,exp};
-  return{granted:true,exp}
+  return{granted:true,exp,gt}
  }catch(e){if(e&&e.code=='permission-denied')return{expired:true};throw e}}
-async function bgranted(bs){const g=new Set();
- await Promise.all(bs.map(async b=>{try{const r=await bchk(b.id,ls.get('code_'+b.id)||'');if(r.granted)g.add(b.id)}catch(e){}}));return g}
+async function bgranted(bs){const g=new Set(),act=[];
+ await Promise.all(bs.map(async b=>{try{const r=await bchk(b.id,ls.get('code_'+b.id)||'');if(r.granted){g.add(b.id);if(b.price>0)act.push(b.id+'@'+(r.gt||1))}}catch(e){}}));
+ const em=mcEm();if(em&&bs.some(b=>b.price>0)){const sig=act.sort().join('|');window._mcLatestSig=sig;window.MCC={em,t:Date.now(),sig};J.set('mcCurSig_'+em,sig);}
+ return g}
 const fmD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 function lockedView(b,id,r){
  const u=auth.currentUser,price=b.price,vm=+b.validityMonths||0,sid=esc(id);
@@ -4820,7 +4826,7 @@ async function bPaySubmit(id){
   if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('ord_',id),'');route();return}
   const o=bOrd(id),d=await db.doc('batches/'+id).get(),n=((await db.doc('students/'+auth.currentUser.uid).get()).data()||{}).name||'',em=auth.currentUser.email.trim().toLowerCase();
   await Promise.race([db.collection('accessRequests').doc(em+'_'+id).set({studentName:String(n).trim().slice(0,100),studentEmail:em,studentPhone:o.slice(0,20),batchId:id,batchTitle:String((d.data()||{}).title||'').slice(0,200),status:'pending',requestedAt:firebase.firestore.FieldValue.serverTimestamp()}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000))]);
-  ls.set(bKey('pend_',id),'1');
+  ls.set(bKey('pend_',id),String(Date.now()));
   const acts=document.getElementById('lkacts'),pend=document.getElementById('lkpend');
   if(acts)acts.style.display='none';if(pend)pend.style.display='block';
   toast('Submitted! Admin will verify shortly. / सत्यापन के लिए भेज दिया गया!');
@@ -4947,7 +4953,7 @@ async function route(){
   clearTimeout(window._ldT);
   if(my!==window.RT)return;
   app.innerHTML=(p=='home'?'':topBar())+body;
-  if(p=='home'){initHome();qDot();fmDot();dlDot();dlHomeBadge()}
+  if(p=='home'){initHome();qDot();fmDot();dlDot();mcDot();dlHomeBadge()}
   if(p=='downloads')dlListDraw()
   if(p=='dlview'&&a)dlOpenView(a)
   if((p=='pdf'||p=='pdfb')&&window.CUR_PDF)dlMarkBtn()
@@ -5019,7 +5025,19 @@ const DAILY_GRIDS=['formulas','tools','smartstudy','studytools'];
 function cuUnread(key){const ts=MK[CUK[key]]||0;if(!ts)return false;const s=SEEN.get(key);if(s==null){if(Date.now()-ts<7*864e5)return true;SEEN.set(key,ts);return false}return ts>s}
 function cuSeen(key){const ts=MK[CUK[key]]||0;SEEN.set(key,ts||Date.now())}
 function myCourseTs(){return Math.max(MK.newBatchesAt||0,MK.newVideosAt||0,MK.newPdfsAt||0,MK.newMocksAt||0)}
-function myCourseUnread(){const ts=myCourseTs();if(!ts)return false;const s=SEEN.get('mycourse');if(s==null){if(Date.now()-ts<7*864e5)return true;SEEN.set('mycourse',ts);return false}return ts>s}
+function mcEm(){return String((auth.currentUser&&auth.currentUser.email)||'').trim().toLowerCase()}
+function mcGrantUnread(){const em=mcEm();if(!em)return false;const cur=J.get('mcCurSig_'+em,''),seen=J.get('mcSeenSig_'+em,'');if(!cur)return false;const sSet=new Set(seen?seen.split('|'):[]);return cur.split('|').some(t=>t&&!sSet.has(t))}
+function myCourseUnread(){if(mcGrantUnread())return true;const ts=myCourseTs();if(!ts)return false;const s=SEEN.get('mycourse');if(s==null){if(Date.now()-ts<7*864e5)return true;SEEN.set('mycourse',ts);return false}return ts>s}
+async function mcDot(markSeen){try{const em=mcEm();if(!em)return;const now=Date.now(),c=window.MCC;let sig;
+ if(!markSeen&&c&&c.em===em&&now-c.t<3e4){sig=c.sig}else{
+  const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).filter(b=>b.price>0);
+  const act=[];await Promise.all(bs.map(async b=>{try{const r=await bchk(b.id,'');if(r.granted)act.push(b.id+'@'+(r.gt||1))}catch(e){}}));
+  sig=act.sort().join('|');window.MCC={em,t:now,sig};
+ }
+ window._mcLatestSig=sig;J.set('mcCurSig_'+em,sig);
+ if(markSeen){J.set('mcSeenSig_'+em,sig);setGridDot('mycourse',false);return}
+ setGridDot('mycourse',myCourseUnread());
+}catch(e){}}
 function mistakeSig(){const m=J.get('mistakes',[]);if(!m.length)return '';const last=m[0]||{};return m.length+'|'+(last.at||last.text||'')}
 function progSig(){const xp=J.get('xp',0),st=J.get('streak',0),qd=Object.keys(J.get('quizDone',{})).length,sl=(J.get('studyLog',[])||[]).length;return (xp||st||qd||sl)?`${xp}|${st}|${qd}|${sl}`:''}
 function fmSig(ix){const sets=(ix&&ix.sets)||[];if(!sets.length)return '';return sets.map(s=>s.id).sort().join('|')}
@@ -5029,7 +5047,7 @@ function setGridDot(id,on){try{const e=document.getElementById('tl_'+id);if(!e)r
 function gridMarkSeen(p){try{
  if(p=='mocks'||p=='pdfs'||p=='batches')cuSeen(p);
  if(p=='fmcq'||p=='fmx'||p=='fms')fmSeen();
- if(p=='mycourse'||p=='batch'){const ts=myCourseTs();if(ts)SEEN.set('mycourse',ts);}
+ if(p=='mycourse'){const ts=myCourseTs();if(ts)SEEN.set('mycourse',ts);const em=mcEm();if(em){if(window._mcLatestSig!==undefined){J.set('mcSeenSig_'+em,window._mcLatestSig);J.set('mcCurSig_'+em,window._mcLatestSig)}else mcDot(true);}}
  if(p=='mistakebook'){const s=mistakeSig();if(s)J.set('seenMistakeSig',s);}
  if(p=='progress'){const s=progSig();if(s)J.set('seenProgSig',s);}
  if(p=='downloads'){if(window._dlLatestSig)J.set('seenDlSig',window._dlLatestSig);else if(typeof dlAll==='function')dlAll().then(a=>{if(a&&a.length){const s=a.length+'|'+(a[0].at||a[0].id||'');window._dlLatestSig=s;J.set('seenDlSig',s)}}).catch(()=>{});}
