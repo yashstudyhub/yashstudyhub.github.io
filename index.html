@@ -239,6 +239,7 @@ details.bx>summary .bico{width:36px;height:36px;border-radius:8px;font-size:18px
 .stp{display:flex;gap:10px;margin-top:12px;font-size:13px}.stp small{display:block;margin-top:2px;font-size:12px}
 .stp .n{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
 .ysh-paid-btn{width:100%;border:1.5px solid #16a34a;border-radius:13px;background:rgba(22,163,74,.08);color:#15803d;padding:11px 14px;margin-top:9px;cursor:pointer;text-align:center;font:inherit;transition:all .15s ease}.ysh-paid-btn.ready{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.24)}.ysh-paid-btn b{display:block;font-size:14px}.ysh-paid-btn small{display:block;font-size:11px;opacity:.92;margin-top:1px}body.dark .ysh-paid-btn{color:#4ade80;border-color:#22c55e;background:rgba(34,197,94,.12)}body.dark .ysh-paid-btn.ready{color:#fff}.ysh-pend{background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:14px;padding:13px;margin-top:12px;text-align:center}.ysh-pend b{display:block;font-size:14px;color:#b45309;margin-bottom:4px}body.dark .ysh-pend b{color:#fbbf24}.ysh-pend p{font-size:12px;margin:0 0 10px;line-height:1.45}.ysh-bkp-btn{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:10px}.ysh-ord-pill{display:inline-block;background:rgba(29,78,216,.12);color:var(--ac);font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px;letter-spacing:.4px}
+.ysh-utr-box{margin-top:12px;background:rgba(29,78,216,.06);border:1.5px solid var(--ac);border-radius:14px;padding:13px 12px;text-align:center}body.dark .ysh-utr-box{background:rgba(96,165,250,.1)}.ysh-utr-lbl{display:block;font-size:13.5px;font-weight:800;color:var(--ac);line-height:1.35}.ysh-utr-hi{display:block;font-size:11.8px;color:var(--mu);margin-top:2px}.ysh-utr-in{width:170px!important;margin:10px auto 6px!important;text-align:center!important;font-size:22px!important;font-weight:800!important;letter-spacing:7px;padding:10px 12px!important;border:2px solid var(--ac)!important;border-radius:11px!important;background:var(--bg)!important;color:var(--tx)!important}.ysh-utr-hint{font-size:11.3px;color:var(--mu);line-height:1.4;margin:4px 0 0}
 .sbs{display:flex;gap:10px}.sbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;border-radius:10px;padding:10px 6px;font-size:12.5px;line-height:1.3}
 .sbtn.tg{background:#229ED9}.sbtn.gm{background:#EA4335}.sbtn .material-icons{font-size:18px}
 .who{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:10px;padding:12px 14px;margin-top:20px}
@@ -4214,7 +4215,7 @@ async function adminGrantsPage(){
  reqs.sort((a,b)=>(b.requestedAt?.seconds||0)-(a.requestedAt?.seconds||0));grants.sort((a,b)=>String(a.studentEmail).toLowerCase().localeCompare(String(b.studentEmail).toLowerCase()));
  const fmt=d=>d?d.toDate().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
  const dm=id=>ADM[id]>0?admMo(ADM[id]).toLowerCase():'lifetime';
- const rq=reqs.length?reqs.map(r=>{const ph=String(r.studentPhone||''),isOrd=/^YSH-\d{4,}$/i.test(ph);return `<div class="card row" style="justify-content:space-between;margin:0 0 8px"><span style="min-width:0;flex:1;overflow-wrap:anywhere"><b style="font-size:14px">${esc(r.studentName?r.studentName+' ('+r.studentEmail+')':r.studentEmail)}</b><br><small class="mu">${esc(r.batchTitle||bt(r.batchId))} • ${isOrd?`<span class="ysh-ord-pill">🧾 ${esc(ph)}</span>`:(ph?'📱 '+esc(ph):'(no phone/order code)')}</small></span><button class="s" title="Grant access" onclick="admGrant('${esc(r.studentEmail)}','${esc(r.batchId)}',null,${isOrd?'true':'false'},'${isOrd?'':esc(ph)}')">✅</button><button class="s" title="Dismiss (payment not received)" onclick="admDismiss('${esc(r.id)}')">❌</button></div>`}).join(''):'<p class="mu">No pending requests</p>';
+ const rq=reqs.length?reqs.map(r=>{const ph=String(r.studentPhone||''),isUtr=/^UTR-\d{4}$/i.test(ph),isOrd=/^YSH-\d{4,}$/i.test(ph),isAuto=isUtr||isOrd,badge=isUtr?`<span class="ysh-ord-pill">🧾 UTR: ...${esc(ph.slice(4))}</span>`:(isOrd?`<span class="ysh-ord-pill">🧾 ${esc(ph)}</span>`:(ph?'📱 '+esc(ph):'(no UTR/phone)'));return `<div class="card row" style="justify-content:space-between;margin:0 0 8px"><span style="min-width:0;flex:1;overflow-wrap:anywhere"><b style="font-size:14px">${esc(r.studentName?r.studentName+' ('+r.studentEmail+')':r.studentEmail)}</b><br><small class="mu">${esc(r.batchTitle||bt(r.batchId))} • ${badge}</small></span><button class="s" title="Grant access" onclick="admGrant('${esc(r.studentEmail)}','${esc(r.batchId)}',null,${isAuto?'true':'false'},'${isAuto?'':esc(ph)}')">✅</button><button class="s" title="Dismiss (payment not received)" onclick="admDismiss('${esc(r.id)}')">❌</button></div>`}).join(''):'<p class="mu">No pending requests</p>';
  const gr=grants.length?grants.map(x=>{const e=x.expiresAt,ex=e&&e.toDate()<=new Date();return `<div class="card row" style="justify-content:space-between;margin:0 0 8px"><span style="min-width:0;flex:1;overflow-wrap:anywhere"><b style="font-size:14px">${esc(x.studentEmail)}</b><br><small class="mu">${esc(bt(x.batchId))}<br>${e?(ex?'Expired on ':'Valid till ')+esc(fmt(e)):'Lifetime'}${x.codeRequired===false?'<br>Manual grant • no code needed':''}</small></span><button class="s" title="Change validity / renew" onclick="admChange('${esc(x.id)}')">📅</button><button class="s" title="Take access back" style="color:var(--bad)" onclick="admRevoke('${esc(x.id)}')">🚫</button></div>`}).join(''):'<p class="mu">Nobody has access yet.</p>';
  const hr='<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">';
  return wrap(`<div class="adh" style="margin-top:6px">Pending requests</div><p class="mu" style="font-size:12px">The student entered their email in the app but doesn’t have access yet — grant it here in one tap.</p>${rq}${hr}
@@ -4303,10 +4304,19 @@ function admDone(){admClose();route()}
 function admManual(){const email=document.getElementById('ge').value.trim().toLowerCase(),bid=document.getElementById('gb').value,mv=document.getElementById('gm').value;
  if(!email.includes('@')){alert('Enter a valid email / सही ईमेल दर्ज करें');return}
  admGrant(email,bid,mv===''?admDefault(bid):Math.max(0,Math.floor(+mv)),true,(document.getElementById('gp')||{}).value||'')}
-function admDismiss(id){if(!confirm('Dismiss this payment request? / क्या इस पेमेंट रिक्वेस्ट को हटा दें?'))return;db.collection('accessRequests').doc(id).delete().then(route).catch(e=>alert(e.message))}
+async function admDismiss(id){
+ if(!confirm('Dismiss this payment request? / क्या इस पेमेंट रिक्वेस्ट को हटा दें?'))return;
+ try{
+  await db.collection('accessRequests').doc(id).delete();
+  const cur=(await db.collection('batchAccess').doc(id).get()).data();
+  if(!cur||cur.status!='granted')await db.collection('batchAccess').doc(id).set({status:'dismissed',dismissedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+  ls.set('pend_'+id,'');ls.set('utr_'+id,'');ls.set('ord_'+id,'');window.MCC=null;
+  toast('Request dismissed');route();
+ }catch(e){alert(e.message)}
+}
 async function admRevoke(id){try{const d=(await db.collection('batchAccess').doc(id).get()).data()||{},bn=(window.ADBN||{})[d.batchId]||'(deleted batch)';
  if(!confirm('Take access back?\n'+(d.studentEmail||id)+' will no longer be able to open "'+bn+'".'))return;
- await db.collection('batchAccess').doc(id).set({status:'revoked',revokedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});ls.set('pend_'+id,'');ls.set('ord_'+id,'');window.MCC=null;toast('Access taken back');route()}catch(e){alert('Could not take access back: '+e.message)}}
+ await db.collection('batchAccess').doc(id).set({status:'revoked',revokedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});ls.set('pend_'+id,'');ls.set('utr_'+id,'');ls.set('ord_'+id,'');window.MCC=null;toast('Access taken back');route()}catch(e){alert('Could not take access back: '+e.message)}}
 async function admChange(id){try{const d=(await db.collection('batchAccess').doc(id).get()).data();if(!d)return alert('No access record found for this student.');
  const e=d.expiresAt&&d.expiresAt.toDate?d.expiresAt.toDate():null,ex=e&&e<=new Date(),bn=(window.ADBN||{})[d.batchId]||'(deleted batch)',dm=(window.ADM||{})[d.batchId]||0,
  st=!e?'Now: lifetime access (no time limit).':(ex?'Now: expired on ':'Now: valid till ')+admFmtD(e)+'.';
@@ -4758,15 +4768,15 @@ async function bchk(id,code){
  const em=String(auth.currentUser.email||'').trim().toLowerCase();
  try{const sn=await db.doc(`batchAccess/${em}_${id}`).get(),a=sn.exists?sn.data():null;
   if(!a)return{};
-  if(a.status=='revoked'){
-   const pk=bKey('pend_',id),pv=ls.get(pk),pt=Number(pv)||0,rt=tsMs(a.revokedAt);
-   if(pv&&(!rt||pt<=rt)){ls.set(pk,'');ls.set(bKey('ord_',id),'');}
+  if(a.status=='revoked'||a.status=='dismissed'){
+   const pk=bKey('pend_',id),pv=ls.get(pk),pt=Number(pv)||0,rt=Math.max(tsMs(a.revokedAt),tsMs(a.dismissedAt));
+   if(pv&&(!rt||pt<=rt)){ls.set(pk,'');ls.set(bKey('utr_',id),'');ls.set(bKey('ord_',id),'');}
    return{revoked:true};
   }
   if(a.status!='granted')return{};
   /* Once granted (even if later expired), clear any old pending submission flag so
      revoking/expiring never traps the student on "Verification Pending". */
-  ls.set(bKey('pend_',id),'');ls.set(bKey('ord_',id),'');
+  ls.set(bKey('pend_',id),'');ls.set(bKey('utr_',id),'');ls.set(bKey('ord_',id),'');
   const exp=a.expiresAt?a.expiresAt.toDate():null,gt=tsMs(a.grantedAt)||1;
   if(exp&&new Date()>=exp)return{expired:true,exp};
   return{granted:true,exp,gt}
@@ -4781,21 +4791,27 @@ function lockedView(b,id,r){
  const stp=(n,en,hi)=>`<div class="stp"><span class="n">${n}</span><div><div>${en}</div><small class="mu">${hi}</small></div></div>`;
  const exTxt=r&&r.expired?(r.exp?`⏰ Your access ended on ${fmD(r.exp)}. Renew below to unlock again. / आपका एक्सेस ${fmD(r.exp)} को खत्म हो गया। दोबारा अनलॉक करने के लिए नीचे रिन्यू करें।`:'⏰ Your access to this batch has ended. Renew below to unlock again. / इस बैच का आपका एक्सेस खत्म हो गया। दोबारा अनलॉक करने के लिए नीचे रिन्यू करें।'):'';
  setTimeout(()=>{db.doc('students/'+u.uid).get().then(x=>{const n=(x.data()||{}).name;const e=document.getElementById('lkn');if(e&&n)e.textContent=n}).catch(()=>{})},0);
- const ord=bOrd(id),isPend=!!ls.get(bKey('pend_',id))&&!(r&&r.expired);
+ const isPend=!!ls.get(bKey('pend_',id))&&!(r&&r.expired),savedUtr=ls.get(bKey('utr_',id))||'';
  return `<div class="lk"><div style="font-size:40px">🔒</div><b style="font-size:16px">This batch is locked</b><div class="mu" style="font-size:13px">यह बैच लॉक है</div>`
  +(exTxt?`<div class="lkx">${exTxt}</div>`:'')
  +`<p class="lkp">Amount to pay / भुगतान की राशि: ₹${esc(price)}</p>`
  +(vm>0?`<p class="mu" style="margin:6px 0 0;font-size:13px">Validity / वैधता: ${monthsText(vm)}</p>`:'')
  +`<div class="upi" onclick="bUpi('${sid}')"><small class="mu">UPI ID · tap to copy / कॉपी करने के लिए टैप करें</small><div><b id="upiid">${esc(cfg.upiId)}</b> 📋</div></div>`
  +`<div id="lkacts"${isPend?' style="display:none"':''}>`
- +`<button class="ysh-paid-btn ready" id="lkpaid" type="button" onclick="bPaySubmit('${sid}')" style="margin-top:12px"><b>I Have Paid · Submit for Verification</b><small>मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें</small></button>`
+ +`<div class="ysh-utr-box">`
+ +`<label class="ysh-utr-lbl" for="lkutr">Enter Last 4 Digits of UPI Ref / UTR Number</label>`
+ +`<span class="ysh-utr-hi">भुगतान के बाद UPI Ref / UTR नंबर के आखिरी 4 अंक डालें</span>`
+ +`<input class="ysh-utr-in" id="lkutr" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="8421" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">`
+ +`<p class="ysh-utr-hint">After paying ₹${esc(price)}, open your payment receipt (GPay / PhonePe / Paytm / BHIM) and enter <b>only the last 4 digits</b> of the 12-digit UPI Ref / UTR number.<br>₹${esc(price)} भुगतान के बाद पेमेंट रसीद पर दिखने वाले 12 अंकों के UPI Ref / UTR नंबर के <b>केवल आखिरी 4 अंक</b> भरें।</p>`
  +`</div>`
- +`<div class="ysh-pend" id="lkpend"${isPend?'':' style="display:none"'}><b>⏳ Verification Pending / सत्यापन लंबित है</b><p>Your ₹${esc(price)} payment confirmation has been sent to Admin.<br>Once verified, this batch will unlock automatically on your account.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="p" id="lkb" onclick="bCheck('${sid}')" style="margin:0;flex:1;min-width:140px">Check Status / स्टेटस देखें</button><button class="s" type="button" onclick="bPayReset('${sid}')" style="margin:0;font-size:12px">Pay again / दोबारा भुगतान करें</button></div></div>`
+ +`<button class="ysh-paid-btn ready" id="lkpaid" type="button" onclick="bPaySubmit('${sid}')" style="margin-top:10px"><b>I Have Paid · Submit for Verification</b><small>मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें</small></button>`
+ +`</div>`
+ +`<div class="ysh-pend" id="lkpend"${isPend?'':' style="display:none"'}><b>⏳ Verification Pending / सत्यापन लंबित है</b><p>Your ₹${esc(price)} payment confirmation${savedUtr?` (<b>UTR: ...${esc(savedUtr)}</b>)`:''} has been sent to Admin.<br>Once verified, this batch will unlock automatically on your account.</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="p" id="lkb" onclick="bCheck('${sid}')" style="margin:0;flex:1;min-width:140px">Check Status / स्टेटस देखें</button><button class="s" type="button" onclick="bPayReset('${sid}')" style="margin:0;font-size:12px">Pay again / दोबारा भुगतान करें</button></div></div>`
  +`<p class="lkm" id="lkm"></p>`
  +`<div class="how"><b style="color:var(--ac)">How to unlock / अनलॉक कैसे करें</b>`
- +stp(1,`Tap the UPI ID above to copy (${esc(cfg.upiId)}) and pay ₹${esc(price)} in GPay / PhonePe / Paytm.`,`ऊपर UPI ID (${esc(cfg.upiId)}) पर टैप करके कॉपी करें और GPay / PhonePe / Paytm से ₹${esc(price)} का भुगतान करें।`)
- +stp(2,'Return here and tap "I Have Paid · Submit for Verification".','यहाँ वापस आकर "मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें" दबाएँ।')
- +stp(3,'Once Admin verifies, this batch unlocks automatically on your account (no screenshot or access code needed).','Admin के सत्यापन के बाद यह बैच आपके अकाउंट पर अपने आप अनलॉक हो जाएगा (स्क्रीनशॉट या एक्सेस कोड की ज़रूरत नहीं)।')
+ +stp(1,`Tap the UPI ID above to copy (${esc(cfg.upiId)}) and pay ₹${esc(price)} in GPay / PhonePe / Paytm / BHIM.`,`ऊपर UPI ID (${esc(cfg.upiId)}) पर टैप करके कॉपी करें और GPay / PhonePe / Paytm / BHIM से ₹${esc(price)} का भुगतान करें।`)
+ +stp(2,'Enter ONLY the last 4 digits of your UPI Ref / UTR number in the highlighted box above and tap "I Have Paid · Submit for Verification".','ऊपर हाइलाइट किए बॉक्स में अपने UPI Ref / UTR नंबर के केवल आखिरी 4 अंक डालें और "मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें" दबाएँ।')
+ +stp(3,'Once Admin matches your 4-digit UTR and approves, this batch unlocks automatically on your account (no screenshot or access code needed).','Admin द्वारा आपके 4 अंकों का UTR मिलाते ही यह बैच आपके अकाउंट पर अपने आप अनलॉक हो जाएगा (स्क्रीनशॉट या एक्सेस कोड की ज़रूरत नहीं)।')
  +`</div>`
  +`<div class="who"><span class="material-icons" style="color:var(--ac)">person</span><div><b id="lkn" style="font-size:13px">Student</b><br><small class="mu">${esc(u.email)}</small></div></div>`
  +`<p class="mu" style="font-size:11px;margin:6px 0 8px">Pay with this email — access unlocks on this account automatically. / इसी ईमेल से भुगतान करें — एक्सेस अपने आप इस अकाउंट पर अनलॉक हो जाएगा।</p>`
@@ -4805,38 +4821,43 @@ function lockedView(b,id,r){
  +`<p class="mu" style="font-size:11px;margin:8px 0 0">No Telegram? Email it to / Telegram नहीं है तो ईमेल करें:<br>${esc(cfg.paymentEmail)}</p>`
  +`</div></div>`}
 function bKey(p,id){const em=String((auth.currentUser&&auth.currentUser.email)||'').trim().toLowerCase();return p+(em?em+'_':'')+id}
-function bOrd(id){const k=bKey('ord_',id);let o=ls.get(k);if(!/^YSH-\d{4}$/.test(o||'')){o='YSH-'+Math.floor(1000+Math.random()*9000);ls.set(k,o)}return o}
 function bPayReset(id){
- ls.set(bKey('pend_',id),'');
- const acts=document.getElementById('lkacts'),pend=document.getElementById('lkpend'),msg=document.getElementById('lkm');
- if(pend)pend.style.display='none';if(acts)acts.style.display='block';if(msg)msg.textContent='';
+ ls.set(bKey('pend_',id),'');ls.set(bKey('utr_',id),'');
+ const acts=document.getElementById('lkacts'),pend=document.getElementById('lkpend'),msg=document.getElementById('lkm'),inp=document.getElementById('lkutr');
+ if(pend)pend.style.display='none';if(acts)acts.style.display='block';if(msg)msg.textContent='';if(inp){inp.value='';inp.focus()}
 }
 async function bPaySubmit(id){
- const btn=document.getElementById('lkpaid'),msg=document.getElementById('lkm');
+ const btn=document.getElementById('lkpaid'),msg=document.getElementById('lkm'),inp=document.getElementById('lkutr');
+ const utr=String((inp&&inp.value)||'').replace(/\D/g,'');
+ if(!/^\d{4}$/.test(utr)){
+  if(msg)msg.textContent='Please enter the last 4 digits of your UPI Ref / UTR number. / कृपया अपने UPI Ref / UTR नंबर के आखिरी 4 अंक डालें।';
+  if(inp)inp.focus();
+  return;
+ }
  if(btn&&btn.disabled)return;if(btn)btn.disabled=true;if(msg)msg.textContent='';
  try{
   const r=await bchk(id,'');
-  if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('ord_',id),'');route();return}
-  const o=bOrd(id),d=await db.doc('batches/'+id).get(),n=((await db.doc('students/'+auth.currentUser.uid).get()).data()||{}).name||'',em=auth.currentUser.email.trim().toLowerCase();
-  await Promise.race([db.collection('accessRequests').doc(em+'_'+id).set({studentName:String(n).trim().slice(0,100),studentEmail:em,studentPhone:o.slice(0,20),batchId:id,batchTitle:String((d.data()||{}).title||'').slice(0,200),status:'pending',requestedAt:firebase.firestore.FieldValue.serverTimestamp()}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000))]);
-  ls.set(bKey('pend_',id),String(Date.now()));
-  const acts=document.getElementById('lkacts'),pend=document.getElementById('lkpend');
-  if(acts)acts.style.display='none';if(pend)pend.style.display='block';
+  if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('utr_',id),'');route();return}
+  const d=await db.doc('batches/'+id).get(),n=((await db.doc('students/'+auth.currentUser.uid).get()).data()||{}).name||'',em=auth.currentUser.email.trim().toLowerCase();
+  await Promise.race([db.collection('accessRequests').doc(em+'_'+id).set({studentName:String(n).trim().slice(0,100),studentEmail:em,studentPhone:('UTR-'+utr).slice(0,20),batchId:id,batchTitle:String((d.data()||{}).title||'').slice(0,200),status:'pending',requestedAt:firebase.firestore.FieldValue.serverTimestamp()}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000))]);
+  ls.set(bKey('pend_',id),String(Date.now()));ls.set(bKey('utr_',id),utr);
   toast('Submitted! Admin will verify shortly. / सत्यापन के लिए भेज दिया गया!');
+  route();
  }catch(e){
   if(msg)msg.textContent=e.message=='timeout'?'Request saved — it will be sent as soon as you are back online. / रिक्वेस्ट सेव हो गई।':'Could not submit: '+e.message;
  }finally{if(btn)btn.disabled=false}
 }
 function bUpi(){const t=String(cfg.upiId||'').trim();const done=()=>toast('UPI ID copied! Paste it in your payment app and pay. / UPI ID कॉपी हो गई!');
  try{navigator.clipboard.writeText(t).then(done,()=>{window.prompt('Copy UPI ID',t)})}catch(e){window.prompt('Copy UPI ID',t)}}
-function bMail(id){db.doc('batches/'+id).get().then(d=>{const b=d.data()||{},nm=(document.getElementById('lkn')||{}).textContent||'-',o=bOrd(id);
- const sub='Payment screenshot - '+b.title+' ('+o+')',body='Hello Admin,\n\nI have paid for this batch. My payment screenshot is attached.\n\nBatch: '+b.title+'\nAmount: ₹'+b.price+'\nName: '+(nm=='Student'?'-':nm)+'\nEmail (web account): '+auth.currentUser.email+'\nRef: '+o+'\n\nPlease verify and unlock my batch. Thank you.';
+function bMail(id){db.doc('batches/'+id).get().then(d=>{const b=d.data()||{},nm=(document.getElementById('lkn')||{}).textContent||'-',utr=String(((document.getElementById('lkutr')||{}).value)||ls.get(bKey('utr_',id))||'').trim();
+ const sub='Payment screenshot - '+b.title,body='Hello Admin,\n\nI have paid for this batch. My payment screenshot is attached.\n\nBatch: '+b.title+'\nAmount: ₹'+b.price+'\nName: '+(nm=='Student'?'-':nm)+'\nEmail (web account): '+auth.currentUser.email+'\nLast 4 digits of UTR: '+(utr||'-')+'\n\nPlease verify and unlock my batch. Thank you.';
  location.href='mailto:'+cfg.paymentEmail+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)});return false}
 async function bCheck(id){
  const btn=document.getElementById('lkb'),msg=document.getElementById('lkm');
  if(btn&&btn.disabled)return;if(btn)btn.disabled=true;if(msg)msg.textContent='';
  try{const r=await bchk(id,'');
-  if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('ord_',id),'');route();return}
+  if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('utr_',id),'');route();return}
+  if(r.revoked){bPayReset(id);msg.textContent='Your previous request was not verified or access was revoked. Please verify your payment and submit again. / पिछली रिक्वेस्ट सत्यापित नहीं हुई या एक्सेस वापस ले लिया गया। कृपया भुगतान जाँचकर दोबारा भेजें।';return}
   if(r.expired){bPayReset(id);msg.textContent='Your access has expired. Please pay again above to renew. / आपका एक्सेस खत्म हो गया। रिन्यू करने के लिए ऊपर दोबारा भुगतान करें।';return}
   msg.textContent='Verification is still pending. Once Admin approves, it will unlock automatically. / सत्यापन अभी लंबित है — Admin के स्वीकृत करते ही बैच अपने आप खुल जाएगा।';
  }catch(e){if(msg)msg.textContent='Something went wrong. Please check your internet connection and try again.'}
