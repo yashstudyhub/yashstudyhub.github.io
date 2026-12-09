@@ -239,7 +239,7 @@ details.bx>summary .bico{width:36px;height:36px;border-radius:8px;font-size:18px
 .stp{display:flex;gap:10px;margin-top:12px;font-size:13px}.stp small{display:block;margin-top:2px;font-size:12px}
 .stp .n{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
 .ysh-paid-btn{width:100%;border:1.5px solid #16a34a;border-radius:13px;background:rgba(22,163,74,.08);color:#15803d;padding:11px 14px;margin-top:9px;cursor:pointer;text-align:center;font:inherit;transition:all .15s ease}.ysh-paid-btn.ready{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;box-shadow:0 8px 18px rgba(22,163,74,.24)}.ysh-paid-btn b{display:block;font-size:14px}.ysh-paid-btn small{display:block;font-size:11px;opacity:.92;margin-top:1px}body.dark .ysh-paid-btn{color:#4ade80;border-color:#22c55e;background:rgba(34,197,94,.12)}body.dark .ysh-paid-btn.ready{color:#fff}.ysh-pend{background:rgba(245,158,11,.1);border:1.5px solid #f59e0b;border-radius:14px;padding:13px;margin-top:12px;text-align:center}.ysh-pend b{display:block;font-size:14px;color:#b45309;margin-bottom:4px}body.dark .ysh-pend b{color:#fbbf24}.ysh-pend p{font-size:12px;margin:0 0 10px;line-height:1.45}.ysh-bkp-btn{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-top:10px}.ysh-ord-pill{display:inline-block;background:rgba(29,78,216,.12);color:var(--ac);font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px;letter-spacing:.4px}
-.ysh-utr-box{margin-top:12px;background:rgba(29,78,216,.06);border:1.5px solid var(--ac);border-radius:14px;padding:13px 12px;text-align:center}body.dark .ysh-utr-box{background:rgba(96,165,250,.1)}.ysh-utr-lbl{display:block;font-size:13.5px;font-weight:800;color:var(--ac);line-height:1.35}.ysh-utr-hi{display:block;font-size:11.8px;color:var(--mu);margin-top:2px}.ysh-utr-in{width:170px!important;margin:10px auto 6px!important;text-align:center!important;font-size:22px!important;font-weight:800!important;letter-spacing:7px;padding:10px 12px!important;border:2px solid var(--ac)!important;border-radius:11px!important;background:var(--bg)!important;color:var(--tx)!important}.ysh-utr-hint{font-size:11.3px;color:var(--mu);line-height:1.4;margin:4px 0 0}
+.ysh-utr-box{margin-top:12px;background:rgba(29,78,216,.06);border:1.5px solid var(--ac);border-radius:14px;padding:13px 12px;text-align:center}body.dark .ysh-utr-box{background:rgba(96,165,250,.1)}.ysh-utr-lbl{display:block;font-size:13.5px;font-weight:800;color:var(--ac);line-height:1.35}.ysh-utr-hi{display:block;font-size:11.8px;color:var(--mu);margin-top:2px}.ysh-utr-in{width:190px!important;margin:10px auto 6px!important;text-align:center!important;font-size:22px!important;font-weight:800!important;letter-spacing:7px;padding:10px 12px!important;border:2px solid var(--ac)!important;border-radius:11px!important;background:var(--bg)!important;color:var(--tx)!important}.ysh-utr-in::placeholder{font-size:13.5px;font-weight:500;letter-spacing:0;opacity:.55}.ysh-utr-hint{font-size:11.3px;color:var(--mu);line-height:1.4;margin:4px 0 0}
 .sbs{display:flex;gap:10px}.sbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;border-radius:10px;padding:10px 6px;font-size:12.5px;line-height:1.3}
 .sbtn.tg{background:#229ED9}.sbtn.gm{background:#EA4335}.sbtn .material-icons{font-size:18px}
 .who{display:flex;gap:10px;align-items:center;text-align:left;background:var(--card);border-radius:10px;padding:12px 14px;margin-top:20px}
@@ -4769,9 +4769,11 @@ async function bchk(id,code){
  try{const sn=await db.doc(`batchAccess/${em}_${id}`).get(),a=sn.exists?sn.data():null;
   if(!a)return{};
   if(a.status=='revoked'||a.status=='dismissed'){
-   const pk=bKey('pend_',id),pv=ls.get(pk),pt=Number(pv)||0,rt=Math.max(tsMs(a.revokedAt),tsMs(a.dismissedAt));
-   if(pv&&(!rt||pt<=rt)){ls.set(pk,'');ls.set(bKey('utr_',id),'');ls.set(bKey('ord_',id),'');}
-   return{revoked:true};
+   const pk=bKey('pend_',id),rk=bKey('revSeen_',id),pv=ls.get(pk),rt=Math.max(tsMs(a.revokedAt),tsMs(a.dismissedAt)),rs=String(rt||''),prevR=ls.get(rk)||'';
+   if(pv&&rs&&rs===prevR)return{rt};
+   if(rs)ls.set(rk,rs);
+   if(pv){ls.set(pk,'');ls.set(bKey('utr_',id),'');ls.set(bKey('ord_',id),'');}
+   return{revoked:true,rt};
   }
   if(a.status!='granted')return{};
   /* Once granted (even if later expired), clear any old pending submission flag so
@@ -4801,7 +4803,7 @@ function lockedView(b,id,r){
  +`<div class="ysh-utr-box">`
  +`<label class="ysh-utr-lbl" for="lkutr">Enter Last 4 Digits of UPI Ref / UTR Number</label>`
  +`<span class="ysh-utr-hi">भुगतान के बाद UPI Ref / UTR नंबर के आखिरी 4 अंक डालें</span>`
- +`<input class="ysh-utr-in" id="lkutr" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="8421" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">`
+ +`<input class="ysh-utr-in" id="lkutr" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Enter 4 digits" oninput="this.value=this.value.replace(/\D/g,'').slice(0,4)">`
  +`<p class="ysh-utr-hint">After paying ₹${esc(price)}, open your payment receipt (GPay / PhonePe / Paytm / BHIM) and enter <b>only the last 4 digits</b> of the 12-digit UPI Ref / UTR number.<br>₹${esc(price)} भुगतान के बाद पेमेंट रसीद पर दिखने वाले 12 अंकों के UPI Ref / UTR नंबर के <b>केवल आखिरी 4 अंक</b> भरें।</p>`
  +`</div>`
  +`<button class="ysh-paid-btn ready" id="lkpaid" type="button" onclick="bPaySubmit('${sid}')" style="margin-top:10px"><b>I Have Paid · Submit for Verification</b><small>मैंने भुगतान कर दिया है · सत्यापन के लिए भेजें</small></button>`
@@ -4840,7 +4842,7 @@ async function bPaySubmit(id){
   if(r.granted){ls.set(bKey('pend_',id),'');ls.set(bKey('utr_',id),'');route();return}
   const d=await db.doc('batches/'+id).get(),n=((await db.doc('students/'+auth.currentUser.uid).get()).data()||{}).name||'',em=auth.currentUser.email.trim().toLowerCase();
   await Promise.race([db.collection('accessRequests').doc(em+'_'+id).set({studentName:String(n).trim().slice(0,100),studentEmail:em,studentPhone:('UTR-'+utr).slice(0,20),batchId:id,batchTitle:String((d.data()||{}).title||'').slice(0,200),status:'pending',requestedAt:firebase.firestore.FieldValue.serverTimestamp()}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),12000))]);
-  ls.set(bKey('pend_',id),String(Date.now()));ls.set(bKey('utr_',id),utr);
+  if(r&&r.rt)ls.set(bKey('revSeen_',id),String(r.rt));ls.set(bKey('pend_',id),'1');ls.set(bKey('utr_',id),utr);
   toast('Submitted! Admin will verify shortly. / सत्यापन के लिए भेज दिया गया!');
   route();
  }catch(e){
