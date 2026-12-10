@@ -3610,13 +3610,13 @@ async syllabus(){const ex=sylExam();
  return wrap(back+`<h2 class="pageTitle">Syllabus Tracker</h2><div class="card"><b>${ex.emoji} ${esc(ex.en)}</b><div class="bar"><i id="sylBar" style="width:${pc}%"></i></div><span id="sylPct">${n} / ${t} topics · ${pc}%</span><div id="sylPace">${sylPaceHtml(ex,n,t)}</div><div class="row"><button class="s" onclick="J.set('sylExam','');route()">Change exam</button><button class="s" onclick="sylReset()">Reset this exam</button></div></div>`
  +ex.subjects.map(s=>{const sd=s.topics.filter(x=>done[x.id]).length;return `<details class="card" ${sd<s.topics.length?'':''}><summary><b>${s.emoji} ${esc(s.en)}</b> <span class="mu">${esc(s.hi)}</span> · <span id="ss_${esc(s.id)}">${sd}/${s.topics.length}</span></summary>`+s.topics.map(x=>`<label class="tp"><input type="checkbox" ${done[x.id]?'checked':''} onchange="sylTick('${x.id}',this.checked)"> ${esc(x.en)} <span class="mu">${esc(x.hi)}</span></label>`).join('')+`</details>`}).join('')
  +`<p class="mu">यह आम पैटर्न पर आधारित है। नए सिलेबस के लिए आधिकारिक अधिसूचना ज़रूर देखें।</p>`)},
-async fmcq(){const ix=await fmIndex();
+async fmcq(){const ix=await fmIndex();fmSeen(ix);
  if(!ix||!ix.exams?.length||!ix.sets?.length)return wrap(`<h2 class="pageTitle">Free MCQs</h2><p class="mu">Free MCQs are not ready yet. Please check again later.</p>`);
  return wrap(`<h2 class="pageTitle">Free MCQs</h2><div>`+ix.exams.map(e=>{const n=ix.sets.filter(s=>s.examId==e.id).length;return e.id=='english'?lrow('fms/english/english',e.emoji||'📖',e.name,'Banking PO / Clerk pattern · '+n+(n==1?' test':' tests')):lrow('fmx/'+e.id,e.emoji||'📝',e.name,n+(n==1?' test':' tests'))}).join('')+'</div>')},
-async fmx(eid){const ix=await fmIndex();const e=(ix?.exams||[]).find(x=>x.id==eid);if(!e)return wrap(back+empty);
+async fmx(eid){const ix=await fmIndex();fmSeen(ix);const e=(ix?.exams||[]).find(x=>x.id==eid);if(!e)return wrap(back+empty);
  const su=(ix.subjects||[]).filter(s=>eid=='english'?s.id=='english':s.id!='english');
  return wrap(back+`<h2 class="pageTitle">${esc(e.name)}</h2><div>`+su.map(s=>lrow('fms/'+eid+'/'+s.id,s.emoji||'📚',s.name,(n=>n+(n==1?' test':' tests'))(ix.sets.filter(x=>x.examId==eid&&x.subjectId==s.id).length))).join('')+'</div>')},
-async fms(eid,sid){const ix=await fmIndex();const e=(ix?.exams||[]).find(x=>x.id==eid),s=(ix?.subjects||[]).find(x=>x.id==sid);if(!e||!s)return wrap(back+empty);
+async fms(eid,sid){const ix=await fmIndex();fmSeen(ix);const e=(ix?.exams||[]).find(x=>x.id==eid),s=(ix?.subjects||[]).find(x=>x.id==sid);if(!e||!s)return wrap(back+empty);
  const sets=ix.sets.filter(x=>x.examId==eid&&x.subjectId==sid).sort(fmOrd),st=ix.settings;
  return wrap(back+`<h2 class="pageTitle">${esc(s.name)}</h2><div id="finfo"></div>`+(sets.length?sets.map(m=>`<div class="card"><div class="row" style="justify-content:space-between;gap:6px"><a href="#/fmq/${esc(m.id)}" style="flex:1;color:var(--tx)"><span style="font-size:22px">📝</span> <b>${esc(fmLabel(m))}</b><br><small class="mu">${esc(fmSub(m,st))}</small></a><a class="s" href="#/board/${esc(m.id)}" title="Leaderboard / लीडरबोर्ड" style="text-decoration:none;padding:8px">🏆</a></div></div>`).join(''):`<p class="mu">${sid=='english'?'No English test yet. A new test of 25 English MCQs arrives automatically twice a month (1st and 3rd week, Monday).':'No test for this subject yet. A new test of 25 MCQs arrives automatically twice a month (1st and 3rd week, Monday).'}</p>`))},
 async fmq(sid){const ix=await fmIndex();const m=(ix?.sets||[]).find(x=>x.id==sid);if(!m)return wrap(back+empty);
@@ -5081,8 +5081,9 @@ async function mcDot(markSeen){try{const em=mcEm();if(!em)return;const now=Date.
 function mistakeSig(){const m=J.get('mistakes',[]);if(!m.length)return '';const last=m[0]||{};return m.length+'|'+(last.at||last.text||'')}
 function progSig(){const xp=J.get('xp',0),st=J.get('streak',0),qd=Object.keys(J.get('quizDone',{})).length,sl=(J.get('studyLog',[])||[]).length;return (xp||st||qd||sl)?`${xp}|${st}|${qd}|${sl}`:''}
 function fmSig(ix){const sets=(ix&&ix.sets)||[];if(!sets.length)return '';return sets.map(s=>s.id).sort().join('|')}
-function fmLatestTs(ix){let mx=MK.newFreeMcqsAt||0;for(const s of ((ix&&ix.sets)||[])){const t=tsMs(s.createdAt)||tsMs(s.publishedAt)||(s.weekStart?Date.parse(s.weekStart):0)||(s.date?Date.parse(s.date):0)||0;if(t>mx)mx=t}return mx}
-function fmSeen(ix){try{cuSeen('fmcq');const c=ix||(J.get('fmIndex',null)||{}).data;const sig=fmSig(c);if(sig)J.set('fmSeenSig',sig);const lt=fmLatestTs(c);if(lt)SEEN.set('fmcq',lt)}catch(e){}}
+function fmLatestTs(ix){let mx=MK.newFreeMcqsAt||0;for(const s of ((ix&&ix.sets)||[])){const t=tsMs(s.createdAt)||tsMs(s.publishedAt)||(s.periodStart?Date.parse(s.periodStart):0)||(s.weekStart?Date.parse(s.weekStart):0)||(s.date?Date.parse(s.date):0)||0;if(t>mx)mx=t}return mx}
+function fmUnread(ix){if(ix&&ix.sets&&ix.sets.length){const sig=fmSig(ix),prev=J.get('fmSeenSig','');if(!prev){const lt=fmLatestTs(ix);if(!lt||Date.now()-lt<14*864e5)return true}else if(sig){const seenSet=new Set(prev.split('|'));if(sig.split('|').some(id=>id&&!seenSet.has(id)))return true}}return cuUnread('fmcq')}
+function fmSeen(ix){try{cuSeen('fmcq');const c=ix||(J.get('fmIndex',null)||{}).data;const sig=fmSig(c);if(sig)J.set('fmSeenSig',sig);setGridDot('fmcq',false)}catch(e){}}
 function setGridDot(id,on){try{const e=document.getElementById('tl_'+id);if(!e)return;const d=e.querySelector(':scope > .rdot');if(on&&!d){const i=document.createElement('i');i.className='rdot';e.insertBefore(i,e.firstChild)}else if(!on&&d){d.remove()}}catch(e){}}
 function gridMarkSeen(p){try{
  if(p=='mocks'||p=='pdfs'||p=='batches')cuSeen(p);
@@ -5093,7 +5094,7 @@ function gridMarkSeen(p){try{
  if(p=='downloads'){if(window._dlLatestSig)J.set('seenDlSig',window._dlLatestSig);else if(typeof dlAll==='function')dlAll().then(a=>{if(a&&a.length){const s=a.length+'|'+(a[0].at||a[0].id||'');window._dlLatestSig=s;J.set('seenDlSig',s)}}).catch(()=>{});}
  if(DAILY_GRIDS.includes(p)){const m=J.get('seenDay',{});m[p]=dayKey();J.set('seenDay',m);}
 }catch(e){}}
-async function fmDot(){try{const ix=await fmIndex();if(!ix||!ix.sets||!ix.sets.length)return;const sig=fmSig(ix),prev=J.get('fmSeenSig','');let un=false;if(!prev){const lt=fmLatestTs(ix);un=!lt||(Date.now()-lt<14*864e5)}else if(sig&&sig!==prev){un=true}if(cuUnread('fmcq'))un=true;setGridDot('fmcq',un)}catch(e){}}
+async function fmDot(){try{const ix=await fmIndex();setGridDot('fmcq',fmUnread(ix))}catch(e){}}
 async function dlDot(){try{if(typeof dlAll!=='function')return;const all=await dlAll();if(!all||!all.length)return;const sig=all.length+'|'+(all[0].at||all[0].id||'');window._dlLatestSig=sig;const prev=J.get('seenDlSig','');if(sig!==prev)setGridDot('downloads',true)}catch(e){}}
 function tileDot(id){try{
  if(id=='revision')return revOverview().due>0;
@@ -5102,7 +5103,7 @@ function tileDot(id){try{
  if(id=='mistakebook'){const s=mistakeSig();return !!s&&s!==J.get('seenMistakeSig','')}
  if(id=='progress'){const s=progSig();return !!s&&s!==J.get('seenProgSig','')}
  if(DAILY_GRIDS.includes(id))return (J.get('seenDay',{})[id]||'')!==dayKey();
- if(id=='fmcq'){const c=(J.get('fmIndex',null)||{}).data;if(c&&c.sets&&c.sets.length){const sig=fmSig(c),prev=J.get('fmSeenSig','');if(prev&&sig&&sig!==prev)return true;if(!prev){const lt=fmLatestTs(c);if(!lt||Date.now()-lt<14*864e5)return true}}return cuUnread('fmcq')}
+ if(id=='fmcq')return fmUnread((J.get('fmIndex',null)||{}).data);
  if(CUK[id])return cuUnread(id);
 }catch(e){}return false}
 const qKey=(id,x)=>id+'@'+tsMs(x.repliedAt);
