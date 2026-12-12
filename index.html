@@ -3681,7 +3681,7 @@ async batch(id){
   if(!r.granted)return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2>`+lockedView(b,id,r));
   exp=r.exp||null}
  let welc='';
- if(b.price>0&&!ls.get(bKey('bunl_',id))){ls.set(bKey('bunl_',id),'1');welc=`<div class="ysh-welc"><span class="ico">🎉</span><div><b>Batch Unlocked! / बैच अनलॉक हो गया!</b><small>Welcome! All lessons, PDFs and tests are ready below.</small></div></div>`;setTimeout(()=>{try{if(typeof yCelebrate==='function')yCelebrate()}catch(e){}},120)}
+ if(b.price>0&&!ls.get(bKey('bunl_',id))){ls.set(bKey('bunl_',id),'1');welc=`<div class="ysh-welc"><span class="ico">🎉</span><div><b>Batch Unlocked! / बैच अनलॉक हो गया!</b><small>Welcome! All PDFs and mock tests are ready below.</small></div></div>`;setTimeout(()=>{try{if(typeof yCelebrate==='function')yCelebrate()}catch(e){}},120)}
  const mo=b.mockOnly===true;
  const [vf,pf1,pf2,mf1,mf2]=await Promise.all([mo?[]:cl('bvf_'+id,db.collection('videoFolders').where('batchId','==',id),6,['newVideosAt','newBatchesAt']),mo?[]:cl('bpf_'+id,db.collection('pdfFolders').where('batchIds','array-contains',id),6,['newPdfsAt','newBatchesAt']),mo?[]:cl('bpf2_'+id,db.collection('pdfFolders').where('batchId','==',id),6,['newPdfsAt','newBatchesAt']),cl('bmf_'+id,db.collection('mockTestFolders').where('batchIds','array-contains',id),6,['newMocksAt','newBatchesAt']),cl('bmf2_'+id,db.collection('mockTestFolders').where('batchId','==',id),6,['newMocksAt','newBatchesAt']).catch(()=>[])]);
  const pfm={};[...pf1,...pf2].forEach(x=>pfm[x.id]=x);const pf=Object.values(pfm);
@@ -4824,10 +4824,9 @@ function lockedView(b,id,r){
  setTimeout(()=>{db.doc('students/'+u.uid).get().then(x=>{const n=(x.data()||{}).name;const e=document.getElementById('lkn');if(e&&n)e.textContent=n}).catch(()=>{})},0);
  const isPend=!!ls.get(bKey('pend_',id))&&!(r&&r.expired),savedUtr=ls.get(bKey('utr_',id))||'';
  const tRows=[];
- if(+b.videoCount>0)tRows.push(['🎥',`${+b.videoCount} Video Lectures`]);
  if(+b.pdfCount>0)tRows.push(['📄',`${+b.pdfCount} PDF Notes & Sheets`]);
  if(+b.mockCount>0)tRows.push(['📝',`${+b.mockCount} Mock Tests`]);
- if(!tRows.length){if(b.mockOnly===true)tRows.push(['📝','Full Mock Test Series & Solutions']);else{tRows.push(['🎥','Recorded Video Lectures']);tRows.push(['📄','Downloadable PDF Notes']);tRows.push(['📝','Practice Mock Tests']);}}
+ if(!tRows.length){if(b.mockOnly===true)tRows.push(['📝','Full Mock Test Series & Solutions']);else{tRows.push(['📄','Downloadable PDF Notes']);tRows.push(['📝','Practice Mock Tests']);}}
  const teaserHtml=`<div class="ysh-teaser"><div class="ysh-teaser-hd"><b>📦 What’s Inside This Batch</b><small>${vm>0?monthsText(vm):'Instant Access'}</small></div>`
   +(b.description?`<p class="mu" style="font-size:12px;margin:0 0 6px;line-height:1.45">${esc(b.description)}</p>`:'')
   +tRows.map(x=>`<div class="ysh-t-row"><span class="ic">${x[0]}</span><span class="tx">${esc(x[1])}</span><span class="lk">🔒</span></div>`).join('')+`</div>`;
