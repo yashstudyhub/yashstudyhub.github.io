@@ -956,13 +956,14 @@ const list=async q=>(await q.get()).docs.map(d=>({id:d.id,...d.data()}));
 // Cache-first list reads (web version of the app's _cachedGet): a list is downloaded once, then served from localStorage
 // for its TTL (0 reads). It is downloaded again when the TTL ends, when the admin added new content (the 'new...At' time stamps
 // in appConfig/main, read at start-up), or when the student taps "Refresh content" in Profile. Any problem = live read.
-const MK={},CQ={},FQP='ysh_fq_';
+const MK={},CQ={},FQP='ysh_fq_',_SM={newMocksAt:'syncMocksAt',newPdfsAt:'syncPdfsAt',newVideosAt:'syncVideosAt',newBatchesAt:'syncBatchesAt',newFreeMcqsAt:'syncFreeMcqsAt'};
 const tsMs=v=>v&&v.toMillis?v.toMillis():v&&typeof v.seconds=='number'?v.seconds*1000:0;
 const fqRep=function(k,v){const o=this[k];return o&&o.toDate&&typeof o.seconds=='number'?{__ts:[o.seconds,o.nanoseconds||0]}:v};
 const fqRev=(k,v)=>v&&typeof v=='object'&&Array.isArray(v.__ts)?new firebase.firestore.Timestamp(v.__ts[0],v.__ts[1]):v;
 function fqClear(){try{Object.keys(localStorage).filter(k=>k.startsWith(FQP)).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+async function admSyncMark(...keys){const o={},now=Date.now();keys.filter(Boolean).forEach(k=>{o[k]=firebase.firestore.FieldValue.serverTimestamp();MK[k]=now});if(Object.keys(o).length){try{await db.doc('appConfig/main').set(o,{merge:true})}catch(e){}}}
 function cl(key,q,ttlH,markers){const k=FQP+key;if(CQ[k])return CQ[k];
- const run=async()=>{const mk=Math.max(0,...(markers||[]).map(f=>MK[f]||0));let stale=null;
+ const run=async()=>{const mk=Math.max(0,...(markers||[]).reduce((a,f)=>{a.push(MK[f]||0);if(_SM[f])a.push(MK[_SM[f]]||0);return a},[]));let stale=null;
   try{const raw=localStorage.getItem(k);if(raw){const m=JSON.parse(raw,fqRev),age=Date.now()-m.t;if(Array.isArray(m.d)){stale=m.d;if(age>=0&&age<ttlH*36e5&&mk<=m.m)return m.d}}}catch(e){}
   try{const d=await list(q);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),m:mk,d},fqRep))}catch(e){try{fqClear();localStorage.setItem(k,JSON.stringify({t:Date.now(),m:mk,d},fqRep))}catch(e2){}}return d}
   catch(e){if(stale)return stale;throw e}};
@@ -3917,7 +3918,7 @@ async function adminPage(){
  return wrap(bar+await ({videos:admContent,pdfs:admContent,queries:admQueries,banners:admBanners,notify:admNotify,stats:admStats,batches:admBatches,mocks:admMocks,attempts:admAttempts,branding:admBranding,free:admFree}[t])(t));
 }
 async function admAdd(col,d,mark){try{await db.collection(col).add({...d,createdAt:firebase.firestore.FieldValue.serverTimestamp()});if(mark)await db.doc('appConfig/main').set({[mark]:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});try{fqClear()}catch(e){}toast('Saved ✅');route()}catch(e){alert('Could not save / सेव नहीं हुआ: '+e.message)}}
-async function admDel(col,id){if(!confirm('Delete? / हटाएँ?'))return;try{await db.collection(col).doc(id).delete();route()}catch(e){alert(e.message)}}
+async function admDel(col,id){if(!confirm('Delete? / हटाएँ?'))return;try{await db.collection(col).doc(id).delete();try{fqClear()}catch(e){}route()}catch(e){alert(e.message)}}
 async function admContent(t){return t=='videos'?admVideos():admPdfs()}
 const dtf=d=>d&&d.toDate?d.toDate().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):'';
 async function admQueries(){
@@ -3937,7 +3938,7 @@ async function admReply(id){const r=$v('qr_'+id).trim();if(!r)return alert('Writ
 async function admQDel(id){if(!confirm('Delete this doubt? / डाउट हटाएँ?\nThis doubt and its reply will be removed permanently.\nयह डाउट और उसका जवाब हमेशा के लिए हट जाएगा।'))return;
  try{await db.collection('queries').doc(id).delete();route()}catch(e){alert('Delete failed / हटाया नहीं गया: '+e.message)}}
 const ABS=()=>window.ABS||(window.ABS={i:'',b:'',l:''});
-async function admRMove(col,id,d){try{const b=bsort(await list(db.collection(col))),i=b.findIndex(x=>x.id==id),j=i+d;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection(col).doc(x.id),{order:k}));await w.commit();route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
+async function admRMove(col,id,d){try{const b=bsort(await list(db.collection(col))),i=b.findIndex(x=>x.id==id),j=i+d;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection(col).doc(x.id),{order:k}));await w.commit();if(col=='mockTestFolders')await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
 async function admBanners(){
  const [bs,b]=await Promise.all([list(db.collection('batches')),list(db.collection('banners')).then(bsort)]);const st=ABS(),BT={};bs.forEach(x=>BT[x.id]=x.title);
  return `<div class="adh" style="margin-top:6px">Home Screen — auto-scroll banner slider</div><p class="mu" style="font-size:12px">16:9 landscape images look best (for example 1280×720). A new banner shows on the Home screen right away, no rebuild needed.</p>
@@ -4028,8 +4029,8 @@ async function admBDel(id){const x=((await db.collection('batches').doc(id).get(
   const ps=await db.collection('pdfs').where('batchId','==',id).get();let w=db.batch(),n=0;for(const d of ps.docs){if(keep.has(d.data().folderId))continue;w.delete(d.ref);if(++n>=400){await w.commit();w=db.batch();n=0}}if(n)await w.commit();
   for(const d of fd){if(keep.has(d.id))continue;await admDelAll(db.collection('pdfs').where('folderId','==',d.id));await d.ref.delete()}
   for(const [c,f] of [['videos','batchId'],['videoFolders','batchId'],['accessRequests','batchId'],['batchAccess','batchId']])await admDelAll(db.collection(c).where(f,'==',id));
-  await db.collection('batches').doc(id).delete();try{fqClear()}catch(e){}toast('Batch deleted');route()}catch(e){alert('Delete failed: '+e.message)}}
-async function admBMove(id,d){try{const b=bsort(await list(db.collection('batches'))),i=b.findIndex(x=>x.id==id),j=i+d;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection('batches').doc(x.id),{order:k}));await w.commit();try{fqClear()}catch(e){}route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
+  await db.collection('batches').doc(id).delete();await admSyncMark('syncBatchesAt');try{fqClear()}catch(e){}toast('Batch deleted');route()}catch(e){alert('Delete failed: '+e.message)}}
+async function admBMove(id,d){try{const b=bsort(await list(db.collection('batches'))),i=b.findIndex(x=>x.id==id),j=i+d;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection('batches').doc(x.id),{order:k}));await w.commit();await admSyncMark('syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
 async function admBEdit(id){try{const r=await db.collection('batches').doc(id).get(),x=r.data()||{};
  const t=prompt('Batch title',x.title||'');if(t===null)return;const pr=prompt('Price (number only)',x.price||0);if(pr===null)return;
  const v=prompt('Validity in months (0 = lifetime)',x.validityMonths||0);if(v===null)return;const u=prompt('Icon URL (https://…)',x.iconUrl||'');if(u===null)return;
@@ -4166,14 +4167,14 @@ async function amFxDo(){amSync();const A=AMS(),ids=A.fp.slice();if(!ids.length)r
   const sn=id=>((ix.subjects||[]).find(q=>q.id==id)||{}).name||id,sub=[...new Set(ch.map(x=>x.subjectId))];
   fresh.forEach(q=>A.d.push(q));if(!A.t.trim()&&ch.length==1)A.t=sn(ch[0].subjectId)+' - '+fmLabel(ch[0]);if(!A.s.trim()&&sub.length==1)A.s=sn(sub[0]);
   A.fx=0;A.fp=[];toast(fresh.length+' MCQs copied from '+ch.length+' set(s)'+(sk?' ('+sk+' repeats skipped)':'')+'. Now choose the folder and publish.');route()}catch(e){alert('Could not copy these sets. '+e.message)}}
-async function amNewFolder(){const n=$v('am_nf').trim();if(!n)return;amSync();try{const r=await db.collection('mockTestFolders').add({examName:n,batchIds:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()});AMS().f=r.id;toast('Folder created.');route()}catch(e){alert('Could not create the folder: '+e.message)}}
-async function amRename(){amSync();const id=AMS().f,cur=(await db.collection('mockTestFolders').doc(id).get()).data()||{},n=prompt('Rename exam folder',cur.examName||'');if(n===null||!n.trim())return;try{await db.collection('mockTestFolders').doc(id).update({examName:n.trim()});toast('Folder renamed.');route()}catch(e){alert('Rename failed: '+e.message)}}
+async function amNewFolder(){const n=$v('am_nf').trim();if(!n)return;amSync();try{const r=await db.collection('mockTestFolders').add({examName:n,batchIds:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()});AMS().f=r.id;await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder created.');route()}catch(e){alert('Could not create the folder: '+e.message)}}
+async function amRename(){amSync();const id=AMS().f,cur=(await db.collection('mockTestFolders').doc(id).get()).data()||{},n=prompt('Rename exam folder',cur.examName||'');if(n===null||!n.trim())return;try{await db.collection('mockTestFolders').doc(id).update({examName:n.trim()});await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder renamed.');route()}catch(e){alert('Rename failed: '+e.message)}}
 async function amDelFolder(){amSync();const id=AMS().f,cur=(await db.collection('mockTestFolders').doc(id).get()).data()||{};if(!confirm('Delete folder?\nDelete the folder "'+(cur.examName||'')+'"? All mock tests inside it will be deleted too. This cannot be undone.'))return;
- try{await admDelAll(db.collection('mockTests').where('folderId','==',id));await db.collection('mockTestFolders').doc(id).delete();AMS().f='';try{fqClear()}catch(e){}toast('Folder deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
+ try{await admDelAll(db.collection('mockTests').where('folderId','==',id));await db.collection('mockTestFolders').doc(id).delete();AMS().f='';await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
 async function amBatch(bid){amSync();const id=AMS().f,ref=db.collection('mockTestFolders').doc(id);try{const cur=((await ref.get()).data()||{}).batchIds||[];let nx=cur.slice();
  if(nx.includes(bid)){nx=nx.filter(x=>x!=bid);if(!nx.length&&!confirm('Make folder free?\nNo batch will be left, so this folder becomes FREE and every student can open its tests.'))return}
  else{if(nx.length>=3)return alert('A folder can be in at most 3 batches. Remove one first.');nx.push(bid)}
- await ref.update({batchIds:nx});try{fqClear()}catch(e){}route()}catch(e){alert('Could not update: '+e.message)}}
+ await ref.update({batchIds:nx});await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Could not update: '+e.message)}}
 const amQ=q=>({text:q.t,options:q.o,correctIndex:q.c,textHi:q.th,optionsHi:q.oh.every(Boolean)?q.oh:[],explanation:q.e,explanationHi:q.eh,passage:'',passageHi:'',passageImage:''});
 function amAddQ(){amSync();const A=AMS();if(!A.q.trim()||A.o.some(o=>!o.trim()))return alert('Fill in the question and all four options.');
  A.d.push(amQ({t:A.q.trim(),o:A.o.map(o=>o.trim()),c:A.c,th:'',oh:[],e:'',eh:''}));A.q='';A.o=['','','',''];A.c=0;route()}
@@ -4187,9 +4188,9 @@ async function amPublish(){amSync();const A=AMS();if(!A.f||!A.t.trim()||!A.d.len
  const ts=await list(db.collection('mockTests').where('folderId','==',A.f)),d={folderId:A.f,title:A.t.trim(),questions:A.d,durationMinutes:mi,marksPerQuestion:mk,negativeMarks:ng,subject:A.s.trim(),examStage:A.st,order:ts.length};
  if(new Blob([JSON.stringify(d)]).size>900000)return alert('This test is too big to save. Please make it with fewer questions or shorter explanations.');
  await admAdd('mockTests',d,'newMocksAt');A.t='';A.d=[];A.er=[];route()}
-async function amTMove(id,dir){amSync();try{const b=bsort(await list(db.collection('mockTests').where('folderId','==',AMS().f))),i=b.findIndex(x=>x.id==id),j=i+dir;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection('mockTests').doc(x.id),{order:k}));await w.commit();try{fqClear()}catch(e){}route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
+async function amTMove(id,dir){amSync();try{const b=bsort(await list(db.collection('mockTests').where('folderId','==',AMS().f))),i=b.findIndex(x=>x.id==id),j=i+dir;if(i<0||j<0||j>=b.length)return;[b[i],b[j]]=[b[j],b[i]];const w=db.batch();b.forEach((x,k)=>w.update(db.collection('mockTests').doc(x.id),{order:k}));await w.commit();await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Could not save order / क्रम सेव नहीं हुआ: '+e.message)}}
 async function amDelTest(id){amSync();const t=((await db.collection('mockTests').doc(id).get()).data())||{};if(!confirm('Delete test?\nDelete "'+(t.title||'')+'"? Past student attempts (in the Attempts tab) are not deleted — only the test is removed.'))return;
- try{await db.collection('mockTests').doc(id).delete();try{fqClear()}catch(e){}route()}catch(e){alert('Delete failed: '+e.message)}}
+ try{await db.collection('mockTests').doc(id).delete();await admSyncMark('syncMocksAt','syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Delete failed: '+e.message)}}
 function admParseMcq(t){const sp=x=>{const i=x.indexOf('||');return i<0?[x.trim(),'']:[x.slice(0,i).trim(),x.slice(i+2).trim()]};
  const out=[],err=[];let q=null;const push=()=>{if(!q)return;const ok=q.o.length==4&&q.o.every(Boolean)&&q.c>=0&&q.t;if(ok)out.push(q);else err.push(out.length+err.length+1);q=null};
  for(const raw of t.split(/\r?\n/)){const l=raw.trim();let m;if(!l)continue;
@@ -4292,7 +4293,7 @@ async function fcDo(){fcSync();const C=window.AFC;if(!C.d.length)return alert('T
   const note=skipped?' ('+skipped+' already there, skipped)':'',id=C.id,mv=C.mv&&id!='english';window.AFC=null;
   if(mv){await admFmMut(cur=>cur.filter(x=>x.id!=id),id);toast('Moved “'+C.name+'”: '+added+' tests added to Mock Tests'+note+'.')}else{toast('Copied “'+C.name+'”: '+added+' tests added'+note+'.');route()}
  }catch(e){alert('Copy failed: '+e.message)}}
-async function admFmMut(fn,drop){try{await db.runTransaction(async tx=>{const sn=await tx.get(FMREF()),d=sn.data()||{},cur=(Array.isArray(d.exams)?d.exams:[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),name:String(e.name||''),emoji:String(e.emoji||'')})),up={exams:fn(cur)};if(drop&&Array.isArray(d.sets))up.sets=d.sets.filter(x=>!(x&&x.examId==drop));tx.set(FMREF(),up,{merge:true})});try{J.set('fmIndex',null)}catch(e){}toast('Saved');route()}catch(e){alert('Could not save: '+e.message)}}
+async function admFmMut(fn,drop){try{await db.runTransaction(async tx=>{const sn=await tx.get(FMREF()),d=sn.data()||{},cur=(Array.isArray(d.exams)?d.exams:[]).filter(e=>e&&e.id).map(e=>({id:String(e.id),name:String(e.name||''),emoji:String(e.emoji||'')})),up={exams:fn(cur)};if(drop&&Array.isArray(d.sets))up.sets=d.sets.filter(x=>!(x&&x.examId==drop));tx.set(FMREF(),up,{merge:true})});await admSyncMark('syncFreeMcqsAt');try{J.set('fmIndex',null)}catch(e){}toast('Saved');route()}catch(e){alert('Could not save: '+e.message)}}
 async function admFmAdd(){const nm=prompt('Add exam folder — name (e.g. SSC CGL)');if(!nm||!nm.trim())return;const em=prompt('Emoji (optional)','📁')||'';
  let b=nm.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24)||'exam'+Date.now().toString(36);
  await admFmMut(cur=>{let id=b,k=2;while(cur.some(e=>e.id==id))id=b+(k++);return[...cur,{id,name:nm.trim(),emoji:em.trim()}]});}
@@ -4305,7 +4306,7 @@ async function admFmSave(){const mi=Math.trunc(+document.getElementById('fsm').v
  if(!(mi>=0&&mi<=300)){alert('Time limit must be between 0 and 300 minutes / समय सीमा 0 से 300 मिनट के बीच होनी चाहिए');return}
  if(!(mk>0&&mk<=100)){alert('Marks per question must be between 0 and 100 / प्रति प्रश्न अंक 0 से अधिक और 100 तक होने चाहिए');return}
  if(!(ng>=0)){alert('Negative marks must be 0 or more / नेगेटिव अंक 0 या उससे अधिक होने चाहिए');return}
- try{await db.doc('appConfig/freeMcq').set({durationMinutes:mi,marksPerQuestion:mk,negativeMarks:ng},{merge:true});
+ try{await db.doc('appConfig/freeMcq').set({durationMinutes:mi,marksPerQuestion:mk,negativeMarks:ng},{merge:true});await admSyncMark('syncFreeMcqsAt');
   try{const c=J.get('fmIndex',null);if(c&&c.data){c.data.settings=fmSettings({durationMinutes:mi,marksPerQuestion:mk,negativeMarks:ng});J.set('fmIndex',c)}}catch(e){}
   toast('Free MCQ settings saved')}catch(e){alert('Could not save / सेव नहीं हुआ: '+e.message)}}
 const admFmtD=d=>d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -4364,8 +4365,8 @@ function fmSettings(r){const m=r&&typeof r=='object'?r:{},mi=Number.isFinite(+m.
  return{durationMinutes:(!(mi>=0)||mi>300)?25:mi,marksPerQuestion:(!(mk>0)||mk>100)?1:mk,negativeMarks:(!(ng>=0)||m.negativeMarks===null||m.negativeMarks==='')?0:ng}}
 async function fmFetchSettings(fb){try{const d=await db.doc('appConfig/freeMcq').get();return d.exists?fmSettings(d.data()):fmSettings(fb)}catch(e){return fmSettings(fb)}}
 function fmSub(m,st){return m.count+' questions • '+(st.durationMinutes>0?st.durationMinutes+' min':'No timer')+' • '+fmM(m.count*st.marksPerQuestion)+' marks'+(st.negativeMarks>0?' • −'+fmM(st.negativeMarks)+' negative':'')}
-async function fmIndexRaw(){const c=J.get('fmIndex',null);if(c&&Date.now()-c.at<18e5&&(!MK.newFreeMcqsAt||c.at>=MK.newFreeMcqsAt))return c.data;
- try{const d=(await db.doc('freeMcqIndex/current').get()).data();if(!d)return c?c.data:null;const st=await fmFetchSettings(c&&c.data&&c.data.settings);const data={exams:d.exams||[],subjects:d.subjects||[],sets:(d.sets||[]).filter(s=>s&&s.id&&s.examId&&s.subjectId),settings:st};J.set('fmIndex',{at:Date.now(),data});return data}
+async function fmIndexRaw(){const c=J.get('fmIndex',null),fmMk=Math.max(MK.newFreeMcqsAt||0,MK.syncFreeMcqsAt||0);if(c&&Date.now()-c.at<18e5&&(!fmMk||(typeof c.m==='number'?fmMk<=c.m:c.at>=fmMk)))return c.data;
+ try{const d=(await db.doc('freeMcqIndex/current').get()).data();if(!d)return c?c.data:null;const st=await fmFetchSettings(c&&c.data&&c.data.settings);const data={exams:d.exams||[],subjects:d.subjects||[],sets:(d.sets||[]).filter(s=>s&&s.id&&s.examId&&s.subjectId),settings:st};J.set('fmIndex',{at:Date.now(),m:fmMk,data});return data}
  catch(e){if(c)return c.data;throw e}}
 function fmGood(raw){return (raw||[]).filter(q=>q&&String(q.text||'').trim()&&Array.isArray(q.options)&&q.options.length==4&&q.correctIndex>=0&&q.correctIndex<=3)}
 async function fmSet(id){const c=J.get('fset_'+id,null);if(c&&c.Q&&c.Q.length)return c;
@@ -5053,7 +5054,7 @@ auth.onAuthStateChanged(async u=>{
  if(window.SIGNING){try{await window.SIGNING}catch(e){}}
  const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
  const [cr,pr]=await Promise.allSettled([tmo(db.doc('appConfig/main').get(),6000),tmo(db.doc('students/'+u.uid).get(),8000)]);
- try{if(cr.status=='fulfilled'){const c=cr.value.data()||{};for(const k in c)if(typeof c[k]=='string'&&c[k].trim())cfg[k]=c[k].trim();window.HSO=Array.isArray(c.homeSectionOrder)?c.homeSectionOrder:null;['newBatchesAt','newVideosAt','newPdfsAt','newMocksAt','newFreeMcqsAt'].forEach(k=>MK[k]=tsMs(c[k]))}}catch(e){}
+ try{if(cr.status=='fulfilled'){const c=cr.value.data()||{};for(const k in c)if(typeof c[k]=='string'&&c[k].trim())cfg[k]=c[k].trim();window.HSO=Array.isArray(c.homeSectionOrder)?c.homeSectionOrder:null;['newBatchesAt','newVideosAt','newPdfsAt','newMocksAt','newFreeMcqsAt','syncBatchesAt','syncVideosAt','syncPdfsAt','syncMocksAt','syncFreeMcqsAt'].forEach(k=>MK[k]=tsMs(c[k]))}}catch(e){}
  window.NEEDSETUP=false;
  try{if(pr.status=='fulfilled'){const sn=pr.value,d=sn.exists?sn.data():null;
   if(!d||!d.profileComplete){window.NEEDSETUP=true;window.SPROF=d||{}}else if(d.name)J.set('stuName',String(d.name).trim());
@@ -5296,7 +5297,7 @@ async function apDelAll(q){const sn=await q.get();let w=db.batch(),n=0;for(const
 function apOrderList(key,col,arr,render,extra){window.AOL=window.AOL||{};AOL[key]=arr.map(x=>x.id);
  return arr.map((x,k)=>`<div class="row" style="padding:6px 0;${k?'border-top:1px solid var(--line)':''}"><span style="flex:1;min-width:0">${render(x)}</span><button class="s" ${k?'':'disabled'} onclick="apMove('${col}','${key}','${esc(x.id)}',-1)">↑</button><button class="s" ${k<arr.length-1?'':'disabled'} onclick="apMove('${col}','${key}','${esc(x.id)}',1)">↓</button>${extra?extra(x):''}</div>`).join('')}
 async function apMove(col,key,id,d){try{const a=(window.AOL||{})[key]||[],i=a.indexOf(id),j=i+d;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];
- await apWrites(a.map((x,k)=>w=>w.update(db.collection(col).doc(x),{order:k})));try{fqClear()}catch(e){}route()}catch(e){alert('Could not save the new order: '+e.message)}}
+ await apWrites(a.map((x,k)=>w=>w.update(db.collection(col).doc(x),{order:k})));await admSyncMark((col=='pdfFolders'||col=='pdfs')?'syncPdfsAt':'syncVideosAt','syncBatchesAt');try{fqClear()}catch(e){}route()}catch(e){alert('Could not save the new order: '+e.message)}}
 const apHint='<small class="mu" style="display:block;margin:2px 0 6px">Use the arrows. Students see the same order.</small>';
 
 // ---- In-Web PDF Downloads (IndexedDB private browser storage — NEVER saved to phone storage) ----
@@ -5582,7 +5583,7 @@ async function apCreateFolder(kind){const n=$v('apfn').trim(),S=APS;if(!n)return
  try{let d;
   if(kind=='pdf'){if(S.pt=='batch'&&!S.pb){toast('Choose a batch first.');return}d=S.pt=='free'?{name:n,type:'free',batchId:null,batchIds:[]}:{name:n,type:'batch',batchId:S.pb,batchIds:[S.pb]}}
   else d={name:n,batchId:S.vb||'free'};
-  await db.collection(kind=='pdf'?'pdfFolders':'videoFolders').add({...d,createdAt:SV()});try{fqClear()}catch(e){}toast('Folder created.');route()}
+  await db.collection(kind=='pdf'?'pdfFolders':'videoFolders').add({...d,createdAt:SV()});await admSyncMark(kind=='pdf'?'syncPdfsAt':'syncVideosAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder created.');route()}
  catch(e){alert('Could not create the folder: '+e.message)}}
 async function apAddPdf(){const S=APS,t=$v('apt').trim(),l=$v('apl').trim(),ic=$v('api').trim();
  if(!S.pf||!t||!l){alert('Choose a folder — title and link are both required.');return}
@@ -5599,20 +5600,20 @@ async function apAddVideo(){const S=APS,b=S.vb||'',t=$v('apt').trim(),l=$v('apl'
   await apBump([b],'videos',1);await apMark(b?'newBatchesAt':'newVideosAt');try{fqClear()}catch(e){}toast('Video added.');route()}catch(e){alert('Could not add the video: '+e.message)}}
 async function apDelPdf(id){try{const p=(await db.collection('pdfs').doc(id).get()).data()||{};if(!confirm('Delete PDF?\nDelete "'+(p.title||'')+'"?'))return;
  const F=p.folderId?((await db.collection('pdfFolders').doc(p.folderId).get()).data()||{}):{},ids=APS.pt=='batch'?(apIds(F).length?apIds(F):[p.batchId]):[p.batchId];
- await db.collection('pdfs').doc(id).delete();await apBump(ids,'pdfs',-1);try{fqClear()}catch(e){}toast('PDF deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
+ await db.collection('pdfs').doc(id).delete();await apBump(ids,'pdfs',-1);await admSyncMark('syncPdfsAt','syncBatchesAt');try{fqClear()}catch(e){}toast('PDF deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
 async function apDelVideo(id){try{const v=(await db.collection('videos').doc(id).get()).data()||{},auto=v.source=='youtube_auto';
  if(!confirm(auto?'Hide video?\n"'+(v.title||'')+'" was fetched automatically from your YouTube channel. It will be hidden from the app (it will not come back).':'Delete video?\nDelete "'+(v.title||'')+'"?'))return;
  if(auto)await db.collection('videos').doc(id).update({hidden:true});else{await db.collection('videos').doc(id).delete();await apBump([v.batchId],'videos',-1)}
- try{fqClear()}catch(e){}toast(auto?'Video hidden.':'Video deleted.');route()}catch(e){alert('Could not do that: '+e.message)}}
+ await admSyncMark('syncVideosAt','syncBatchesAt');try{fqClear()}catch(e){}toast(auto?'Video hidden.':'Video deleted.');route()}catch(e){alert('Could not do that: '+e.message)}}
 async function apRename(kind){const S=APS,fid=kind=='pdf'?S.pf:S.vf,col=kind=='pdf'?'pdfFolders':'videoFolders';if(!fid)return;
  try{const cur=((await db.collection(col).doc(fid).get()).data()||{}).name||'',n=prompt('Rename folder',cur);if(n===null)return;if(!n.trim()){alert('Folder name cannot be empty.');return}
-  await db.collection(col).doc(fid).update({name:n.trim()});try{fqClear()}catch(e){}toast('Folder renamed.');route()}catch(e){alert('Rename failed: '+e.message)}}
+  await db.collection(col).doc(fid).update({name:n.trim()});await admSyncMark(kind=='pdf'?'syncPdfsAt':'syncVideosAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder renamed.');route()}catch(e){alert('Rename failed: '+e.message)}}
 async function apDelFolder(kind){const S=APS,pdf=kind=='pdf',fid=pdf?S.pf:S.vf,col=pdf?'pdfFolders':'videoFolders';if(!fid)return;
  try{const F=(await db.collection(col).doc(fid).get()).data()||{};
   if(!confirm('Delete folder?\nDelete the folder "'+(F.name||'')+'"? All '+(pdf?'PDFs':'videos')+' inside it will be deleted too. This cannot be undone.'))return;
   const removed=await apDelAll(db.collection(pdf?'pdfs':'videos').where('folderId','==',fid));await db.collection(col).doc(fid).delete();
   await apBump(pdf?(S.pt=='batch'?(apIds(F).length?apIds(F):[S.pb]):[]):[F.batchId],pdf?'pdfs':'videos',-removed);
-  if(pdf)S.pf='';else S.vf='';try{fqClear()}catch(e){}toast('Folder deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
+  if(pdf)S.pf='';else S.vf='';await admSyncMark(pdf?'syncPdfsAt':'syncVideosAt','syncBatchesAt');try{fqClear()}catch(e){}toast('Folder deleted.');route()}catch(e){alert('Delete failed: '+e.message)}}
 async function apBatchTog(bid){const S=APS;try{const ref=db.collection('pdfFolders').doc(S.pf),F=(await ref.get()).data()||{},ex=new Set((await db.collection('batches').get()).docs.map(d=>d.id)),old=apIds(F),next=old.filter(x=>ex.has(x));
  if(next.includes(bid)){next.splice(next.indexOf(bid),1);if(!next.length){toast('A folder must stay in at least 1 batch. First add the new batch, then remove this one. (To remove the folder completely, use the delete icon.)',5000);return}}
  else{if(next.length>=3){toast('A folder can be in at most 3 batches. Remove one first.',4000);return}next.push(bid)}
@@ -5620,9 +5621,9 @@ async function apBatchTog(bid){const S=APS;try{const ref=db.collection('pdfFolde
  const cnt=await admCount('pdfs',[['folderId','==',S.pf]]),added=next.filter(x=>!old.includes(x)),removed=old.filter(x=>!next.includes(x));
  if(typeof cnt=='number'&&cnt>0){await apBump(added,'pdfs',cnt);await apBump(removed,'pdfs',-cnt)}
  if(added.length)await apMark('newBatchesAt');
- const left=S.pt=='batch'&&S.pb&&!next.includes(S.pb);if(left)S.pf='';try{fqClear()}catch(e){}
+ const left=S.pt=='batch'&&S.pb&&!next.includes(S.pb);if(left)S.pf='';await admSyncMark('syncPdfsAt','syncBatchesAt');try{fqClear()}catch(e){}
  toast(left?'Folder moved out of this batch. Pick the other batch above to see it.':'Batches updated.',3500);route()}catch(e){alert('Could not update: '+e.message)}}
-async function apAutoMcq(on){try{await db.collection('pdfFolders').doc(APS.pf).update({autoMonthlyMcq:!!on});try{fqClear()}catch(e){}}catch(e){alert('Could not update: '+e.message);route()}}
+async function apAutoMcq(on){try{await db.collection('pdfFolders').doc(APS.pf).update({autoMonthlyMcq:!!on});await admSyncMark('syncPdfsAt');try{fqClear()}catch(e){}}catch(e){alert('Could not update: '+e.message);route()}}
 
 async function apCopy(kind){const S=APS,pdf=kind=='pdf',fid=pdf?S.pf:S.vf;if(!fid)return;
  try{const F=(await db.collection(pdf?'pdfFolders':'videoFolders').doc(fid).get()).data();if(!F)return alert('The folder no longer exists.');
