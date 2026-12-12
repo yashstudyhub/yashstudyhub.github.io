@@ -5179,7 +5179,7 @@ async function route(){
    if(p=='reckoner')rrDraw();
    if(p=='age')ageInit();gridMarkSeen(p);if(typeof y6AfterRoute==='function')y6AfterRoute(p);
   };
-  if(document.startViewTransition&&typeof y6FxOn==='function'&&y6FxOn()&&!_same&&!['test','revmock','fmq'].includes(p)){try{await document.startViewTransition(_doRender).updateCallbackDone}catch(e){_doRender()}}else{_doRender()}
+  _doRender();
  }catch(e){clearTimeout(window._ldT);if(my!==window.RT)return;app.innerHTML=topBar()+'<div class="wrap"><p class="err">Failed to load / लोड नहीं हुआ: '+esc(e.message)+'</p></div>'}
  const _tPos=_same?_curPos:(window._isPop&&window._scrollMem[_curH]?window._scrollMem[_curH]:{m:0,w:0});
  window._isPop=false;
