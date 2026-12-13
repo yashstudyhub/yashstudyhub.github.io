@@ -818,8 +818,6 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 /* 2. 3D Tilt Cards + Home Gyroscope & Glare */
 .y6-tilt{transform-style:preserve-3d;will-change:transform;transition:transform .14s cubic-bezier(.2,.8,.2,1);transform:perspective(760px) rotateX(var(--y6-lrx,var(--y6-rx,0deg))) rotateY(var(--y6-lry,var(--y6-ry,0deg))) translateZ(0)}.tiles .tile.y6-tilt:hover,.y6-tilt:hover{transform:perspective(760px) rotateX(var(--y6-lrx,var(--y6-rx,0deg))) rotateY(var(--y6-lry,var(--y6-ry,0deg))) translateY(-2px)}
 .y6-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--y6-go,0);background:radial-gradient(circle at var(--y6-lgx,var(--y6-gx,50%)) var(--y6-lgy,var(--y6-gy,50%)),rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 38%,transparent 68%);transition:opacity .25s ease;z-index:4}
-.y6-gyro-on .y6-tilt::before{opacity:.72}
-.y6-ios-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid var(--ac);background:var(--card);color:var(--ac);font-size:11.5px;font-weight:700;cursor:pointer;margin:0 0 8px}
 
 /* 3. Cover-Flow 3D Carousel (Banners & Paid Batches) */
 .y6-cf-wrap{position:relative;perspective:900px;margin:10px 0 14px}
@@ -2539,7 +2537,7 @@ function w5StartFestFx(fx,cols){
  const mk=ry=>{
   const c=cols[Math.floor(Math.random()*cols.length)];
   if(fx==='snow')return{x:Math.random()*cw,y:ry?Math.random()*ch:-10,vx:(Math.random()-.5)*.3,vy:.4+Math.random()*.55,r:3+Math.random()*4.2,a:.55+Math.random()*.4,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.04,ph:Math.random()*6.28,cr:Math.random()>.35,c};
-  if(fx==='flames')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+8,vx:(Math.random()-.5)*.3,vy:-.45-Math.random()*.75,r:2.4+Math.random()*3.2,a:.6+Math.random()*.4,ph:Math.random()*6.28,st:Math.random()>.65,c};
+  if(fx==='flames')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+8,vx:(Math.random()-.5)*.25,vy:-.35-Math.random()*.55,r:1.9+Math.random()*2.1,a:.42+Math.random()*.32,ph:Math.random()*6.28,st:Math.random()>.6,c};
   if(fx==='tricolor')return{x:Math.random()*cw,y:ry?Math.random()*ch:-10,vx:.25+Math.random()*.45,vy:.35+Math.random()*.45,w:6+Math.random()*4.5,h:3+Math.random()*2,rot:Math.random()*6.28,vr:.05+Math.random()*.07,fl:Math.random()*6.28,vf:.08+Math.random()*.08,a:.72+Math.random()*.25,c};
   if(fx==='gulal')return{x:Math.random()*cw,y:Math.random()*ch,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.25,r:4,mr:15+Math.random()*17,gr:.16+Math.random()*.14,c};
   if(fx==='crescent')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+10,vx:(Math.random()-.5)*.2,vy:-.22-Math.random()*.3,r:3.8+Math.random()*3.2,a:.55+Math.random()*.4,rot:(Math.random()-.5)*.8,ph:Math.random()*6.28,mn:Math.random()>.55,c};
@@ -2551,7 +2549,7 @@ function w5StartFestFx(fx,cols){
   if(fx==='sparks')return{x:Math.random()*cw,y:ry?Math.random()*ch:ch+8,vx:(Math.random()-.5)*.22,vy:-.28-Math.random()*.42,r:2.2+Math.random()*3.4,ph:Math.random()*6.28,a:.55+Math.random()*.42,c};
   return{x:Math.random()*cw,y:Math.random()*ch,vx:.15+Math.random()*.2,vy:-.08-Math.random()*.12,r:2+Math.random()*2.4,ph:Math.random()*6.28,a:.25+Math.random()*.35,c};
  };
- if(fx==='fireworks'){burst();burst();}else{const cnt={snow:16,flames:16,tricolor:16,gulal:10,crescent:13,petals:15,energy:16,nature:16,pulse:9,orbit:14,sparks:16,focus:9}[fx]||12;for(let i=0;i<cnt;i++)ps.push(mk(true));}
+ if(fx==='fireworks'){burst();burst();}else{const cnt={snow:16,flames:7,tricolor:16,gulal:10,crescent:13,petals:15,energy:16,nature:16,pulse:9,orbit:14,sparks:16,focus:9}[fx]||12;for(let i=0;i<cnt;i++)ps.push(mk(true));}
  const dStar=(x,y,r)=>{ctx.beginPath();for(let i=0;i<8;i++){const rad=i%2===0?r:r*.28,a=i*Math.PI/4;if(i===0)ctx.moveTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad);else ctx.lineTo(x+Math.cos(a)*rad,y+Math.sin(a)*rad);}ctx.closePath();ctx.fill();};
  const dSnow=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.strokeStyle='#fff';ctx.lineWidth=1.1;ctx.lineCap='round';for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.stroke();ctx.beginPath();ctx.moveTo(0,-r*.55);ctx.lineTo(r*.25,-r*.78);ctx.moveTo(0,-r*.55);ctx.lineTo(-r*.25,-r*.78);ctx.stroke();}ctx.restore();};
  const dFlame=(x,y,r)=>{ctx.beginPath();ctx.moveTo(x,y-r*1.45);ctx.bezierCurveTo(x+r*.9,y-r*.2,x+r*.75,y+r*.95,x,y+r);ctx.bezierCurveTo(x-r*.75,y+r*.95,x-r*.9,y-r*.2,x,y-r*1.45);ctx.closePath();ctx.fill();};
@@ -4038,7 +4036,7 @@ async profile(){const d=await db.doc('students/'+auth.currentUser.uid).get().the
  ${adminPending()?'<div class="card"><b>Admin</b><div class="row"><a class="btnlink" href="#/admin">Admin Panel (Grants, Videos, PDFs, Queries, Banners, Notify)</a></div></div>':''}
  <div class="card"><b>Exam countdown</b><input id="en" placeholder="Exam name / परीक्षा का नाम" value="${esc(ex?.name||'')}"><input id="ed" type="date" value="${esc(ex?.date||'')}"><div class="row"><button class="p" onclick="saveExam()">Save</button><button class="s" onclick="J.set('exam',null);route()">Remove</button></div></div>
  <div class="card"><b>Daily goal (questions)</b><select id="gl" style="width:100%;margin:6px 0">${GOALS.map(o=>`<option value="${o}" ${o==g?"selected":""}>${o} questions per day / ${o} सवाल प्रतिदिन</option>`).join("")}</select><button class="p" onclick="saveGoal()">Save</button></div>
- <div class="card"><b>Theme / थीम</b><div class="row" style="flex-wrap:wrap;gap:8px"><button class="s" onclick="toggleTheme();route()">${themeDark()?'☀️ Light theme':'🌙 Dark theme'}</button><button class="s" onclick="y6FxToggle()">${(typeof y6FxOn==='function'&&y6FxOn())?'✨ 3D & Gyro: ON':'⚡ 3D & Gyro: OFF'}</button></div><div class="chips" style="margin-top:8px">${[['default','Default'],['aurora','🌌 Aurora'],['galaxy','✨ Galaxy'],['ocean','🌊 Ocean']].map(x=>`<a class="chip ${(typeof y6ThemeGet==='function'?y6ThemeGet():'default')==x[0]?'on':''}" onclick="y6ThemeSet('${x[0]}')">${x[1]}</a>`).join('')}</div>
+ <div class="card"><b>Theme / थीम</b><div class="row" style="flex-wrap:wrap;gap:8px"><button class="s" onclick="toggleTheme();route()">${themeDark()?'☀️ Light theme':'🌙 Dark theme'}</button><button class="s" onclick="y6FxToggle()">${(typeof y6FxOn==='function'&&y6FxOn())?'✨ 3D Effects: ON':'⚡ 3D Effects: OFF'}</button></div><div class="chips" style="margin-top:8px">${[['default','Default'],['aurora','🌌 Aurora'],['galaxy','✨ Galaxy'],['ocean','🌊 Ocean']].map(x=>`<a class="chip ${(typeof y6ThemeGet==='function'?y6ThemeGet():'default')==x[0]?'on':''}" onclick="y6ThemeSet('${x[0]}')">${x[1]}</a>`).join('')}</div>
  <div class="mu" style="font-size:11.5px;margin:10px 0 4px;font-weight:700">Custom Look — Accent / रंग</div>
  <div class="chips">${[['default','🔵 Blue'],['emerald','🟢 Emerald'],['violet','🟣 Violet'],['crimson','🔴 Crimson'],['amber','🟠 Amber']].map(x=>`<a class="chip ${(typeof y6LookGet==='function'?y6LookGet('acc'):'default')==x[0]?'on':''}" onclick="y6LookSet('acc','${x[0]}')">${x[1]}</a>`).join('')}</div>
  <div class="mu" style="font-size:11.5px;margin:10px 0 4px;font-weight:700">Card Style &amp; Density / कार्ड स्टाइल</div>
@@ -6031,7 +6029,6 @@ rfInit();
     const on=!y6FxOn();
     try{localStorage.setItem('ysh_fx3d',on?'1':'0')}catch(e){}
     document.documentElement.classList.toggle('y6-no-fx',!on);
-    if(on)y6StartGyroIfAllowed();
     toast(on?'✨ 3D & Motion ON / 3D एनिमेशन चालू':'⚡ 3D & Motion OFF / हल्का मोड चालू');
     if(typeof route==='function')route();
   };
@@ -6055,56 +6052,8 @@ rfInit();
   };
   y6ThemeApply();
 
-  // --- 2. Global Home Gyroscope + Desktop Mouse 3D Tilt Engine ---
-  let gActive=false,tRx=0,tRy=0,cRx=0,cRy=0,rafId=0,lastMove=0;
+  // --- 2. Desktop Mouse 3D Hover Tilt Engine (Gyroscope removed) ---
   function y6Paused(){return document.hidden||!y6FxOn()||!!document.querySelector('#mtest.live')}
-  function y6Loop(){
-    rafId=0;
-    if(y6Paused())return;
-    cRx+=(tRx-cRx)*0.16;
-    cRy+=(tRy-cRy)*0.16;
-    const r=document.documentElement.style;
-    r.setProperty('--y6-rx',cRx.toFixed(2)+'deg');
-    r.setProperty('--y6-ry',cRy.toFixed(2)+'deg');
-    r.setProperty('--y6-gx',(50+cRy*3.2).toFixed(1)+'%');
-    r.setProperty('--y6-gy',(50-cRx*3.2).toFixed(1)+'%');
-    if(Math.abs(tRx-cRx)>0.04||Math.abs(tRy-cRy)>0.04||Date.now()-lastMove<400){
-      rafId=requestAnimationFrame(y6Loop);
-    }
-  }
-  function y6Kick(){if(!rafId&&!y6Paused())rafId=requestAnimationFrame(y6Loop)}
-  function onOri(e){
-    if(y6Paused()||e.beta==null||e.gamma==null)return;
-    const b=Math.max(-28,Math.min(28,(e.beta-38)));
-    const g=Math.max(-28,Math.min(28,e.gamma));
-    tRx=(-b/28)*10.5;
-    tRy=(g/28)*12;
-    lastMove=Date.now();
-    document.body.classList.add('y6-gyro-on');
-    y6Kick();
-  }
-  function y6StartGyroIfAllowed(){
-    if(gActive||!window.DeviceOrientationEvent||!y6FxOn())return;
-    if(typeof DeviceOrientationEvent.requestPermission==='function')return; // iOS needs user gesture
-    gActive=true;
-    window.addEventListener('deviceorientation',onOri,{passive:true});
-  }
-  window.y6ReqIosGyro=function(btn){
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      DeviceOrientationEvent.requestPermission().then(res=>{
-        if(res==='granted'){
-          gActive=true;
-          window.addEventListener('deviceorientation',onOri,{passive:true});
-          if(btn)btn.remove();
-          toast('🧭 3D Gyroscope Tilt enabled! / 3D टिल्ट चालू हो गया!');
-        }else toast('Permission denied / अनुमति नहीं मिली');
-      }).catch(()=>{});
-    }
-  };
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gActive)y6Kick()});
-  y6StartGyroIfAllowed();
-
-  // Attach 3D tilt + hover glare to ALL Home Grids & Cards + ID Card + Study Card
   function y6BindCardMouse(el){
     if(el.dataset.y6m)return;el.dataset.y6m='1';
     el.classList.add('y6-tilt');
@@ -6135,17 +6084,6 @@ rfInit();
       : (page==='idcard'||page==='studycard' ? '.wrap .card, #zidCard, .zid-card' : '');
     if(!sels)return;
     document.querySelectorAll(sels).forEach(y6BindCardMouse);
-    // On iOS Home, offer 1-tap Gyroscope button if not yet granted
-    if(page==='home'&&!gActive&&typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      const w=document.querySelector('#app .wrap');
-      if(w&&!document.getElementById('y6IosBtn')){
-        const b=document.createElement('button');
-        b.id='y6IosBtn';b.className='y6-ios-btn';b.type='button';
-        b.textContent='🧭 Enable 3D Gyroscope Tilt';
-        b.onclick=()=>y6ReqIosGyro(b);
-        w.insertBefore(b,w.firstChild);
-      }
-    }
   };
 
   // --- 3. Cover-Flow 3D Carousel Observer (Banners & Paid Batches) ---
