@@ -931,6 +931,113 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 .ban .track img.y6-bn-next{transform:scale(.92) rotateY(-15deg);opacity:.82}
 .ban .track img.y6-bn-act{transform:scale(1) rotateY(0deg);opacity:1}
 
+/* 14. Full-Site 3D Grids, Cards, Toggles, Chips, Blocks & Buttons (No Gyroscope, No Shimmer) */
+:root{--y6-edge:#c6d4fb;--y6-edge-g:#d4a500;--y6-sh:rgba(12,24,78,.13);--y6-sh2:rgba(12,24,78,.22);--y6-trk:#d8e1fa}
+:root[data-theme=dark]{--y6-edge:#070c22;--y6-edge-g:#8a6800;--y6-sh:rgba(0,0,0,.46);--y6-sh2:rgba(0,0,0,.66);--y6-trk:#1e2b57}
+
+/* 3D Grids / Tiles */
+.tiles,.grid,.stgrid{perspective:920px}
+.tile,.mtile,.stool{
+  transform-style:preserve-3d;
+  box-shadow:0 5px 0 var(--y6-edge),0 10px 18px var(--y6-sh),inset 0 1.5px 0 rgba(255,255,255,.72)!important;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),border-color .16s!important;
+}
+.tile{box-shadow:0 5px 0 rgba(212,165,0,.45),0 10px 20px var(--y6-sh),inset 0 1.5px 0 rgba(255,255,255,.82)!important}
+:root[data-theme=dark] .tile,:root[data-theme=dark] .mtile,:root[data-theme=dark] .stool{
+  box-shadow:0 5px 0 var(--y6-edge),0 10px 20px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.tile:hover,.mtile:hover,.stool:hover{
+  transform:translateY(-3px) rotateX(5deg) rotateY(-3deg);
+  box-shadow:0 7px 0 var(--y6-edge),0 15px 24px var(--y6-sh2),inset 0 1.5px 0 rgba(255,255,255,.85)!important;
+}
+.tile:hover{box-shadow:0 7px 0 rgba(212,165,0,.55),0 15px 26px var(--y6-sh2),inset 0 1.5px 0 rgba(255,255,255,.88)!important}
+.tile:active,.mtile:active,.stool:active{
+  transform:translateY(4px) scale(.97)!important;
+  box-shadow:0 1px 0 var(--y6-edge),0 3px 8px var(--y6-sh)!important;
+}
+.tile .e,.stool .e{
+  display:inline-grid;place-items:center;
+  transition:transform .2s cubic-bezier(.22,1.3,.36,1);
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));
+}
+.tile:hover .e,.stool:hover .e{transform:translateY(-3px) scale(1.08)}
+
+/* 3D Cards & Option Blocks */
+.card,.xpc,.vc,.soc,.opt{
+  box-shadow:0 5px 0 var(--y6-edge),0 11px 22px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.72);
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),border-color .16s;
+}
+:root[data-theme=dark] .card,:root[data-theme=dark] .xpc,:root[data-theme=dark] .vc,:root[data-theme=dark] .soc,:root[data-theme=dark] .opt{
+  box-shadow:0 5px 0 var(--y6-edge),0 12px 24px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.11);
+}
+a.card:active,.xpc:active,.vc:active,.soc:active,.opt:active{
+  transform:translateY(3.5px) scale(.985)!important;
+  box-shadow:0 1px 0 var(--y6-edge),0 4px 10px var(--y6-sh)!important;
+}
+
+/* 3D Physical Toggle Switches (Checkboxes) */
+input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;position:relative;vertical-align:middle;flex:none;
+  width:44px!important;height:24px!important;min-width:44px!important;min-height:24px!important;
+  border-radius:999px;border:none;cursor:pointer;margin:0 4px 0 0;padding:0;
+  background:var(--y6-trk);
+  box-shadow:inset 0 2.5px 5px rgba(0,0,0,.22),inset 0 -1px 2px rgba(255,255,255,.55),0 2px 0 var(--line);
+  transition:background .24s ease,box-shadow .24s ease;
+}
+input[type=checkbox]::after{
+  content:"";position:absolute;top:2.5px;left:2.5px;width:19px;height:19px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#ffffff 0%,#e2e8f0 72%,#cbd5e1 100%);
+  box-shadow:0 2.5px 4px rgba(0,0,0,.28),inset 0 1.5px 2.5px rgba(255,255,255,.95);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .24s;
+}
+input[type=checkbox]:checked{
+  background:linear-gradient(135deg,#2563eb,#16a34a);
+  box-shadow:inset 0 2.5px 5px rgba(0,0,0,.24),0 0 12px rgba(34,197,94,.4),0 2px 0 rgba(22,163,74,.4);
+}
+input[type=checkbox]:checked::after{
+  transform:translateX(20px) rotate(180deg);
+  background:radial-gradient(circle at 32% 28%,#ffffff 0%,#fef9c3 72%,#facc15 100%);
+}
+
+/* 3D Filter Chips */
+.chip{
+  box-shadow:0 3.5px 0 var(--y6-edge),0 6px 12px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.72);
+  transition:transform .14s cubic-bezier(.22,1.2,.36,1),box-shadow .14s ease,background .18s,color .18s;
+}
+:root[data-theme=dark] .chip{box-shadow:0 3.5px 0 var(--y6-edge),0 6px 12px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.1)}
+.chip:active{transform:translateY(3px)!important;box-shadow:0 .5px 0 var(--y6-edge)!important}
+.chip.on{
+  box-shadow:0 4px 0 #000042,0 8px 15px rgba(26,59,204,.32),inset 0 1.5px 0 rgba(255,255,255,.32);
+  transform:translateY(-1px);
+}
+
+/* 3D Pushable Action Buttons & Glossy Progress Bars */
+button.p,.btnlink{
+  box-shadow:0 4.5px 0 var(--y6-edge-g),0 9px 18px rgba(212,165,0,.35),inset 0 1.5px 0 rgba(255,255,255,.78)!important;
+  transition:transform .12s cubic-bezier(.22,1,.36,1),box-shadow .12s ease!important;
+}
+button.p:active,.btnlink:active{
+  transform:translateY(3.5px) scale(.98)!important;
+  box-shadow:0 1px 0 var(--y6-edge-g),0 3px 6px rgba(212,165,0,.25)!important;
+}
+button.s:not(.mtop button.s){
+  box-shadow:0 3.5px 0 var(--y6-edge),0 6px 12px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.72);
+  transition:transform .12s cubic-bezier(.22,1,.36,1),box-shadow .12s ease;
+}
+:root[data-theme=dark] button.s:not(.mtop button.s){box-shadow:0 3.5px 0 var(--y6-edge),0 6px 12px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.1)}
+button.s:not(.mtop button.s):active{
+  transform:translateY(3px) scale(.98);
+  box-shadow:0 .5px 0 var(--y6-edge);
+}
+.bar{height:10px;border-radius:999px;background:var(--y6-trk);box-shadow:inset 0 2px 4px rgba(0,0,0,.2)}
+.bar i{border-radius:999px;background:linear-gradient(90deg,var(--ac),#38bdf8,#22c55e);box-shadow:inset 0 1.5px 2px rgba(255,255,255,.55)}
+
+/* Respect 3D Effects OFF toggle cleanly */
+:root.y6-no-fx .tile,:root.y6-no-fx .mtile,:root.y6-no-fx .stool,:root.y6-no-fx .card,:root.y6-no-fx .xpc,:root.y6-no-fx .chip,:root.y6-no-fx button.p,:root.y6-no-fx button.s{
+  transform:none!important;transition:none!important;
+}
+
+
 /* 14. Custom Look: Accent Color, Card Style & Compact Density */
 :root[data-y6acc="emerald"]{--ac:#059669}
 :root[data-y6acc="violet"]{--ac:#7c3aed}
@@ -6059,7 +6166,7 @@ rfInit();
     el.classList.add('y6-tilt');
     if(getComputedStyle(el).position==='static')el.style.position='relative';
     el.addEventListener('pointermove',e=>{
-      if(e.pointerType==='touch'||y6Paused())return;
+      if(y6Paused())return;
       const rc=el.getBoundingClientRect();
       if(!rc.width||!rc.height)return;
       const px=(e.clientX-rc.left)/rc.width,py=(e.clientY-rc.top)/rc.height;
@@ -6078,11 +6185,10 @@ rfInit();
     });
   }
   window.y6AttachTilt=function(page){
-    if(!y6FxOn())return;
+    if(!y6FxOn()||page==='test'||page==='speedplay')return;
     const sels=page==='home'
       ? '.tiles .tile, .wrap .card, .wrap .xpc, .wrap .w5-fcard, .wrap .soc, .wrap .ban, .wrap .vc, .wrap .yrec-chip'
-      : (page==='idcard'||page==='studycard' ? '.wrap .card, #zidCard, .zid-card' : '');
-    if(!sels)return;
+      : '.tiles .tile, .wrap .mtile, .wrap .stool, .wrap .card, .wrap .xpc, #zidCard, .zid-card';
     document.querySelectorAll(sels).forEach(y6BindCardMouse);
   };
 
