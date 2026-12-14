@@ -599,7 +599,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 
 /* Ultra-Light 60fps 3D Slow Heartbeat Wave (single GPU transform layer per tile, zero repaint, smooth scroll) */
 #tl_smartstudy .e svg,#tl_formulas .e svg{animation:none!important}
-.tiles .tile .e{animation:yshSqBreathe 3.6s ease-in-out infinite;animation-delay:calc(var(--ti,0) * .24s);transform:translateZ(0)}
+.tiles .tile .e{animation:none}
 @keyframes yshSqBreathe{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
   24%{transform:translate3d(0,-2.5px,0) scale(1.09)}
@@ -806,18 +806,18 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 :root[data-y6theme="aurora"] #y6-bg,
 :root[data-y6theme="galaxy"] #y6-bg,
 :root[data-y6theme="ocean"] #y6-bg{opacity:1}
-:root[data-y6theme="aurora"] #y6-bg::before{content:"";position:absolute;inset:-35%;background:radial-gradient(circle at 20% 25%,rgba(16,185,129,.26),transparent 46%),radial-gradient(circle at 80% 30%,rgba(59,130,246,.24),transparent 48%),radial-gradient(circle at 50% 80%,rgba(168,85,247,.22),transparent 52%);filter:blur(32px);animation:y6Aurora 14s ease-in-out infinite alternate}
-:root[data-y6theme="galaxy"] #y6-bg::before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle at 25% 20%,rgba(99,102,241,.28),transparent 45%),radial-gradient(circle at 75% 70%,rgba(236,72,153,.20),transparent 48%),radial-gradient(circle at 60% 25%,rgba(56,189,248,.18),transparent 40%);filter:blur(26px);animation:y6Galaxy 18s linear infinite}
+:root[data-y6theme="aurora"] #y6-bg::before{content:"";position:absolute;inset:-35%;background:radial-gradient(circle at 20% 25%,rgba(16,185,129,.26),transparent 46%),radial-gradient(circle at 80% 30%,rgba(59,130,246,.24),transparent 48%),radial-gradient(circle at 50% 80%,rgba(168,85,247,.22),transparent 52%);animation:y6Aurora 14s ease-in-out infinite alternate}
+:root[data-y6theme="galaxy"] #y6-bg::before{content:"";position:absolute;inset:-25%;background:radial-gradient(circle at 25% 20%,rgba(99,102,241,.28),transparent 45%),radial-gradient(circle at 75% 70%,rgba(236,72,153,.20),transparent 48%),radial-gradient(circle at 60% 25%,rgba(56,189,248,.18),transparent 40%);animation:y6Galaxy 18s linear infinite}
 :root[data-y6theme="galaxy"] #y6-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 15% 22%,rgba(255,255,255,.75),transparent),radial-gradient(1.5px 1.5px at 42% 68%,rgba(255,255,255,.65),transparent),radial-gradient(2px 2px at 78% 31%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 88% 76%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 28% 84%,rgba(255,255,255,.7),transparent);animation:y6Twinkle 4s ease-in-out infinite alternate}
-:root[data-y6theme="ocean"] #y6-bg::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 75%,rgba(6,182,212,.26),transparent 50%),radial-gradient(circle at 75% 25%,rgba(37,99,235,.22),transparent 48%),radial-gradient(circle at 50% 50%,rgba(20,184,166,.18),transparent 55%);filter:blur(28px);animation:y6Ocean 11s ease-in-out infinite alternate}
+:root[data-y6theme="ocean"] #y6-bg::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 75%,rgba(6,182,212,.26),transparent 50%),radial-gradient(circle at 75% 25%,rgba(37,99,235,.22),transparent 48%),radial-gradient(circle at 50% 50%,rgba(20,184,166,.18),transparent 55%);animation:y6Ocean 11s ease-in-out infinite alternate}
 @keyframes y6Aurora{0%{transform:translate3d(-4%,-3%,0) rotate(0deg) scale(1)}100%{transform:translate3d(4%,4%,0) rotate(8deg) scale(1.08)}}
 @keyframes y6Galaxy{0%{transform:rotate(0deg) scale(1.05)}100%{transform:rotate(360deg) scale(1.05)}}
 @keyframes y6Twinkle{0%{opacity:.35}100%{opacity:.95}}
 @keyframes y6Ocean{0%{transform:translate3d(0,3%,0) scale(1)}100%{transform:translate3d(0,-4%,0) scale(1.06)}}
 
 /* 2. 3D Tilt Cards + Home Gyroscope & Glare */
-.y6-tilt{transform-style:preserve-3d;will-change:transform;transition:transform .14s cubic-bezier(.2,.8,.2,1);transform:perspective(760px) rotateX(var(--y6-lrx,var(--y6-rx,0deg))) rotateY(var(--y6-lry,var(--y6-ry,0deg))) translateZ(0)}.tiles .tile.y6-tilt:hover,.y6-tilt:hover{transform:perspective(760px) rotateX(var(--y6-lrx,var(--y6-rx,0deg))) rotateY(var(--y6-lry,var(--y6-ry,0deg))) translateY(-2px)}
-.y6-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--y6-go,0);background:radial-gradient(circle at var(--y6-lgx,var(--y6-gx,50%)) var(--y6-lgy,var(--y6-gy,50%)),rgba(255,255,255,.32) 0%,rgba(255,255,255,.06) 38%,transparent 68%);transition:opacity .25s ease;z-index:4}
+.y6-tilt{transition:transform .14s cubic-bezier(.2,.8,.2,1)}.y6-tilt.y6-tilting{transform:perspective(760px) rotateX(var(--y6-lrx,0deg)) rotateY(var(--y6-lry,0deg)) translateY(-2px)}
+@media(hover:hover){.y6-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--y6-go,0);background:radial-gradient(circle at var(--y6-lgx,50%) var(--y6-lgy,50%),rgba(255,255,255,.3) 0%,rgba(255,255,255,.05) 38%,transparent 68%);transition:opacity .2s ease;z-index:4}}
 
 /* 3. Cover-Flow 3D Carousel (Banners & Paid Batches) */
 .y6-cf-wrap{position:relative;perspective:900px;margin:10px 0 14px}
@@ -938,7 +938,6 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 /* 3D Grids / Tiles */
 .tiles,.grid,.stgrid{perspective:920px}
 .tile,.mtile,.stool{
-  transform-style:preserve-3d;
   box-shadow:0 5px 0 var(--y6-edge),0 10px 18px var(--y6-sh),inset 0 1.5px 0 rgba(255,255,255,.72)!important;
   transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),border-color .16s!important;
 }
@@ -1047,7 +1046,7 @@ button.s:not(.mtop button.s):active{
 :root[data-theme="dark"][data-y6acc="violet"]{--ac:#a78bfa}
 :root[data-theme="dark"][data-y6acc="crimson"]{--ac:#f87171}
 :root[data-theme="dark"][data-y6acc="amber"]{--ac:#fbbf24}
-:root[data-y6card="glass"] .card,:root[data-y6card="glass"] .tile{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.55)!important}
+:root[data-y6card="glass"] .card,:root[data-y6card="glass"] .tile{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.55)!important}
 :root[data-theme="dark"][data-y6card="glass"] .card,:root[data-theme="dark"][data-y6card="glass"] .tile{background:rgba(15,23,54,.68)!important;border-color:rgba(148,163,184,.28)!important}
 :root[data-y6card="flat"] .card,:root[data-y6card="flat"] .tile{box-shadow:none!important}
 :root[data-y6dens="compact"] .card{padding:10px 12px;margin:7px 0;border-radius:12px}
@@ -2667,18 +2666,20 @@ function w5StartFestFx(fx,cols){
  const dMoon=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.arc(0,0,r,.35*Math.PI,1.65*Math.PI,false);ctx.arc(r*.38,0,r*.76,1.55*Math.PI,.45*Math.PI,true);ctx.closePath();ctx.fill();ctx.restore();};
  const dPetal=(x,y,r,rot)=>{ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(0,-r);ctx.bezierCurveTo(r*.85,-r*.45,r*.7,r*.75,0,r);ctx.bezierCurveTo(-r*.7,r*.75,-r*.85,-r*.45,0,-r);ctx.closePath();ctx.fill();ctx.restore();};
  const dBolt=(x,y,r)=>{ctx.beginPath();ctx.moveTo(x+r*.2,y-r*1.3);ctx.lineTo(x-r*.65,y+r*.08);ctx.lineTo(x+r*.05,y+r*.08);ctx.lineTo(x-r*.28,y+r*1.3);ctx.lineTo(x+r*.72,y-r*.12);ctx.lineTo(x+.02*r,y-r*.12);ctx.closePath();ctx.fill();};
- card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`rotateX(${(((e.clientY-r.top)/r.height-.5)*-10).toFixed(1)}deg) rotateY(${(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)}deg)`;};
+ card.onpointermove=e=>{if(e.pointerType==='touch')return;const r=card.getBoundingClientRect();card.style.transform=`rotateX(${(((e.clientY-r.top)/r.height-.5)*-8).toFixed(1)}deg) rotateY(${(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)}deg)`;};
  card.onpointerleave=()=>{card.style.transform='';};
- const loop=()=>{
+ let lastMs=0;
+ const loop=ms=>{
   if(!document.getElementById('w5FestCvs')){window._festRaf=0;if(window._festRz){window.removeEventListener('resize',window._festRz);window._festRz=null;}return;}
-  if(!document.hidden&&!window._yshScr){
+  if(!document.hidden&&!window._yshScr&&(!lastMs||ms-lastMs>=32)){
+   lastMs=ms;
    fr++;ctx.clearRect(0,0,cw,ch);
    if(fx==='fireworks'){
     if(fr%36===0&&ps.length<44)burst();
     for(let i=ps.length-1;i>=0;i--){
      const p=ps[i];p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.028;p.l--;p.a=Math.max(0,p.l/p.ml);
      if(p.l<=0){ps.splice(i,1);continue;}
-     ctx.save();ctx.globalAlpha=p.a;ctx.strokeStyle=p.c;ctx.lineWidth=1.8;ctx.lineCap='round';ctx.shadowColor=p.c;ctx.shadowBlur=6;
+     ctx.save();ctx.globalAlpha=p.a;ctx.strokeStyle=p.c;ctx.lineWidth=1.8;ctx.lineCap='round';
      ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,1.1,0,Math.PI*2);ctx.fill();ctx.restore();
     }
@@ -2706,7 +2707,7 @@ function w5StartFestFx(fx,cols){
      }else if(fx==='flames'){
       p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.06+p.ph)*.4;
       if(p.y<-12){ps[i]=mk(false);ctx.restore();continue;}
-      ctx.globalAlpha=p.a*(.72+Math.sin(fr*.2+p.ph)*.28);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=7;
+      ctx.globalAlpha=p.a*(.72+Math.sin(fr*.2+p.ph)*.28);ctx.fillStyle=p.c;
       if(p.st)dStar(p.x,p.y,p.r*1.1);else dFlame(p.x,p.y,p.r);
      }else if(fx==='tricolor'){
       p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.fl+=p.vf;
@@ -2720,7 +2721,7 @@ function w5StartFestFx(fx,cols){
      }else if(fx==='crescent'){
       p.y+=p.vy;p.x+=p.vx;
       if(p.y<-12){ps[i]=mk(false);ctx.restore();continue;}
-      ctx.globalAlpha=p.a*(.65+Math.sin(fr*.08+p.ph)*.35);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=6;
+      ctx.globalAlpha=p.a*(.65+Math.sin(fr*.08+p.ph)*.35);ctx.fillStyle=p.c;
       if(p.mn)dMoon(p.x,p.y,p.r,p.rot);else dStar(p.x,p.y,p.r*.85);
      }else if(fx==='petals'){
       p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.04+p.ph)*.45;p.rot+=p.vr;
@@ -2729,26 +2730,26 @@ function w5StartFestFx(fx,cols){
      }else if(fx==='energy'){
       p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.09+p.ph)*.5;
       if(p.y<-14){ps[i]=mk(false);ctx.restore();continue;}
-      ctx.globalAlpha=p.a*(.68+Math.sin(fr*.22+p.ph)*.32);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=8;
+      ctx.globalAlpha=p.a*(.68+Math.sin(fr*.22+p.ph)*.32);ctx.fillStyle=p.c;
       if(p.kind==='bolt')dBolt(p.x,p.y,p.r*1.15);else{ctx.beginPath();ctx.arc(p.x,p.y,p.r*.55,0,Math.PI*2);ctx.fill();}
      }else if(fx==='nature'){
       p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.04+p.ph)*.5;p.rot+=p.vr;
       if(p.y>ch+12||p.x>cw+14){ps[i]=mk(false);ctx.restore();continue;}
       ctx.globalAlpha=p.a;ctx.fillStyle=p.c;
-      if(p.drop){ctx.shadowColor=p.c;ctx.shadowBlur=5;dFlame(p.x,p.y,p.r*.65);}else dPetal(p.x,p.y,p.r*1.05,p.rot);
+      if(p.drop){dFlame(p.x,p.y,p.r*.65);}else dPetal(p.x,p.y,p.r*1.05,p.rot);
      }else if(fx==='pulse'){
       p.r+=p.gr;const pr=p.r/p.mr;
       if(pr>=1){ps[i]=mk(false);ctx.restore();continue;}
-      ctx.globalAlpha=(1-pr)*p.a;ctx.strokeStyle=p.c;ctx.lineWidth=1.5;ctx.shadowColor=p.c;ctx.shadowBlur=6;
+      ctx.globalAlpha=(1-pr)*p.a;ctx.strokeStyle=p.c;ctx.lineWidth=1.5;
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.stroke();
      }else if(fx==='orbit'){
       p.ang+=p.va;const x=p.cx+Math.cos(p.ang)*p.rx,y=p.cy+Math.sin(p.ang)*p.ry,dep=.55+.45*Math.sin(p.ang);
-      ctx.globalAlpha=p.a*dep;ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=6;
+      ctx.globalAlpha=p.a*dep;ctx.fillStyle=p.c;
       ctx.beginPath();ctx.arc(x,y,p.r*dep,0,Math.PI*2);ctx.fill();
      }else if(fx==='sparks'){
       p.y+=p.vy;p.x+=p.vx+Math.sin(fr*.05+p.ph)*.3;
       if(p.y<-12){ps[i]=mk(false);ctx.restore();continue;}
-      ctx.globalAlpha=p.a*(.55+Math.sin(fr*.14+p.ph)*.45);ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=7;
+      ctx.globalAlpha=p.a*(.55+Math.sin(fr*.14+p.ph)*.45);ctx.fillStyle=p.c;
       dStar(p.x,p.y,p.r);
      }else{
       p.x+=p.vx;p.y+=p.vy;if(p.x>cw+10)p.x=-8;if(p.y<-10)p.y=ch+8;
@@ -5292,7 +5293,7 @@ function applyTheme(d){const h=document.documentElement;if(d)h.setAttribute('dat
 function toggleTheme(){applyTheme(!themeDark());const e=document.getElementById('thm');if(e){e.classList.remove('ysh-spin');void e.offsetWidth;e.classList.add('ysh-spin')}}
 window._yshScr=false;let _yshScrT=0;window.addEventListener('scroll',()=>{window._yshScr=true;clearTimeout(_yshScrT);_yshScrT=setTimeout(()=>{window._yshScr=false},160)},{passive:true});
 function spaceSize(){const c=SP.c,d=1;SP.w=innerWidth;SP.h=innerHeight;c.width=Math.round(SP.w*d);c.height=Math.round(SP.h*d);SP.x.setTransform(d,0,0,d,0,0);
- SP.stars=Array.from({length:Math.min(Math.round(SP.w*SP.h/9000),170)},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:Math.random()*1.2+.3,p:Math.random()*6.28,s:.5+Math.random()*1.3}));
+ SP.stars=Array.from({length:Math.min(Math.round(SP.w*SP.h/9000),SP.w<600?65:140)},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:Math.random()*1.2+.3,p:Math.random()*6.28,s:.5+Math.random()*1.3}));
  SP.ast=Array.from({length:4},()=>({x:Math.random()*SP.w,y:Math.random()*SP.h,r:8+Math.random()*10,vx:3+Math.random()*5,vy:1+Math.random()*3,rot:Math.random()*6,vr:(Math.random()-.5)*.2,sh:Array.from({length:7},()=>.75+Math.random()*.35)}));spaceDraw(0)}
 function spaceDraw(t){const x=SP.x;if(!x)return;x.clearRect(0,0,SP.w,SP.h);
  for(const s of SP.stars){x.globalAlpha=.35+.65*Math.abs(Math.sin(t*s.s*.7+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
@@ -6174,26 +6175,26 @@ rfInit();
 
   // --- 2. Desktop Mouse 3D Hover Tilt Engine (Gyroscope removed) ---
   function y6Paused(){return document.hidden||!y6FxOn()||!!document.querySelector('#mtest.live')}
+  const _y6CanHover=!!(window.matchMedia&&matchMedia('(hover:hover)').matches);
   function y6BindCardMouse(el){
-    if(el.dataset.y6m)return;el.dataset.y6m='1';
+    if(!_y6CanHover||el.dataset.y6m)return;el.dataset.y6m='1';
     el.classList.add('y6-tilt');
-    if(getComputedStyle(el).position==='static')el.style.position='relative';
     el.addEventListener('pointermove',e=>{
-      if(y6Paused())return;
+      if(e.pointerType==='touch'||y6Paused())return;
       const rc=el.getBoundingClientRect();
       if(!rc.width||!rc.height)return;
       const px=(e.clientX-rc.left)/rc.width,py=(e.clientY-rc.top)/rc.height;
-      el.style.setProperty('--y6-lrx',((0.5-py)*12).toFixed(2)+'deg');
-      el.style.setProperty('--y6-lry',((px-0.5)*14).toFixed(2)+'deg');
-      el.style.setProperty('--y6-lgx',(px*100).toFixed(1)+'%');
-      el.style.setProperty('--y6-lgy',(py*100).toFixed(1)+'%');
-      el.style.setProperty('--y6-go','0.85');
+      el.classList.add('y6-tilting');
+      el.style.setProperty('--y6-lrx',((0.5-py)*10).toFixed(1)+'deg');
+      el.style.setProperty('--y6-lry',((px-0.5)*12).toFixed(1)+'deg');
+      el.style.setProperty('--y6-lgx',(px*100).toFixed(0)+'%');
+      el.style.setProperty('--y6-lgy',(py*100).toFixed(0)+'%');
+      el.style.setProperty('--y6-go','0.75');
     },{passive:true});
     el.addEventListener('pointerleave',()=>{
+      el.classList.remove('y6-tilting');
       el.style.removeProperty('--y6-lrx');
       el.style.removeProperty('--y6-lry');
-      el.style.removeProperty('--y6-lgx');
-      el.style.removeProperty('--y6-lgy');
       el.style.setProperty('--y6-go','0');
     });
   }
