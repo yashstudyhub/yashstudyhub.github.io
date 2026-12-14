@@ -449,7 +449,7 @@ html.land main.content>*{animation:none;transform:none}
   transition:transform .12s ease,box-shadow .12s ease;
   
 }
-.tile .e{box-shadow:0 3px 0 rgba(212,178,51,.35),inset 0 1px 0 rgba(255,255,255,.8);filter:drop-shadow(0 2px 2px rgba(0,0,0,.14))}
+.tile .e{box-shadow:0 3px 0 rgba(212,178,51,.35),inset 0 1px 0 rgba(255,255,255,.8);}
 .tile:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d4b233,0 13px 22px rgba(0,0,102,.16),inset 0 1.5px 0 rgba(255,255,255,.95)}
 .tile:active{transform:translateY(3.5px)!important;box-shadow:0 1px 0 #d4b233,0 2px 5px rgba(0,0,102,.12)!important}
 :root[data-theme=dark] .tile{box-shadow:0 5px 0 #6e5910,0 10px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.16)}
@@ -526,7 +526,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 /* 4 Smart Category Colour Families + 3D Clay/Plush Tiles */
 .tiles{gap:11px 10px!important}
 .tiles .tile{
-  position:relative;overflow:hidden;contain:layout style paint;border-radius:18px!important;
+  position:relative;overflow:hidden;border-radius:18px!important;
   padding:12px 6px 10px!important;gap:7px!important;
   border:1.5px solid var(--yt-border,rgba(59,130,246,.34))!important;
   box-shadow:0 4px 0 var(--yt-bevel,#93c5fd),0 8px 16px var(--yt-shadow,rgba(37,99,235,.14)),inset 0 1.5px 0 rgba(255,255,255,.88)!important;
@@ -618,7 +618,7 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 .wrap .card,.wrap .cacard,.wrap .passage{font-size:calc(15px * var(--yz))}
 body.intest #mtest .qtext,body.intest #mtest .opt{font-size:calc(15px * var(--yz))}
 /* Prevent horizontal overflow/fluctuation across all phone/tablet/laptop widths */
-main.content,.wrap{overflow-x:hidden}
+main.content,.wrap{overflow-x:clip}
 /* Narrow phone (320px-360px) 4-button Mock Test bottom bar fit */
 .mbar{gap:6px;padding:8px}
 .mbar button{flex:1;min-width:0;padding:8px 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -909,8 +909,8 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 .y6-sw-badge.no{right:12px;color:#d97706;border-color:#d97706;background:rgba(217,119,6,.12);transform:rotate(10deg)}
 
 /* 12. Smooth Page Transitions */
-@keyframes y6PageIn{from{opacity:.55;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-.y6-page-in{animation:y6PageIn .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes y6PageIn{from{opacity:.72}to{opacity:1}}
+.y6-page-in{animation:y6PageIn .15s ease-out}
 ::view-transition-old(root){animation:y6VtOut .18s ease forwards}
 ::view-transition-new(root){animation:y6VtIn .22s ease forwards}
 @keyframes y6VtOut{to{opacity:.4;transform:scale(.985)}}
@@ -936,14 +936,13 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 :root[data-theme=dark]{--y6-edge:#070c22;--y6-edge-g:#8a6800;--y6-sh:rgba(0,0,0,.46);--y6-sh2:rgba(0,0,0,.66);--y6-trk:#1e2b57}
 
 /* 3D Grids / Tiles */
-.tiles,.grid,.stgrid{perspective:920px}
 .tile,.mtile,.stool{
-  box-shadow:0 5px 0 var(--y6-edge),0 10px 18px var(--y6-sh),inset 0 1.5px 0 rgba(255,255,255,.72)!important;
+  box-shadow:0 4px 0 var(--y6-edge),0 5px 10px var(--y6-sh)!important;
   transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),border-color .16s!important;
 }
-.tile{box-shadow:0 5px 0 rgba(212,165,0,.45),0 10px 20px var(--y6-sh),inset 0 1.5px 0 rgba(255,255,255,.82)!important}
+.tile{box-shadow:0 4px 0 rgba(212,165,0,.45),0 5px 10px var(--y6-sh)!important}
 :root[data-theme=dark] .tile,:root[data-theme=dark] .mtile,:root[data-theme=dark] .stool{
-  box-shadow:0 5px 0 var(--y6-edge),0 10px 20px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  box-shadow:0 4px 0 var(--y6-edge),0 5px 10px var(--y6-sh)!important;
 }
 .tile:hover,.mtile:hover,.stool:hover{
   transform:translateY(-3px) rotateX(5deg) rotateY(-3deg);
@@ -957,17 +956,17 @@ nav.bn a.on::after{content:"";position:absolute;left:22%;right:22%;bottom:3px;he
 .tile .e,.stool .e{
   display:inline-grid;place-items:center;
   transition:transform .2s cubic-bezier(.22,1.3,.36,1);
-  filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));
+  
 }
 .tile:hover .e,.stool:hover .e{transform:translateY(-3px) scale(1.08)}
 
 /* 3D Cards & Option Blocks */
 .card,.xpc,.vc,.soc,.opt{
-  box-shadow:0 5px 0 var(--y6-edge),0 11px 22px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.72);
+  box-shadow:0 4px 0 var(--y6-edge),0 5px 10px var(--y6-sh);
   transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s cubic-bezier(.22,1,.36,1),border-color .16s;
 }
 :root[data-theme=dark] .card,:root[data-theme=dark] .xpc,:root[data-theme=dark] .vc,:root[data-theme=dark] .soc,:root[data-theme=dark] .opt{
-  box-shadow:0 5px 0 var(--y6-edge),0 12px 24px var(--y6-sh),inset 0 1px 0 rgba(255,255,255,.11);
+  box-shadow:0 4px 0 var(--y6-edge),0 5px 10px var(--y6-sh);
 }
 a.card:active,.xpc:active,.vc:active,.soc:active,.opt:active{
   transform:translateY(3.5px) scale(.985)!important;
@@ -5375,7 +5374,7 @@ async function route(){
   if(my!==window.RT)return;
   const _doRender=()=>{
    app.innerHTML=(p=='home'?'':topBar())+body;
-   if(typeof y6FxOn==='function'&&y6FxOn()&&!['test','revmock','fmq'].includes(p)){app.classList.remove('y6-page-in');void app.offsetWidth;app.classList.add('y6-page-in')}
+   if(typeof y6FxOn==='function'&&y6FxOn()&&!['test','revmock','fmq'].includes(p)){app.classList.remove('y6-page-in');void app.offsetWidth;app.classList.add('y6-page-in');clearTimeout(window._y6PinT);window._y6PinT=setTimeout(()=>app.classList.remove('y6-page-in'),180)}
    if(p=='home'){initHome();qDot();fmDot();dlDot();mcDot();dlHomeBadge()}
    if(p=='downloads')dlListDraw();
    if(p=='dlview'&&a)dlOpenView(a);
