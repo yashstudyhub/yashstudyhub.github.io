@@ -599,7 +599,11 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
 
 /* Ultra-Light 60fps 3D Slow Heartbeat Wave (single GPU transform layer per tile, zero repaint, smooth scroll) */
 #tl_smartstudy .e svg,#tl_formulas .e svg{animation:none!important}
-.tiles .tile .e{animation:none}
+.tiles .tile .e{animation:yshSqBreathe 3.2s cubic-bezier(.37,0,.63,1) infinite}
+.tiles .tile:nth-child(3n+2) .e{animation-delay:.35s}
+.tiles .tile:nth-child(3n+3) .e{animation-delay:.7s}
+.tiles .tile:nth-child(even) .e{animation-duration:3.5s}
+:root.y6-no-fx .tiles .tile .e{animation:none!important}
 @keyframes yshSqBreathe{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
   24%{transform:translate3d(0,-2.5px,0) scale(1.09)}
