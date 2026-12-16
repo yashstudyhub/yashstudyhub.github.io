@@ -4255,8 +4255,9 @@ async board(id){const s=await db.collection('mockScores').doc(id).collection('sc
 async profile(){const d=await db.doc('students/'+auth.currentUser.uid).get().then(x=>x.data()||{}).catch(()=>({}));const ex=J.get('exam',null),g=goalVal();
  const known=QUALS.includes(d.qualification),qs=d.qualification?(known?d.qualification:'Other'):'',qo=known?'':(d.qualification||''),mine=Array.isArray(d.exams)?d.exams:[];
  const opt=(a,v)=>'<option value="">Select</option>'+a.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('');
- return wrap(`<h2 class="pageTitle">My Profile</h2>${pfFormHtml(d,false)}
+ return wrap(`<h2 class="pageTitle">My Profile</h2>
  ${adminPending()?'<div class="card"><b>Admin</b><div class="row"><a class="btnlink" href="#/admin">Admin Panel (Grants, Videos, PDFs, Queries, Banners, Notify)</a></div></div>':''}
+ ${pfFormHtml(d,false)}
  <div class="card"><b>Exam countdown</b><input id="en" placeholder="Exam name / परीक्षा का नाम" value="${esc(ex?.name||'')}"><input id="ed" type="date" value="${esc(ex?.date||'')}"><div class="row"><button class="p" onclick="saveExam()">Save</button><button class="s" onclick="J.set('exam',null);route()">Remove</button></div></div>
  <div class="card"><b>Daily goal (questions)</b><select id="gl" style="width:100%;margin:6px 0">${GOALS.map(o=>`<option value="${o}" ${o==g?"selected":""}>${o} questions per day / ${o} सवाल प्रतिदिन</option>`).join("")}</select><button class="p" onclick="saveGoal()">Save</button></div>
  <div class="card"><b>Theme / थीम</b><div class="row" style="flex-wrap:wrap;gap:8px"><button class="s" onclick="toggleTheme();route()">${themeDark()?'☀️ Light theme':'🌙 Dark theme'}</button><button class="s" onclick="y6FxToggle()">${(typeof y6FxOn==='function'&&y6FxOn())?'✨ 3D Effects: ON':'⚡ 3D Effects: OFF'}</button></div><div class="chips" style="margin-top:8px">${[['default','Default'],['aurora','🌌 Aurora'],['galaxy','✨ Galaxy'],['ocean','🌊 Ocean']].map(x=>`<a class="chip ${(typeof y6ThemeGet==='function'?y6ThemeGet():'default')==x[0]?'on':''}" onclick="y6ThemeSet('${x[0]}')">${x[1]}</a>`).join('')}</div>
