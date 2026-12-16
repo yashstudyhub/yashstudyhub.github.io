@@ -6317,20 +6317,47 @@ rfInit();
   };
 
   // --- 3. Cover-Flow 3D Carousel Observer (Banners & Paid Batches) ---
-  window.y6InitCoverFlow=function(trackId){
+  window._y6CfTimers=window._y6CfTimers||{};
+  window.y6InitCoverFlow=function(trackId,autoMs){
+    if(window._y6CfTimers[trackId]){clearInterval(window._y6CfTimers[trackId]);delete window._y6CfTimers[trackId];}
     const trk=document.getElementById(trackId);if(!trk)return;
     const cards=[...trk.querySelectorAll('.y6-cf-card')];if(!cards.length)return;
+    let cur=0,paused=false,resumeT=0,autoLock=0;
+    const setAct=(idx)=>{
+      cur=idx;
+      cards.forEach((c,i)=>{
+        c.classList.toggle('y6-cf-act',i===idx);
+        c.classList.toggle('y6-cf-prev',i<idx);
+      });
+    };
     const upd=()=>{
+      if(Date.now()<autoLock)return;
       const mid=trk.scrollLeft+trk.clientWidth/2;
       let best=0,bestD=1e9;
       cards.forEach((c,i)=>{const cm=c.offsetLeft+c.offsetWidth/2,d=Math.abs(cm-mid);if(d<bestD){bestD=d;best=i}});
-      cards.forEach((c,i)=>{
-        c.classList.toggle('y6-cf-act',i===best);
-        c.classList.toggle('y6-cf-prev',i<best);
-      });
+      setAct(best);
     };
     trk.addEventListener('scroll',upd,{passive:true});
     setTimeout(upd,60);
+    if(autoMs&&cards.length>=2){
+      const pause=()=>{paused=true;clearTimeout(resumeT);};
+      const resume=()=>{clearTimeout(resumeT);resumeT=setTimeout(()=>{paused=false;},autoMs);};
+      trk.addEventListener('touchstart',pause,{passive:true});
+      trk.addEventListener('touchend',resume,{passive:true});
+      trk.addEventListener('touchcancel',resume,{passive:true});
+      trk.addEventListener('mouseenter',pause,{passive:true});
+      trk.addEventListener('mouseleave',resume,{passive:true});
+      window._y6CfTimers[trackId]=setInterval(()=>{
+        if(!document.body.contains(trk)){clearInterval(window._y6CfTimers[trackId]);delete window._y6CfTimers[trackId];return;}
+        if(paused||document.hidden||window._yshScr)return;
+        const next=(cur+1)%cards.length;
+        const c=cards[next];
+        const left=Math.max(0,c.offsetLeft-(trk.clientWidth-c.offsetWidth)/2);
+        autoLock=Date.now()+600;
+        setAct(next);
+        trk.scrollTo({left,behavior:'smooth'});
+      },autoMs);
+    }
   };
 
   // --- 4. 3D Trophy Room (#/trophyroom) ---
@@ -6688,7 +6715,7 @@ rfInit();
     y6OwlSync(p);
     if(p==='home'||p==='idcard'||p==='studycard')setTimeout(()=>y6AttachTilt(p),40);
     if(p==='home')setTimeout(()=>y6InitBannerCoverFlow(),60);
-    if(p==='batches')setTimeout(()=>y6InitCoverFlow('y6BatchCf'),40);
+    if(p==='batches')setTimeout(()=>y6InitCoverFlow('y6BatchCf',2000),40);
   };
 })();
 </script>
