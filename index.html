@@ -828,6 +828,29 @@ nav.bn::before,.topbar img,.w5-fsh,.w5-fring,.tiles .tile .rdot::after{animation
 @media(hover:hover){.y6-tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--y6-go,0);background:radial-gradient(circle at var(--y6-lgx,50%) var(--y6-lgy,50%),rgba(255,255,255,.3) 0%,rgba(255,255,255,.05) 38%,transparent 68%);transition:opacity .2s ease;z-index:4}}
 
 /* 3. Cover-Flow 3D Carousel (Banners & Paid Batches) */
+
+/* Colourful Paid Batch Cards (Carousel + List, Light & Dark) */
+.ysh-bc-1{--bc-bg:linear-gradient(135deg,#eff6ff 0%,#dbeafe 100%);--bc-bd:#3b82f6;--bc-edge:#93c5fd;--bc-ac:#1d4ed8}
+.ysh-bc-2{--bc-bg:linear-gradient(135deg,#ecfdf5 0%,#ccfbf1 100%);--bc-bd:#14b8a6;--bc-edge:#5eead4;--bc-ac:#0f766e}
+.ysh-bc-3{--bc-bg:linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%);--bc-bd:#8b5cf6;--bc-edge:#c4b5fd;--bc-ac:#6d28d9}
+.ysh-bc-4{--bc-bg:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);--bc-bd:#f59e0b;--bc-edge:#fcd34d;--bc-ac:#b45309}
+.ysh-bc-5{--bc-bg:linear-gradient(135deg,#fff1f2 0%,#ffe4e6 100%);--bc-bd:#f43f5e;--bc-edge:#fda4af;--bc-ac:#be123c}
+.ysh-bc-owned{--bc-bg:linear-gradient(135deg,#ecfdf5 0%,#dcfce7 100%);--bc-bd:#16a34a;--bc-edge:#86efac;--bc-ac:#15803d}
+:root[data-theme="dark"] .ysh-bc-1{--bc-bg:linear-gradient(135deg,#0f1d3a 0%,#172554 100%);--bc-bd:#60a5fa;--bc-edge:#1e3a8a;--bc-ac:#93c5fd}
+:root[data-theme="dark"] .ysh-bc-2{--bc-bg:linear-gradient(135deg,#092626 0%,#134e4a 100%);--bc-bd:#2dd4bf;--bc-edge:#115e59;--bc-ac:#5eead4}
+:root[data-theme="dark"] .ysh-bc-3{--bc-bg:linear-gradient(135deg,#1e1338 0%,#2e1065 100%);--bc-bd:#a78bfa;--bc-edge:#4c1d95;--bc-ac:#c4b5fd}
+:root[data-theme="dark"] .ysh-bc-4{--bc-bg:linear-gradient(135deg,#2b1a09 0%,#451a03 100%);--bc-bd:#fbbf24;--bc-edge:#78350f;--bc-ac:#fde68a}
+:root[data-theme="dark"] .ysh-bc-5{--bc-bg:linear-gradient(135deg,#2d0e1a 0%,#4c0519 100%);--bc-bd:#fb7185;--bc-edge:#881337;--bc-ac:#fda4af}
+:root[data-theme="dark"] .ysh-bc-owned{--bc-bg:linear-gradient(135deg,#092718 0%,#14532d 100%);--bc-bd:#4ade80;--bc-edge:#166534;--bc-ac:#86efac}
+.y6-cf-card.ysh-bcard{background:var(--bc-bg)!important;border:1.5px solid var(--bc-bd)!important;border-top:4px solid var(--bc-bd)!important;box-shadow:0 4px 0 var(--bc-edge),0 6px 14px var(--y6-sh)!important}
+.card.cr.ysh-bcard{background:var(--bc-bg)!important;border:1.5px solid var(--bc-bd)!important;border-left:5px solid var(--bc-bd)!important;box-shadow:0 4px 0 var(--bc-edge),0 5px 10px var(--y6-sh)!important}
+.ysh-bpills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ysh-bpill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.76);border:1px solid rgba(15,23,42,.08);color:var(--tx);line-height:1.35}
+:root[data-theme="dark"] .ysh-bpill{background:rgba(15,23,42,.5);border-color:rgba(255,255,255,.14);color:#f1f5f9}
+.ysh-bpill.m{color:var(--bc-ac);border-color:var(--bc-bd)}
+.ysh-bpr{font-size:13px;font-weight:900;color:#fff!important;background:var(--bc-bd);padding:4px 11px;border-radius:999px;white-space:nowrap}
+.ysh-bunl{font-size:11.5px;font-weight:800;color:#fff!important;background:linear-gradient(135deg,#16a34a,#15803d);padding:4px 10px;border-radius:999px;white-space:nowrap}
+
 .y6-cf-wrap{position:relative;perspective:900px;margin:10px 0 14px}
 .y6-cf-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .y6-cf-track::-webkit-scrollbar{display:none}
@@ -4138,10 +4161,12 @@ async pdf(l,t,ext=true){const u=decodeURIComponent(l).trim(),ti=decodeURICompone
 async pdfb(l,t){return this.pdf(l,t,false)},
 async downloads(){return wrap(back+`<h2 class="pageTitle">Downloads / मेरे डाउनलोड्स</h2><input id="dlq" type="search" placeholder="Search downloaded PDFs / डाउनलोड की गई PDF खोजें" oninput="dlFilter(this.value)" style="margin:6px 0 8px"><div id="dll"><p class="mu">Loading…</p></div><p class="mu" style="font-size:11.5px;margin-top:14px">These PDFs are saved only inside the Web Downloads section (not phone storage) and may clear if browser data is wiped. / ये PDFs केवल वेब के Downloads सेक्शन में सेव रहती हैं (फ़ोन स्टोरेज में नहीं)।<br>ये PDFs केवल वेब के Downloads सेक्शन में सेव रहती हैं (फ़ोन स्टोरेज में नहीं)।</p>`)},
 async dlview(id){return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b id="dlvt">PDF</b><a title="Bookmark page / पेज बुकमार्क करें" onclick="zPmOpen(true)"><span class="material-icons">bookmark_add</span></a><a id="dlvz1" title="Zoom out" style="display:none" onclick="dlZoom(-0.25)"><span class="material-icons">zoom_out</span></a><a id="dlvz2" title="Zoom in" style="display:none" onclick="dlZoom(0.25)"><span class="material-icons">zoom_in</span></a></div><div id="dlvb"><p class="mu" style="padding:16px;text-align:center">Loading PDF… / PDF लोड हो रही है…</p></div>`)},
-async batches(){const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).sort(ord),g=await bgranted(bs);
- const row=b=>{const on=g.has(b.id);return `<a class="card cr${on?' bgr':''}" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b><br><small class="mu">${esc(bsub(b))}</small></span>${on?'<span class="unl">✅ Unlocked</span>':'<b class="pr">₹'+esc(b.price)+'</b>'}</a>`};
- const cf=bs.length>=2?`<div class="y6-cf-wrap"><div class="y6-cf-track" id="y6BatchCf">${bs.map(b=>{const on=g.has(b.id);return `<a class="y6-cf-card" href="#/batch/${esc(b.id)}"><div class="row" style="gap:10px">${bico(b)}<div style="flex:1;min-width:0"><b style="font-size:13.5px;display:block">${esc(b.title)}</b><small class="mu">${esc(bsub(b))}</small></div></div><div class="row" style="justify-content:space-between;margin-top:4px">${on?'<span class="unl">✅ Unlocked</span>':'<b class="pr">₹'+esc(b.price)+'</b>'}<small style="color:var(--ac);font-weight:700">Open →</small></div></a>`}).join('')}</div></div>`:'';
- return wrap(`<h2 class="pageTitle">Paid Batches</h2>`+cf+(bs.length?[...bs.filter(b=>g.has(b.id)),...bs.filter(b=>!g.has(b.id))].map(row).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No batch found</p>'))},
+async batches(){const [rawBs,mm]=await Promise.all([cl('batches',db.collection('batches'),3,['newBatchesAt']),bMockMap()]);const bs=rawBs.sort(ord),g=await bgranted(bs);
+ const pal=(on,i)=>on?'ysh-bc-owned':'ysh-bc-'+((i%5)+1);
+ const sorted=bs.length?[...bs.filter(b=>g.has(b.id)),...bs.filter(b=>!g.has(b.id))]:[];
+ const row=(b,i)=>{const on=g.has(b.id);return `<a class="card cr ysh-bcard ${pal(on,i)}" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b>${bpills(b,mm[b.id]||0,false)}</span>${on?'<span class="ysh-bunl">✅ Unlocked</span>':'<b class="ysh-bpr">₹'+esc(b.price)+'</b>'}</a>`};
+ const cf=bs.length>=2?`<div class="y6-cf-wrap"><div class="y6-cf-track" id="y6BatchCf">${sorted.map((b,i)=>{const on=g.has(b.id);return `<a class="y6-cf-card ysh-bcard ${pal(on,i)}" href="#/batch/${esc(b.id)}"><div class="row" style="gap:10px">${bico(b)}<div style="flex:1;min-width:0"><b style="font-size:13.5px;display:block">${esc(b.title)}</b>${bpills(b,mm[b.id]||0,true)}</div></div><div class="row" style="justify-content:space-between;margin-top:8px;padding-top:7px;border-top:1px dashed rgba(100,116,139,.25)">${on?'<span class="ysh-bunl">✅ Unlocked</span>':'<b class="ysh-bpr">₹'+esc(b.price)+'</b>'}<small style="color:var(--bc-ac);font-weight:800">Open →</small></div></a>`}).join('')}</div></div>`:'';
+ return wrap(`<h2 class="pageTitle">Paid Batches</h2>`+cf+(sorted.length?sorted.map(row).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No batch found</p>'))},
 async batch(id){
  const d=await db.doc('batches/'+id).get();if(!d.exists)return wrap(back+empty);const b=d.data();let exp=null;
  if(b.price>0){const r=await bchk(id,ls.get('code_'+id)||'');
@@ -4150,11 +4175,11 @@ async batch(id){
  let welc='';
  if(b.price>0&&!ls.get(bKey('bunl_',id))){ls.set(bKey('bunl_',id),'1');welc=`<div class="ysh-welc"><span class="ico">🎉</span><div><b>Batch Unlocked! / बैच अनलॉक हो गया!</b><small>Welcome! All PDFs and mock tests are ready below.</small></div></div>`;setTimeout(()=>{try{if(typeof yCelebrate==='function')yCelebrate()}catch(e){}},120)}
  const mo=b.mockOnly===true;
- const [vf,pf1,pf2,mf1,mf2]=await Promise.all([mo?[]:cl('bvf_'+id,db.collection('videoFolders').where('batchId','==',id),6,['newVideosAt','newBatchesAt']),mo?[]:cl('bpf_'+id,db.collection('pdfFolders').where('batchIds','array-contains',id),6,['newPdfsAt','newBatchesAt']),mo?[]:cl('bpf2_'+id,db.collection('pdfFolders').where('batchId','==',id),6,['newPdfsAt','newBatchesAt']),cl('bmf_'+id,db.collection('mockTestFolders').where('batchIds','array-contains',id),6,['newMocksAt','newBatchesAt']),cl('bmf2_'+id,db.collection('mockTestFolders').where('batchId','==',id),6,['newMocksAt','newBatchesAt']).catch(()=>[])]);
+ const [vf,pf1,pf2,mf1,mf2]=await Promise.all([Promise.resolve([]),mo?[]:cl('bpf_'+id,db.collection('pdfFolders').where('batchIds','array-contains',id),6,['newPdfsAt','newBatchesAt']),mo?[]:cl('bpf2_'+id,db.collection('pdfFolders').where('batchId','==',id),6,['newPdfsAt','newBatchesAt']),cl('bmf_'+id,db.collection('mockTestFolders').where('batchIds','array-contains',id),6,['newMocksAt','newBatchesAt']),cl('bmf2_'+id,db.collection('mockTestFolders').where('batchId','==',id),6,['newMocksAt','newBatchesAt']).catch(()=>[])]);
  const pfm={};[...pf1,...pf2].forEach(x=>pfm[x.id]=x);const pf=Object.values(pfm);
  const mfm={};[...mf1,...mf2].forEach(x=>mfm[x.id]=x);const mf=Object.values(mfm);
  vf.sort(ord);pf.sort(ord);mf.sort(ord);
- const T=mo?[['mocks','Mocks',mf]]:[['videos','Videos',vf],['pdfs','PDFs',pf],['mocks','Mocks',mf]];
+ const T=mo?[['mocks','Mocks',mf]]:[['pdfs','PDFs',pf],['mocks','Mocks',mf]];
  let cur=ls.get('bt_'+id);if(!T.some(t=>t[0]==cur))cur=(T.find(t=>t[2].length)||T[0])[0];
  const opened=btOpenSet(id);
  const fold=(k,ic,arr,nm)=>arr.length?arr.map(x=>`<details class="bx" data-k="${k}" data-id="${esc(x.id)}"${opened.includes(k+x.id)?' open':''} ontoggle="btOpen(this,'${esc(id)}')"><summary><span class="i">${ic}</span><span class="t">${esc(nm(x))}</span><span class="material-icons ch">expand_more</span></summary><div class="bxb"><p class="mu" style="margin:8px 6px">Loading…</p></div></details>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">'+({v:'No video folders in this batch yet / इस बैच में अभी कोई वीडियो फ़ोल्डर नहीं है',p:'No PDF folders in this batch yet / इस बैच में अभी कोई PDF फ़ोल्डर नहीं है',m:'No mock test folders in this batch yet / इस बैच में अभी कोई मॉक टेस्ट फ़ोल्डर नहीं है'})[k]+'</p>';
@@ -4164,8 +4189,8 @@ async batch(id){
   +`<div class="btabs" role="tablist">${T.map(t=>`<div class="btab${t[0]==cur?' on':''}" role="tab" data-t="${t[0]}" onclick="btTab('${esc(id)}','${t[0]}')">${t[1]}</div>`).join('')}</div>`
   +T.map(t=>`<div class="btp" data-t="${t[0]}"${t[0]==cur?'':' hidden'}>${panel[t[0]]()}</div>`).join(''))},
 async mycourse(){
- const bs=(await cl('batches',db.collection('batches'),3,['newBatchesAt'])).filter(b=>b.price>0).sort(ord),g=await bgranted(bs),got=bs.filter(b=>g.has(b.id));{const em=mcEm();if(em&&window._mcLatestSig!==undefined){J.set('mcSeenSig_'+em,window._mcLatestSig);setGridDot('mycourse',false);}}
- return wrap(`<h2 class="pageTitle">My Course / मेरा कोर्स</h2>`+(got.length?got.map(b=>`<a class="card cr" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b><br><small class="mu">${esc(bsub(b))}</small></span><span style="font-size:16px">✅</span></a>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No active course yet. Buy a batch from Paid Batches.<br>अभी कोई एक्टिव कोर्स नहीं है। Paid Batches से बैच खरीदें।</p>'))},
+ const [rawBs,mm]=await Promise.all([cl('batches',db.collection('batches'),3,['newBatchesAt']),bMockMap()]);const bs=rawBs.filter(b=>b.price>0).sort(ord),g=await bgranted(bs),got=bs.filter(b=>g.has(b.id));{const em=mcEm();if(em&&window._mcLatestSig!==undefined){J.set('mcSeenSig_'+em,window._mcLatestSig);setGridDot('mycourse',false);}}
+ return wrap(`<h2 class="pageTitle">My Course / मेरा कोर्स</h2>`+(got.length?got.map(b=>`<a class="card cr ysh-bcard ysh-bc-owned" href="#/batch/${esc(b.id)}">${bico(b)}<span style="flex:1;min-width:0"><b>${esc(b.title)}</b>${bpills(b,mm[b.id]||0,false)}</span><span class="ysh-bunl">✅ Unlocked</span></a>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">No active course yet. Buy a batch from Paid Batches.<br>अभी कोई एक्टिव कोर्स नहीं है। Paid Batches से बैच खरीदें।</p>'))},
 async queries(){
  const now=Date.now(),when=x=>x.createdAt&&x.createdAt.toDate?x.createdAt.toDate().getTime():now;
  const q=(await db.collection('queries').where('uid','==',auth.currentUser.uid).get()).docs.map(d=>({id:d.id,...d.data()}))
@@ -5261,7 +5286,9 @@ function showNav(p){
 
 /* ---- Paid batch access / list helpers (same rules as the app) ---- */
 const monthsText=n=>n==1?'1 month':n+' months';
-const bsub=b=>(b.mockOnly?'Mock Test Series':(+b.videos||0)+' videos • '+(+b.pdfs||0)+' PDFs')+((+b.validityMonths||0)>0?' • Valid for '+monthsText(+b.validityMonths):'');
+const bsub=(b,mc)=>{const m=(+b.mocks||+b.mockCount||+mc||0);const ms=m==1?'1 Mock':m+' Mocks';return (b.mockOnly?'Mock Test Series • '+ms:(+b.pdfs||0)+' PDFs • '+ms)+((+b.validityMonths||0)>0?' • Valid for '+monthsText(+b.validityMonths):'');};
+const bMockMap=async()=>{try{const fs=await cl('mfall',db.collection('mockTestFolders'),6,['newMocksAt','newBatchesAt']);const mp={};(fs||[]).forEach(f=>{const ids=new Set([...(Array.isArray(f.batchIds)?f.batchIds:[]),...(f.batchId?[f.batchId]:[])]);ids.forEach(id=>{mp[id]=(mp[id]||0)+1;});});return mp;}catch(e){return {};}};
+const bpills=(b,mc,short)=>{const m=(+b.mocks||+b.mockCount||+mc||0),vm=+b.validityMonths||0,ps=[];if(!b.mockOnly)ps.push(`<span class="ysh-bpill">📄 ${+b.pdfs||0} PDFs</span>`);ps.push(`<span class="ysh-bpill m">📝 ${m} ${m==1?'Mock':'Mocks'}</span>`);if(vm>0)ps.push(`<span class="ysh-bpill">⏳ ${short?(vm+'m'):monthsText(vm)}</span>`);return `<div class="ysh-bpills">${ps.join('')}</div>`;};
 const bico=b=>b.iconUrl?`<img class="bico" src="${esc(b.iconUrl)}" alt="" onerror="this.outerHTML='<span class=&quot;bico&quot;>🎓</span>'">`:'<span class="bico">🎓</span>';
 const vrow=x=>{const y=yid(x.youtubeLink),href=y?`#/play/${y}/${encodeURIComponent(x.title||'')}`:`#/playv/${encodeURIComponent(x.youtubeLink||'')}/${encodeURIComponent(x.title||'')}`,th=x.thumbUrl||(y?'https://i.ytimg.com/vi/'+y+'/mqdefault.jpg':'');return `<a class="card cr bxr" href="${href}">${th?`<img loading="lazy" class="bth" src="${esc(th)}" alt="">`:'<span class="bth" style="display:grid;place-items:center;background:var(--card2);font-size:20px">🎬</span>'}<span style="flex:1"><b>${esc(x.title)}</b></span></a>`};
 const prow=(x,batch)=>`<a class="card cr bxr" href="#/${batch?'pdfb':'pdf'}/${encodeURIComponent(x.driveLink)}/${encodeURIComponent(x.title)}">${x.iconUrl?`<img class="bth sq" src="${esc(x.iconUrl)}" alt="">`:'<span style="font-size:24px">📄</span>'}<span style="flex:1"><b>${esc(x.title)}</b></span><span class="material-icons mu">chevron_right</span></a>`;
