@@ -927,15 +927,25 @@ nav.bn::before,.topbar img,.w5-fsh,.w5-fring,.tiles .tile .rdot::after{animation
 .y6-rkt-ship{position:absolute;bottom:64px;font-size:58px;animation:y6Launch 2.4s cubic-bezier(.35,.05,.25,1) forwards}
 @keyframes y6Launch{0%{transform:translateY(0) scale(1)}20%{transform:translateY(4px) rotate(-4deg)}35%{transform:translateY(-12px) rotate(4deg)}100%{transform:translateY(-340px) scale(1.15)}}
 
-/* 9. Study Mascot (SVG Owl) */
-#y6-owl{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:40;width:54px;height:54px;cursor:pointer;user-select:none;transition:transform .25s cubic-bezier(.2,1.3,.3,1);filter:drop-shadow(0 6px 12px rgba(6,13,102,.22))}
-#y6-owl:hover{transform:scale(1.08)}
-#y6-owl.happy{animation:y6OwlHop .55s ease 2}
-@keyframes y6OwlHop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-6deg)}}
+/* 9. Study Mascot (3D Study Parrot — Zero Grid Overlap, 1s Fly Loop, Blink & Night Sleep) */
+.tiles{padding-bottom:64px}
+#y6-owl{position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;cursor:pointer;user-select:none;will-change:transform;transition:transform .22s cubic-bezier(.2,1.3,.3,1);filter:drop-shadow(0 5px 8px rgba(15,23,42,.24))}
+#y6-owl:hover{transform:scale(1.07)}
+#y6-owl.happy{animation:y6OwlHop .5s ease 2}
+#y6-owl.fly{animation:y6ParrotFly 1s cubic-bezier(.35,.05,.25,1) forwards;z-index:60;pointer-events:none}
+@keyframes y6OwlHop{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-12px,0) rotate(-6deg)}}
+@keyframes y6ParrotFly{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}18%{transform:translate3d(2vw,-28vh,0) rotate(-14deg) scale(1.08)}40%{transform:translate3d(-34vw,-56vh,0) rotate(-20deg) scale(1.12)}62%{transform:translate3d(-72vw,-36vh,0) rotate(-8deg) scale(1.08)}82%{transform:translate3d(-42vw,-6vh,0) rotate(14deg) scale(1.04)}100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}}
+#y6-owl .y6-wl{transform-origin:22px 44px}#y6-owl .y6-wr{transform-origin:58px 44px}
+#y6-owl.fly .y6-wl{animation:y6FlapL .13s ease-in-out infinite alternate}#y6-owl.fly .y6-wr{animation:y6FlapR .13s ease-in-out infinite alternate}
+@keyframes y6FlapL{0%{transform:rotate(0deg)}100%{transform:rotate(38deg) translateY(-4px)}}
+@keyframes y6FlapR{0%{transform:rotate(0deg)}100%{transform:rotate(-38deg) translateY(-4px)}}
 #y6-owl .y6-lid{transform-origin:center;animation:y6Blink 4.6s infinite}
 #y6-owl.sleep .y6-lid{animation:none;transform:scaleY(1)!important}
+#y6-owl.sleep::after{content:'💤';position:absolute;top:-6px;right:-2px;font-size:12px;pointer-events:none}
+#y6-owl.fly.sleep::after{display:none}
+html.ysh-scr #y6-owl .y6-lid{animation-play-state:paused!important}
 @keyframes y6Blink{0%,92%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
-.y6-owl-tip{position:fixed;right:14px;bottom:calc(140px + env(safe-area-inset-bottom));z-index:41;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:12px;max-width:210px;box-shadow:0 8px 18px rgba(0,0,0,.22);animation:y6Pop .22s ease}
+.y6-owl-tip{position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:41;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:12px;max-width:220px;box-shadow:0 8px 18px rgba(0,0,0,.22);border:1px solid rgba(250,204,21,.55);animation:y6Pop .22s ease}
 
 /* 10. Lucky Spin Wheel 3D */
 .y6-wh-stage{perspective:820px;display:flex;flex-direction:column;align-items:center;margin:10px 0}
@@ -6590,29 +6600,61 @@ rfInit();
     setTimeout(()=>{if(ov.parentNode)ov.remove()},3000);
   };
 
-  // --- 10. Study Mascot (SVG Owl: Blinks, Celebrates, Sleeps at Night) ---
-  let owlTipTo=0;
+  // --- 10. Study Mascot (7-Day 3D Birds: Sun Owl, Mon Parrot, Tue Peacock, Wed Kingfisher, Thu Canary, Fri Dove, Sat Penguin) ---
+  let owlTipTo=0,parrotFlyTo=0;
+  function y6BirdOfDay(dow){
+    const d=(typeof dow==='number'?dow:new Date().getDay())%7;
+    const B=[
+      /* 0: Sunday — 3D Study Owl */
+      {em:'🦉',title:'Study Owl / स्टडी उल्लू',lid:'#1e3a8a',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#3b82f6"/><stop offset="52%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#eff6ff"/><stop offset="100%" stop-color="#bfdbfe"/></radialGradient>`,
+       extra:`<polygon points="18,24 27,13 30,27" fill="#1e3a8a"/><polygon points="62,24 53,13 50,27" fill="#1e3a8a"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q9 52 21 63 Q26 53 24 43 Z" fill="#1d4ed8"/><path class="y6-wr" d="M60 40 Q71 52 59 63 Q54 53 56 43 Z" fill="#1d4ed8"/>`,
+       beak:`<polygon points="40,38 35,45 45,45" fill="#facc15"/>`},
+      /* 1: Monday — 3D Study Parrot */
+      {em:'🦜',title:'Study Parrot / स्टडी तोता',lid:'#16a34a',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#4ade80"/><stop offset="52%" stop-color="#16a34a"/><stop offset="100%" stop-color="#14532d"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#facc15"/></radialGradient>`,
+       extra:`<path d="M35 23 Q31 11 41 17 Q46 10 47 23 Z" fill="#f43f5e"/><path d="M35 66 L40 77 L45 66 Z" fill="#15803d"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q9 52 21 63 Q26 53 24 43 Z" fill="#15803d"/><path class="y6-wr" d="M60 40 Q71 52 59 63 Q54 53 56 43 Z" fill="#15803d"/>`,
+       beak:`<path d="M35 39 Q40 36 45 39 Q43 48 40 48 Q37 48 35 39 Z" fill="#e11d48"/>`},
+      /* 2: Tuesday — 3D Royal Peacock */
+      {em:'🦚',title:'Royal Peacock / राजसी मोर',lid:'#0284c7',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="52%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#67e8f9"/><stop offset="100%" stop-color="#0891b2"/></radialGradient>`,
+       extra:`<ellipse cx="18" cy="34" rx="7" ry="16" transform="rotate(-38 18 34)" fill="#10b981"/><ellipse cx="62" cy="34" rx="7" ry="16" transform="rotate(38 62 34)" fill="#10b981"/><ellipse cx="29" cy="24" rx="7" ry="17" transform="rotate(-18 29 24)" fill="#059669"/><ellipse cx="51" cy="24" rx="7" ry="17" transform="rotate(18 51 24)" fill="#059669"/><ellipse cx="40" cy="20" rx="7.5" ry="18" fill="#10b981"/><circle cx="40" cy="10" r="3.6" fill="#fde047"/><circle cx="26" cy="14" r="3.2" fill="#fde047"/><circle cx="54" cy="14" r="3.2" fill="#fde047"/><circle cx="15" cy="25" r="3" fill="#fde047"/><circle cx="65" cy="25" r="3" fill="#fde047"/>`,
+       wings:`<path class="y6-wl" d="M20 42 Q11 53 22 63 Q26 53 24 44 Z" fill="#0369a1"/><path class="y6-wr" d="M60 42 Q69 53 58 63 Q54 53 56 44 Z" fill="#0369a1"/>`,
+       beak:`<polygon points="40,38 35.5,45 44.5,45" fill="#facc15"/>`},
+      /* 3: Wednesday — 3D Royal Kingfisher */
+      {em:'🐦',title:'Royal Kingfisher / नीलकंठ',lid:'#2563eb',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="52%" stop-color="#2563eb"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>`,
+       extra:`<path d="M34 22 Q39 11 44 21 Q48 15 49 23 Z" fill="#3b82f6"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q9 52 21 63 Q26 53 24 43 Z" fill="#1d4ed8"/><path class="y6-wr" d="M60 40 Q71 52 59 63 Q54 53 56 43 Z" fill="#1d4ed8"/>`,
+       beak:`<polygon points="40,38 35.5,46 44.5,46" fill="#facc15"/>`},
+      /* 4: Thursday — 3D Golden Canary */
+      {em:'🐤',title:'Golden Canary / सोनचिड़िया',lid:'#eab308',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="52%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/></radialGradient>`,
+       extra:`<path d="M35 23 Q39 12 42 20 Q46 13 46 23 Z" fill="#f59e0b"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q9 52 21 63 Q26 53 24 43 Z" fill="#d97706"/><path class="y6-wr" d="M60 40 Q71 52 59 63 Q54 53 56 43 Z" fill="#d97706"/>`,
+       beak:`<polygon points="40,38 35.5,45 44.5,45" fill="#f97316"/>`},
+      /* 5: Friday — 3D White Dove */
+      {em:'🕊️',title:'White Dove / श्वेत कपोत',lid:'#cbd5e1',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#ffffff"/><stop offset="58%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#f1f5f9"/></radialGradient>`,
+       extra:`<polygon points="34,23 36,16 40,20 44,16 46,23" fill="#facc15"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q8 50 21 63 Q26 53 24 43 Z" fill="#93c5fd"/><path class="y6-wr" d="M60 40 Q72 50 59 63 Q54 53 56 43 Z" fill="#93c5fd"/>`,
+       beak:`<polygon points="40,38 36,44 44,44" fill="#f59e0b"/>`},
+      /* 6: Saturday — 3D Cute Penguin */
+      {em:'🐧',title:'Study Penguin / स्टडी पेंगुइन',lid:'#1e293b',g:`<radialGradient id="bB" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#475569"/><stop offset="52%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></radialGradient><radialGradient id="bY" cx="45%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></radialGradient>`,
+       extra:`<polygon points="35,48 40,51 35,54" fill="#facc15"/><polygon points="45,48 40,51 45,54" fill="#facc15"/><circle cx="40" cy="51" r="2" fill="#f59e0b"/>`,
+       wings:`<path class="y6-wl" d="M20 40 Q10 53 21 63 Q26 53 24 43 Z" fill="#0f172a"/><path class="y6-wr" d="M60 40 Q70 53 59 63 Q54 53 56 43 Z" fill="#0f172a"/>`,
+       beak:`<polygon points="40,38 35.5,45 44.5,45" fill="#fb923c"/>`}
+    ];
+    const x=B[d]||B[1];
+    const svg=`<svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true"><defs>${x.g}</defs>${x.extra}${x.wings}<ellipse cx="40" cy="46" rx="20" ry="23" fill="url(#bB)"/><ellipse cx="40" cy="52" rx="13" ry="13" fill="url(#bY)"/><ellipse cx="33" cy="31" rx="6" ry="2.8" fill="#fff" opacity=".32" transform="rotate(-22 33 31)"/><circle cx="28" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="52" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="33" cy="34" r="5" fill="#fff"/><circle cx="47" cy="34" r="5" fill="#fff"/><circle cx="33.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="47.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="34.8" cy="33" r="1.1" fill="#fff"/><circle cx="48.8" cy="33" r="1.1" fill="#fff"/><ellipse class="y6-lid" cx="33" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/><ellipse class="y6-lid" cx="47" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/>${x.beak}<path d="M34 68 L32 73 M34 68 L36 73 M46 68 L44 73 M46 68 L48 73" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+    return {em:x.em,title:x.title,svg};
+  }
   function y6OwlInit(){
     if(document.getElementById('y6-owl'))return;
-    const d=document.createElement('div');d.id='y6-owl';d.title='Study Owl / स्टडी उल्लू';
-    d.innerHTML=`<svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
-      <ellipse cx="32" cy="36" rx="22" ry="23" fill="#1e3a8a"/>
-      <ellipse cx="32" cy="42" rx="14" ry="14" fill="#dbeafe"/>
-      <polygon points="14,18 22,12 24,22" fill="#1e3a8a"/>
-      <polygon points="50,18 42,12 40,22" fill="#1e3a8a"/>
-      <circle cx="24" cy="29" r="7.5" fill="#fff"/><circle cx="40" cy="29" r="7.5" fill="#fff"/>
-      <circle cx="24.5" cy="29.5" r="3.4" fill="#0f172a"/><circle cx="40.5" cy="29.5" r="3.4" fill="#0f172a"/>
-      <circle cx="26" cy="28" r="1.2" fill="#fff"/><circle cx="42" cy="28" r="1.2" fill="#fff"/>
-      <ellipse class="y6-lid" cx="24" cy="29" rx="7.6" ry="7.6" fill="#1e3a8a"/>
-      <ellipse class="y6-lid" cx="40" cy="29" rx="7.6" ry="7.6" fill="#1e3a8a"/>
-      <polygon points="32,33 28,38 36,38" fill="#facc15"/>
-      <path d="M12 36 Q8 45 15 48" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" fill="none"/>
-      <path d="M52 36 Q56 45 49 48" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" fill="none"/>
-    </svg>`;
+    const bd=y6BirdOfDay();
+    const d=document.createElement('div');d.id='y6-owl';d.title=bd.title;
+    d.innerHTML=bd.svg;
     d.onclick=()=>{
+      if(d.classList.contains('fly'))return;
       const hr=new Date().getHours(),night=hr>=22||hr<5;
-      y6OwlSay(night?'💤 Late night study! Take care & rest well. / देर रात की पढ़ाई! ध्यान रखें।':'🦉 Keep going! Every question brings you closer to selection. / लगे रहो, सफलता पास है!');
-      y6OwlReact('happy');
+      y6OwlSay(night?'💤 Late night study! Take care & rest well. / देर रात की पढ़ाई! ध्यान रखें।':bd.em+' Keep going! Every question brings you closer to selection. / लगे रहो, सफलता पास है!');
+      y6OwlReact('fly');
     };
     document.body.appendChild(d);
     y6OwlSync();
@@ -6625,7 +6667,12 @@ rfInit();
   }
   window.y6OwlReact=function(mood){
     const d=document.getElementById('y6-owl');if(!d)return;
-    if(mood==='happy'){d.classList.remove('happy');void d.offsetWidth;d.classList.add('happy');setTimeout(()=>d.classList.remove('happy'),1200)}
+    if(mood==='fly'){
+      d.classList.remove('happy','fly');void d.offsetWidth;d.classList.add('fly');
+      clearTimeout(parrotFlyTo);parrotFlyTo=setTimeout(()=>d.classList.remove('fly'),1020);
+      return;
+    }
+    if(mood==='happy'){d.classList.remove('happy');void d.offsetWidth;d.classList.add('happy');setTimeout(()=>d.classList.remove('happy'),1100)}
   };
   function y6OwlSync(page){
     const d=document.getElementById('y6-owl');if(!d)return;
