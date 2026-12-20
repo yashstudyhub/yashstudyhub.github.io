@@ -4320,7 +4320,7 @@ async batch(id){
  const d=await db.doc('batches/'+id).get();if(!d.exists)return wrap(back+empty);const b=d.data();let exp=null;
  if(b.price>0){const r=await bchk(id,ls.get('code_'+id)||'');
   if(!r.granted)return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2>`+lockedView(b,id,r));
-  exp=r.exp||null}
+  exp=r.exp||null;const _ems=exp?exp.getTime():0;window._curBatchCtx={bid:id,expMs:_ems};if(_ems>0)ls.set('bexp_'+id,String(_ems));}
  let welc='';
  if(b.price>0&&!ls.get(bKey('bunl_',id))){ls.set(bKey('bunl_',id),'1');welc=`<div class="ysh-welc"><span class="ico">🎉</span><div><b>Batch Unlocked! / बैच अनलॉक हो गया!</b><small>Welcome! All PDFs and mock tests are ready below.</small></div></div>`;setTimeout(()=>{try{if(typeof yCelebrate==='function')yCelebrate()}catch(e){}},120)}
  const mo=b.mockOnly===true;
@@ -6042,6 +6042,7 @@ async function dlMarkBtn(){
  }catch(e){}
 }
 
+function dlIsExpired(rec){if(!rec||!rec.paid)return false;const st=rec.bid?+ls.get('bexp_'+rec.bid)||0:0;const eff=Math.max(+rec.expMs||0,st);return eff>0&&Date.now()>eff;}
 async function dlSaveCurrent(btn){
  const cur=window.CUR_PDF;if(!cur||btn&&btn.dataset.busy)return;
  const id=dlIdFor(cur.url);
@@ -6063,7 +6064,7 @@ async function dlSaveCurrent(btn){
     }
    }
   }catch(e){}
-  await dlPut({id,title:cur.title||'PDF',url:cur.url,src:cur.src,paid:!!cur.paid,mode,blob,size,savedAt:Date.now()});
+  const _ctx=cur.paid&&window._curBatchCtx?window._curBatchCtx:{};await dlPut({id,title:cur.title||'PDF',url:cur.url,src:cur.src,paid:!!cur.paid,bid:_ctx.bid||'',expMs:_ctx.expMs||0,mode,blob,size,savedAt:Date.now()});
   if(btn){btn.innerHTML='<span class="material-icons" style="color:var(--yel)">download_done</span>'}
   dlPopup(cur.title||'PDF',false,mode==='blob');
  }catch(e){
@@ -6087,7 +6088,9 @@ function dlFilter(q){
 async function dlListDraw(){
  const el=document.getElementById('dll');if(!el)return;
  try{
-  const all=await dlAll();
+  const rawAll=await dlAll();
+  const expItems=rawAll.filter(dlIsExpired);if(expItems.length)expItems.forEach(x=>dlDel(x.id).catch(()=>{}));
+  const all=rawAll.filter(x=>!dlIsExpired(x));
   if(!all.length){
    el.innerHTML='<div class="card" style="text-align:center;padding:22px"><div style="font-size:36px">📥</div><b>No PDFs downloaded yet / अभी कोई PDF डाउनलोड नहीं है</b><p class="mu" style="margin:6px 0 12px">Open any PDF and tap the top <b>Download (⬇)</b> icon to save it here.<br>किसी भी PDF में ऊपर <b>Download (⬇)</b> दबाएँ — वह यहीं सेव हो जाएगी।</p><a class="btnlink" href="#/pdfs">📚 Open PDF Library</a></div>';
    return;
@@ -6160,6 +6163,7 @@ async function dlOpenView(id){
  try{
   const rec=await dlGet(id);
   if(!rec){box.innerHTML='<div class="card"><p class="mu">PDF not found in Downloads. / PDF डाउनलोड्स में नहीं मिली।</p><a class="btnlink" href="#/downloads">← Back to Downloads</a></div>';return}
+  if(dlIsExpired(rec)){await dlDel(id).catch(()=>{});box.innerHTML=`<div class="card" style="text-align:center;padding:20px"><div style="font-size:36px;margin-bottom:6px">⏳</div><b>Batch Validity Expired / बैच की वैधता समाप्त हो गई है</b><p class="mu" style="margin:8px 0 12px">Your paid batch access has expired, so this saved PDF has been removed. Renew your batch to continue reading.<br>आपके पेड बैच की वैधता समाप्त हो गई है। पढ़ने के लिए बैच रिन्यू करें।</p><a class="p" style="display:inline-block;text-decoration:none;padding:9px 16px;border-radius:10px" href="#/${rec.bid?'batch/'+esc(rec.bid):'batches'}">Renew Batch →</a></div>`;return}
   if(tt)tt.textContent=rec.title||'PDF';
   if(rec.mode==='blob'&&rec.blob){
    box.innerHTML='<p class="mu" style="padding:16px;text-align:center">Rendering PDF… / PDF खुल रही है…</p>';
