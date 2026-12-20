@@ -6126,34 +6126,38 @@ function dlLoadPdfJs(){
 
 async function dlRenderCanvas(doc,scale){
  const box=document.getElementById('dlvc');if(!box)return;
+ const rid=(window._dlRid=(window._dlRid||0)+1);
  box.innerHTML='';
- const dpr=Math.min(window.devicePixelRatio||1,2);
- const baseW=Math.max(280,(box.clientWidth||window.innerWidth-32)-8);
+ const dpr=Math.min(Math.max(window.devicePixelRatio||1,2.5),3.5);
+ const baseW=Math.max(300,(box.clientWidth||window.innerWidth-12)-6);
  for(let n=1;n<=doc.numPages;n++){
-  if(!document.getElementById('dlvc'))return;
+  if(window._dlRid!==rid||!document.getElementById('dlvc'))return;
   const page=await doc.getPage(n);
+  if(window._dlRid!==rid||!document.getElementById('dlvc'))return;
   const vp0=page.getViewport({scale:1});
   const fitScale=(baseW/vp0.width)*scale;
   const vp=page.getViewport({scale:fitScale});
+  const qScale=Math.min(4,Math.max(dpr,1280/Math.max(300,vp.width)));
   const wrapDiv=document.createElement('div');
   wrapDiv.style.cssText='margin:0 auto 12px;text-align:center';
   const cv=document.createElement('canvas');
-  cv.width=Math.floor(vp.width*dpr);cv.height=Math.floor(vp.height*dpr);
+  cv.width=Math.round(vp.width*qScale);cv.height=Math.round(vp.height*qScale);
   cv.style.cssText=`width:${Math.floor(vp.width)}px;height:${Math.floor(vp.height)}px;max-width:none;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15);display:block;margin:0 auto`;
   cv.oncontextmenu=()=>false;
-  const ctx=cv.getContext('2d');
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const ctx=cv.getContext('2d',{alpha:false});
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   wrapDiv.appendChild(cv);
   const cap=document.createElement('small');cap.className='mu';cap.textContent=`Page ${n} / ${doc.numPages}`;
   wrapDiv.appendChild(cap);
   box.appendChild(wrapDiv);
-  await page.render({canvasContext:ctx,viewport:vp}).promise;
+  await page.render({canvasContext:ctx,viewport:vp,transform:[qScale,0,0,qScale,0,0]}).promise;
  }
 }
 
 function dlZoom(delta){
  if(!window.DLV||!window.DLV.doc)return;
- window.DLV.scale=Math.max(0.75,Math.min(2.5,+(window.DLV.scale+delta).toFixed(2)));
+ window.DLV.scale=Math.max(0.75,Math.min(3.0,+(window.DLV.scale+delta).toFixed(2)));
  toast('Zoom: '+Math.round(window.DLV.scale*100)+'%');
  dlRenderCanvas(window.DLV.doc,window.DLV.scale);
 }
