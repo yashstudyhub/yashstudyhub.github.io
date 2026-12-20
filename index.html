@@ -1795,7 +1795,7 @@ const isAdminUser=()=>!!(auth.currentUser&&String(auth.currentUser.email).toLowe
 async function yAnalytics(){
  const em=auth.currentUser&&auth.currentUser.email;let a=[];
  try{a=(await db.collection('mockTestAttempts').where('studentEmail','==',em).limit(300).get()).docs.map(d=>d.data())}catch(e){return wrap(back+`<h2 class="pageTitle">Analytics</h2><p class="mu">Failed to load / लोड नहीं हुआ: ${esc(e.message)}</p>`)}
- const ms=x=>x.submittedAt&&x.submittedAt.toMillis?x.submittedAt.toMillis():0,pc=x=>x.total?x.score/x.total*100:0;
+ const ms=x=>x.submittedAt&&x.submittedAt.toMillis?x.submittedAt.toMillis():0,pc=x=>{const d=(typeof x.maxMarks==='number'&&x.maxMarks>0)?x.maxMarks:x.total;if(!d)return 0;return typeof x.marks==='number'?Math.max(0,x.marks)/d*100:(x.score/d*100);};
  a=a.sort((p,q)=>ms(p)-ms(q));
  if(!a.length)return wrap(back+`<h2 class="pageTitle">Analytics / एनालिटिक्स</h2><div class="card">No mock test attempted yet.<br><span class="mu">अभी कोई मॉक टेस्ट नहीं दिया।</span></div>`);
  const avg=a.reduce((s,x)=>s+pc(x),0)/a.length,best=Math.max(...a.map(pc)),last=a.slice(-10);
@@ -4468,7 +4468,9 @@ async function sendQ(){const t=qNorm(document.getElementById('qt2').value);
 async function saveAttempt(t,id,correct,totalQ,marks,answers){
  if(!id||!auth.currentUser)return {first:true,counted:marks};
  const tt=Math.max(0,Math.round(totalQ)),sc=Math.min(tt,Math.max(0,Math.round(correct)));
- const base={studentEmail:auth.currentUser.email,mockTestId:id,mockTestTitle:t.title,score:sc,total:tt,answers,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},cut=x=>String(x||'').trim().slice(0,100),nm=cut(J.get('stuName','')),sj=cut(t.subject),fd=cut(t.folderId),full=Object.assign({},base,nm?{studentName:nm}:{},sj?{subject:sj}:{},fd?{folderId:fd}:{});
+ const mpq=t&&t.marksPerQuestion!=null?+t.marksPerQuestion:1,maxM=+(tt*mpq).toFixed(2),netM=+(+marks||0).toFixed(2);
+ const attCnt=Array.isArray(answers)?answers.filter(v=>v!==null&&v!==undefined&&v>=0).length:sc,wrCnt=Math.max(0,attCnt-sc);
+ const base={studentEmail:auth.currentUser.email,mockTestId:id,mockTestTitle:t.title,score:sc,total:tt,answers,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},cut=x=>String(x||'').trim().slice(0,100),nm=cut(J.get('stuName','')),sj=cut(t.subject),fd=cut(t.folderId),full=Object.assign({},base,{marks:netM,maxMarks:maxM,wrong:wrCnt},nm?{studentName:nm}:{},sj?{subject:sj}:{},fd?{folderId:fd}:{});
  db.collection('mockTestAttempts').add(full).catch(()=>{if(full!==base&&Object.keys(full).length>Object.keys(base).length)db.collection('mockTestAttempts').add(base).catch(()=>{})});
  const secs=Math.max(0,Math.round((Date.now()-(window.T&&T.start||Date.now()))/1000));
  try{const ref=db.collection('mockScores').doc(id).collection('scores').doc(auth.currentUser.uid),ex=await ref.get();if(ex.exists){const old=ex.data()?.score;return {first:false,counted:typeof old=='number'?old:+marks}}await ref.set({score:+marks,timeSec:secs,at:firebase.firestore.FieldValue.serverTimestamp()});return {first:true,counted:+marks}}catch(e){return {first:true,counted:+marks}}
@@ -4873,8 +4875,31 @@ function admParseMcq(t){const sp=x=>{const i=x.indexOf('||');return i<0?[x.trim(
 async function admAttempts(){
  let a;try{a=await list(db.collection('mockTestAttempts').orderBy('submittedAt','desc').limit(10))}catch(e){return `<p class="err">Could not load attempts: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`}
  if(!a.length)return `<p class="mu">No mock test attempts yet.</p><button class="s" onclick="route()">🔄 Refresh</button>`;
+ // Resolve exact marking scheme for legacy attempts that didn't store x.marks
+ window._admMtMeta=window._admMtMeta||{};
+ const needIds=[...new Set(a.filter(x=>typeof x.marks!=='number'&&x.mockTestId&&!window._admMtMeta[x.mockTestId]).map(x=>x.mockTestId))];
+ if(needIds.length){
+  let fmSt=null;
+  await Promise.all(needIds.map(async mid=>{
+   try{
+    const d=await db.doc('mockTests/'+mid).get();
+    if(d.exists){const td=d.data()||{};window._admMtMeta[mid]={mpq:td.marksPerQuestion==null?1:+td.marksPerQuestion,neg:+td.negativeMarks||0};return}
+    if(!fmSt){try{const ix=await fmIndex();fmSt=ix&&ix.settings||{marksPerQuestion:1,negativeMarks:0.25}}catch(e){fmSt={marksPerQuestion:1,negativeMarks:0.25}}}
+    window._admMtMeta[mid]={mpq:fmSt.marksPerQuestion==null?1:+fmSt.marksPerQuestion,neg:+fmSt.negativeMarks||0};
+   }catch(e){window._admMtMeta[mid]={mpq:1,neg:0}}
+  }));
+ }
  return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu" style="font-size:12px">Latest ${a.length} attempts • only the latest 10 are kept</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
- +a.map(x=>{const pl=[x.examName,x.subject].filter(Boolean).join(' › ');return `<div class="card row" style="justify-content:space-between;align-items:flex-start;margin:0 0 8px"><span style="min-width:0;flex:1"><b style="font-size:14px">${esc(x.mockTestTitle||'(test id: '+(x.mockTestId||'')+')')}</b>${x.studentName?`<br><span style="font-size:12px">${esc(x.studentName)}</span>`:''}<br><small class="mu" style="overflow-wrap:anywhere">${esc(x.studentEmail||'')}</small>${pl?`<br><small class="mu">${esc(pl)}</small>`:''}${x.submittedAt?`<br><small class="mu">${esc(dtf(x.submittedAt))}</small>`:''}</span><b style="font-size:16px;white-space:nowrap">${esc(x.score)}/${esc(x.total)}</b></div>`}).join('');
+ +a.map(x=>{
+  const pl=[x.examName,x.subject].filter(Boolean).join(' › ');
+  const cor=+x.score||0,tot=+x.total||0;
+  const att=Array.isArray(x.answers)?x.answers.filter(v=>v!==null&&v!==undefined&&v>=0).length:cor;
+  const wr=typeof x.wrong==='number'?x.wrong:Math.max(0,att-cor);
+  let netM,maxM;
+  if(typeof x.marks==='number'){netM=x.marks;maxM=typeof x.maxMarks==='number'&&x.maxMarks>0?x.maxMarks:tot}
+  else{const mt=(x.mockTestId&&window._admMtMeta[x.mockTestId])||{mpq:1,neg:0};netM=+(cor*mt.mpq-wr*mt.neg).toFixed(2);maxM=+(tot*mt.mpq).toFixed(2)}
+  return `<div class="card row" style="justify-content:space-between;align-items:flex-start;margin:0 0 8px"><span style="min-width:0;flex:1"><b style="font-size:14px">${esc(x.mockTestTitle||'(test id: '+(x.mockTestId||'')+')')}</b>${x.studentName?`<br><span style="font-size:12px">${esc(x.studentName)}</span>`:''}<br><small class="mu" style="overflow-wrap:anywhere">${esc(x.studentEmail||'')}</small>${pl?`<br><small class="mu">${esc(pl)}</small>`:''}${x.submittedAt?`<br><small class="mu">${esc(dtf(x.submittedAt))}</small>`:''}</span><span style="text-align:right;white-space:nowrap"><b style="font-size:16px;color:var(--ac)">${esc(fmM(netM))}/${esc(fmM(maxM))}</b><br><small class="mu">${esc(cor)}/${esc(tot)} correct${wr>0?' · '+wr+' wrong':''}</small></span></div>`;
+ }).join('');
 }
 const BRF=[['appName','App name'],['tagline','Tagline'],['upiId','UPI ID'],['telegramUrl','Telegram URL'],['paymentTelegramUrl','Payment Telegram URL'],['paymentEmail','Payment email'],['whatsappUrl','WhatsApp URL'],['youtubeUrl','YouTube URL']];
 async function admBranding(){
