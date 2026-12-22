@@ -4887,18 +4887,31 @@ function admParseMcq(t){const sp=x=>{const i=x.indexOf('||');return i<0?[x.trim(
 async function admAttempts(){
  let a;try{a=await list(db.collection('mockTestAttempts').orderBy('submittedAt','desc').limit(10))}catch(e){return `<p class="err">Could not load attempts: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`}
  if(!a.length)return `<p class="mu">No mock test attempts yet.</p><button class="s" onclick="route()">🔄 Refresh</button>`;
- // Resolve exact marking scheme for legacy attempts that didn't store x.marks
  window._admMtMeta=window._admMtMeta||{};
- const needIds=[...new Set(a.filter(x=>typeof x.marks!=='number'&&x.mockTestId&&!window._admMtMeta[x.mockTestId]).map(x=>x.mockTestId))];
+ window._admFoldMap=window._admFoldMap||{};
+ const needIds=[...new Set(a.filter(x=>x.mockTestId&&(!window._admMtMeta[x.mockTestId]||window._admMtMeta[x.mockTestId].examName===undefined)).map(x=>x.mockTestId))];
  if(needIds.length){
-  let fmSt=null;
+  let fmIx=null;
   await Promise.all(needIds.map(async mid=>{
    try{
     const d=await db.doc('mockTests/'+mid).get();
-    if(d.exists){const td=d.data()||{};window._admMtMeta[mid]={mpq:td.marksPerQuestion==null?1:+td.marksPerQuestion,neg:+td.negativeMarks||0};return}
-    if(!fmSt){try{const ix=await fmIndex();fmSt=ix&&ix.settings||{marksPerQuestion:1,negativeMarks:0.25}}catch(e){fmSt={marksPerQuestion:1,negativeMarks:0.25}}}
-    window._admMtMeta[mid]={mpq:fmSt.marksPerQuestion==null?1:+fmSt.marksPerQuestion,neg:+fmSt.negativeMarks||0};
-   }catch(e){window._admMtMeta[mid]={mpq:1,neg:0}}
+    if(d.exists){
+     const td=d.data()||{},fid=String(td.folderId||'').trim();
+     let fName='';
+     if(fid){
+      if(window._admFoldMap[fid]!==undefined)fName=window._admFoldMap[fid];
+      else{try{const fd=await db.doc('mockTestFolders/'+fid).get();fName=fd.exists?String((fd.data()||{}).examName||'').trim():'';window._admFoldMap[fid]=fName}catch(e){window._admFoldMap[fid]=''}}
+     }
+     window._admMtMeta[mid]={mpq:td.marksPerQuestion==null?1:+td.marksPerQuestion,neg:+td.negativeMarks||0,examName:fName,subject:String(td.subject||'').trim(),examStage:String(td.examStage||'').trim(),folderId:fid};
+     return;
+    }
+    if(!fmIx){try{fmIx=await fmIndex()}catch(e){fmIx={}}}
+    const fmSt=(fmIx&&fmIx.settings)||{marksPerQuestion:1,negativeMarks:0.25};
+    const fSet=(fmIx&&fmIx.sets||[]).find(q=>q.id==mid);
+    const fEx=fSet&&(fmIx.exams||[]).find(q=>q.id==fSet.examId);
+    const fSb=fSet&&(fmIx.subjects||[]).find(q=>q.id==fSet.subjectId);
+    window._admMtMeta[mid]={mpq:fmSt.marksPerQuestion==null?1:+fmSt.marksPerQuestion,neg:+fmSt.negativeMarks||0,examName:fEx?String(fEx.name||'').trim():'Free MCQs',subject:fSb?String(fSb.name||'').trim():'',examStage:'',folderId:''};
+   }catch(e){window._admMtMeta[mid]={mpq:1,neg:0,examName:'',subject:'',examStage:'',folderId:''}}
   }));
  }
  window._admStuName=window._admStuName||{};
@@ -4914,15 +4927,19 @@ async function admAttempts(){
  }
  return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu" style="font-size:12px">Latest ${a.length} attempts • only the latest 10 are kept</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
  +a.map(x=>{
-  const pl=[x.examName,x.subject].filter(Boolean).join(' › ');
+  const mt=(x.mockTestId&&window._admMtMeta[x.mockTestId])||{};
+  const fNm=x.examName||mt.examName||'';
+  const stg=mt.examStage?(mt.examStage.charAt(0).toUpperCase()+mt.examStage.slice(1)):'';
+  const sNm=x.subject||mt.subject||'';
+  const pl=[...new Set([fNm,stg,sNm].filter(Boolean))].join(' › ');
   const sName=x.studentName||(x.studentEmail&&window._admStuName[x.studentEmail])||'';
   const cor=+x.score||0,tot=+x.total||0;
   const att=Array.isArray(x.answers)?x.answers.filter(v=>v!==null&&v!==undefined&&v>=0).length:cor;
   const wr=typeof x.wrong==='number'?x.wrong:Math.max(0,att-cor);
   let netM,maxM;
   if(typeof x.marks==='number'){netM=x.marks;maxM=typeof x.maxMarks==='number'&&x.maxMarks>0?x.maxMarks:tot}
-  else{const mt=(x.mockTestId&&window._admMtMeta[x.mockTestId])||{mpq:1,neg:0};netM=+(cor*mt.mpq-wr*mt.neg).toFixed(2);maxM=+(tot*mt.mpq).toFixed(2)}
-  return `<div class="card row" style="justify-content:space-between;align-items:flex-start;margin:0 0 8px"><span style="min-width:0;flex:1"><b style="font-size:14px">${esc(x.mockTestTitle||'(test id: '+(x.mockTestId||'')+')')}</b>${sName?`<br><span style="font-size:12.5px;font-weight:700">👤 ${esc(sName)}</span>`:''}<br><small class="mu" style="overflow-wrap:anywhere">${esc(x.studentEmail||'')}</small>${pl?`<br><small class="mu">${esc(pl)}</small>`:''}${x.submittedAt?`<br><small class="mu">${esc(dtf(x.submittedAt))}</small>`:''}</span><span style="text-align:right;white-space:nowrap"><b style="font-size:16px;color:var(--ac)">${esc(fmM(netM))}/${esc(fmM(maxM))}</b><br><small class="mu">${esc(cor)}/${esc(tot)} correct${wr>0?' · '+wr+' wrong':''}</small></span></div>`;
+  else{netM=+(cor*(mt.mpq==null?1:mt.mpq)-wr*(+mt.neg||0)).toFixed(2);maxM=+(tot*(mt.mpq==null?1:mt.mpq)).toFixed(2)}
+  return `<div class="card row" style="justify-content:space-between;align-items:flex-start;margin:0 0 8px;gap:8px"><span style="min-width:0;flex:1"><b style="font-size:14px">${esc(x.mockTestTitle||'(test id: '+(x.mockTestId||'')+')')}</b>${pl?`<br><span style="display:inline-block;margin:3px 0 2px;font-size:11px;font-weight:800;color:var(--ac);background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.22);padding:1px 7px;border-radius:999px">📁 ${esc(pl)}</span>`:''}${sName?`<br><span style="font-size:12.5px;font-weight:700">👤 ${esc(sName)}</span>`:''}<br><small class="mu" style="overflow-wrap:anywhere">${esc(x.studentEmail||'')}</small>${x.submittedAt?`<br><small class="mu">${esc(dtf(x.submittedAt))}</small>`:''}</span><span style="text-align:right;white-space:nowrap"><b style="font-size:16px;color:var(--ac)">${esc(fmM(netM))}/${esc(fmM(maxM))}</b><br><small class="mu">${esc(cor)}/${esc(tot)} correct${wr>0?' · '+wr+' wrong':''}</small></span></div>`;
  }).join('');
 }
 const BRF=[['appName','App name'],['tagline','Tagline'],['upiId','UPI ID'],['telegramUrl','Telegram URL'],['paymentTelegramUrl','Payment Telegram URL'],['paymentEmail','Payment email'],['whatsappUrl','WhatsApp URL'],['youtubeUrl','YouTube URL']];
