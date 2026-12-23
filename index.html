@@ -81,7 +81,24 @@ iframe{width:100%;border:0;border-radius:12px;background:#000}.v{aspect-ratio:16
 .pdfbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .pdfbar a{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--tx);font-size:13px}
 .btnlink{display:inline-flex;gap:8px;align-items:center;margin-top:12px;background:var(--gold);color:#000;font-weight:700;padding:10px 16px;border-radius:10px}
+:root{--mt-fs:1}
 .mtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--card2);padding:10px;border-radius:12px;margin-top:6px}
+#mtest .qtext{font-size:calc(16px * var(--mt-fs))!important;line-height:1.48}
+#mtest .opt{font-size:calc(14.5px * var(--mt-fs))!important}
+#mtest .passage{font-size:calc(13.5px * var(--mt-fs))!important;line-height:1.55}
+.mtfs-grp{display:inline-flex;gap:3px;align-items:center}
+.mtfs-btn{padding:5px 8px!important;font-size:12px!important;font-weight:800!important;min-width:30px;line-height:1.15}
+.ysh-as-pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#e8f8ee;color:#157a3c;border:1px solid #b7e4c7;white-space:nowrap;transition:transform .15s}
+html.dark .ysh-as-pill{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.35)}
+.ysh-rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.ysh-rp-st{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.ysh-rp-st b{display:block;font-size:15px;color:var(--ac)}
+.ysh-rp-st small{font-size:11px;color:var(--mu)}
+.ysh-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 10px;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+.ysh-lb-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#157a3c}
+html.dark .ysh-lb-tag{color:#86efac}
+.ysh-lb-tag.live{color:var(--ac)}
+html.dark .ysh-lb-tag.live{color:#93c5fd}
 .mtime{font-weight:700;font-size:17px;color:var(--ac);margin-right:auto}
 .opt{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;cursor:pointer}
 .opt.sel{background:#fff3b0;border-color:var(--ac)}
@@ -1829,7 +1846,7 @@ function yMsg(t){const e=document.getElementById('ybm');if(e)e.textContent=t}
 function yExport(){const b=new Blob([JSON.stringify(yCollect())],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='study-hub-backup.json';document.body.appendChild(a);a.click();a.remove();yMsg('File saved ✅ / फ़ाइल सेव हो गई ✅')}
 function yImport(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!confirm('Local progress will be replaced by this file. Continue? / लोकल प्रोग्रेस इस फ़ाइल से बदल जाएगा। जारी रखें?'))return;yApply(o);yMsg('Imported ✅ Reloading… / इम्पोर्ट हो गया ✅');setTimeout(()=>location.reload(),900)}catch(e){yMsg('Invalid file / अमान्य फ़ाइल।')}};r.readAsText(f)}
 async function yBackup(){return wrap(back+`<h2 class="pageTitle">Backup / बैकअप</h2><div class="card"><b>📁 File backup</b><p class="mu" style="font-size:12.5px">Save your Streak, XP, notes, mistakes, syllabus &amp; goals as a file on your phone and import it on any browser. Saved locally on your device only (no cloud sync). / अपना स्ट्रीक, XP, नोट्स, गलतियाँ और सिलेबस फ़ोन में सेव करें और नए ब्राउज़र में इम्पोर्ट करें। यह केवल आपके डिवाइस पर सेव रहता है।</p><div class="row"><button class="s" onclick="yExport()">Export file</button><label class="s" style="cursor:pointer;padding:8px 12px">Import file<input type="file" accept="application/json" hidden onchange="yImport(this)"></label></div></div><p id="ybm" class="mu" style="font-size:12.5px"></p>`)}
-async function yPct(id){const el=document.getElementById('ypct');if(!el)return;el.textContent='Loading…';try{const sn=await db.collection('mockScores').doc(id).collection('scores').limit(300).get(),me=sn.docs.find(d=>d.id==auth.currentUser.uid);if(!me)return el.textContent='Rank data not found for this test / इस टेस्ट का रैंक डेटा नहीं मिला।';const m=+me.data().score||0,all=sn.docs.map(d=>+d.data().score||0),below=all.filter(x=>x<m).length,rk=all.filter(x=>x>m).length+1;el.innerHTML=`Rank <b>#${rk}</b> of ${all.length} · Percentile <b>${all.length>1?(below/(all.length-1)*100).toFixed(0):100}</b>`}catch(e){el.textContent='Failed to load / लोड नहीं हुआ: '+e.message}}
+async function yPct(id){const el=document.getElementById('ypct');if(!el)return;el.textContent='Loading…';try{const d=await lbFetch(id,false);if(!d||d.myScore===null||d.myScore===undefined)return el.textContent='Rank data not found for this test / इस टेस्ट का रैंक डेटा नहीं मिला।';const tot=d.total||1,rk=d.myRank||tot,pct=tot>1?Math.max(0,Math.min(100,((tot-rk)/(tot-1)*100))).toFixed(0):100;el.innerHTML=`Rank <b>${d.myRank?'#'+d.myRank:'#50+'}</b> of ${tot} · Percentile <b>${pct}</b>${d.cached?' <small class="mu">(cached)</small>':''}`}catch(e){el.textContent='Failed to load / लोड नहीं हुआ: '+e.message}}
 function yHeat(){const m=J.get('studySecs',{}),t=new Date(),cells=[];for(let i=34;i>=0;i--){const d=new Date(t.getTime()-i*DAY),k=dayKey(d),mn=Math.round((m[k]||0)/60);cells.push([k,mn])}
  const col=n=>n<=0?'var(--bd,#ddd)':n<15?'#c6e48b':n<45?'#7bc96f':n<90?'#239a3b':'#196127';
  return wrap(back+`<h2 class="pageTitle">Study Heatmap / स्टडी हीटमैप</h2><div class="card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px">`+cells.map(c=>`<div title="${c[0]}: ${c[1]} min" style="aspect-ratio:1;border-radius:5px;background:${col(c[1])}"></div>`).join('')+`</div><p class="mu" style="font-size:12px">Last 35 days (पिछले 35 दिन) · active days: <b>${cells.filter(c=>c[1]>0).length}</b> · total: <b>${Math.round(cells.reduce((a,c)=>a+c[1],0)/60*10)/10} hrs</b> · 🔥 streak: <b>${typeof streakNow=='function'?streakNow():0}</b><br>गहरा रंग = ज़्यादा पढ़ाई</p></div>`)}
@@ -1863,10 +1880,12 @@ function yPomo(){yPomoInit();setTimeout(()=>{ypChips();ypDraw()},0);return wrap(
 // ===== YSH PLUS 2: Mock resume, time analysis, Mistake Book, Planner =====
 function yQT(){const s=window.T;if(!s||s.done||!s.qt)return;const n=Date.now();s.qt[s.i]=(s.qt[s.i]||0)+Math.min(300,Math.round((n-s.qs)/1000));s.qs=n}
 function yMockKey(s){let h=0;const x=s.Q.map(q=>String(q.text||'').slice(0,40)).join('|')+(s.t.title||'');for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))|0;return h+'_'+s.Q.length}
-function yMockSave(){const s=window.T;if(!s||s.done||!s.qt||!s.Q.length)return;yQT();J.set('mockResume',{k:yMockKey(s),ans:s.ans,rm:s.revMark||[],i:s.i,el:Date.now()-s.start,qt:s.qt,at:Date.now(),title:String(s.t.title||'Mock Test'),hash:location.hash||''})}
+function yMockSave(){const s=window.T;if(!s||s.done||s._paused||!s.qt||!s.Q.length)return;yQT();J.set('mockResume',{k:yMockKey(s),ans:s.ans,rm:s.revMark||[],i:s.i,el:Date.now()-s.start,qt:s.qt,at:Date.now(),title:String(s.t.title||'Mock Test'),hash:location.hash||''});const p=document.getElementById('yshAsPill');if(p){p.textContent='💾 Saved ✓';p.style.transform='scale(1.06)';clearTimeout(window._asT);window._asT=setTimeout(()=>{if(p)p.style.transform='scale(1)'},220)}}
 function yMockClear(){J.set('mockResume',null)}
-function yResumeBanner(){try{const r=J.get('mockResume',null);if(!r||!r.hash||!r.hash.startsWith('#/test/')||Date.now()-r.at>=216e5)return '';const done=Array.isArray(r.ans)?r.ans.filter(a=>a!==null).length:0,tot=Array.isArray(r.ans)?r.ans.length:0;return `<div class="card row" style="justify-content:space-between;border:1.5px solid var(--gold);background:var(--yw,var(--card));margin-top:10px;gap:8px"><div style="min-width:0;flex:1"><b style="font-size:13px">▶ Resume unfinished test</b><br><small class="mu">${esc(r.title||'Mock Test')}${tot?' · '+done+'/'+tot+' answered':''}</small></div><a class="p" href="${esc(r.hash)}" style="padding:7px 12px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:700">Resume</a><button class="s" onclick="yMockClear();route()" title="Dismiss" style="padding:5px 8px">✕</button></div>`}catch(e){return ''}}
-function yResumeInit(s){s.qt=Array(s.Q.length).fill(0);s.revMark=Array(s.Q.length).fill(false);s.qs=Date.now();try{const r=J.get('mockResume',null);if(r&&r.k==yMockKey(s)&&Date.now()-r.at<216e5&&Array.isArray(r.ans)&&r.ans.length==s.Q.length){if(confirm('Unfinished test found / अधूरा टेस्ट मिला: '+(s.t.title||'')+'\nResume from where you left off? / जहाँ छोड़ा था वहीं से शुरू करें?')){s.ans=r.ans;if(Array.isArray(r.rm)&&r.rm.length==s.Q.length)s.revMark=r.rm.map(Boolean);s.i=Math.min(r.i||0,s.Q.length-1);s.start=Date.now()-(r.el||0);s.qt=r.qt||s.qt}else yMockClear()}}catch(e){}yMockSave()}
+function yResumeBanner(){try{const r=J.get('mockResume',null);if(!r||!r.hash||!(r.hash.startsWith('#/test/')||r.hash.startsWith('#/fmq/'))||Date.now()-r.at>=216e5)return '';const done=Array.isArray(r.ans)?r.ans.filter(a=>a!==null).length:0,tot=Array.isArray(r.ans)?r.ans.length:0,qAt=Math.min((r.i||0)+1,Math.max(1,tot));return `<div class="card row" style="justify-content:space-between;border:1.5px solid var(--gold);background:var(--yw,var(--card));margin-top:10px;gap:8px"><div style="min-width:0;flex:1"><b style="font-size:13px">▶ Resume unfinished test / अधूरा टेस्ट जारी रखें</b><br><small class="mu">${esc(r.title||'Mock Test')}${tot?' · Q.'+qAt+'/'+tot+' · '+done+' answered':''}</small></div><a class="p" href="${esc(r.hash)}" style="padding:7px 12px;border-radius:10px;text-decoration:none;font-size:12.5px;font-weight:700">Resume</a><button class="s" onclick="yMockClear();route()" title="Dismiss" style="padding:5px 8px">✕</button></div>`}catch(e){return ''}}
+function yResumeApply(keep){const s=window.T,r=window._yshPendRes;window._yshPendRes=null;const pop=document.getElementById('yshResumePop');if(pop)pop.remove();if(!s)return;if(keep&&r&&Array.isArray(r.ans)&&r.ans.length==s.Q.length){s.ans=r.ans;if(Array.isArray(r.rm)&&r.rm.length==s.Q.length)s.revMark=r.rm.map(Boolean);s.i=Math.min(r.i||0,s.Q.length-1);s.start=Date.now()-(r.el||0);s.qt=r.qt||s.qt;s.qs=Date.now()}else{yMockClear();s.start=Date.now();s.qs=Date.now()}s._paused=false;yMockSave();drawTest();updTimer()}
+function yResumeInit(s){s.qt=Array(s.Q.length).fill(0);s.revMark=Array(s.Q.length).fill(false);s.qs=Date.now();s._paused=false;try{const old=document.getElementById('yshResumePop');if(old)old.remove();const r=J.get('mockResume',null);if(r&&r.k==yMockKey(s)&&Date.now()-r.at<216e5&&Array.isArray(r.ans)&&r.ans.length==s.Q.length){s._paused=true;window._yshPendRes=r;const done=r.ans.filter(a=>a!==null).length,qAt=Math.min((r.i||0)+1,s.Q.length),elSec=Math.max(0,Math.floor((r.el||0)/1000)),remSec=s.t.durationMinutes?Math.max(0,s.t.durationMinutes*60-elSec):elSec,tmLbl=s.t.durationMinutes?'Time Left':'Elapsed',tmVal=Math.floor(remSec/60)+':'+String(remSec%60).padStart(2,'0');const m=document.createElement('div');m.id='yshResumePop';m.className='modal';m.innerHTML=`<div class="mbox" style="max-width:410px;text-align:left"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:20px">🔄</span><b style="font-size:15.5px">Resume Saved Test? / अधूरा टेस्ट मिला</b></div><div class="mu" style="font-size:13px">${esc(s.t.title||'Mock Test')}</div><div class="ysh-rp-stats"><div class="ysh-rp-st"><b>Q.${qAt}/${s.Q.length}</b><small>Last Position</small></div><div class="ysh-rp-st"><b>${done}/${s.Q.length}</b><small>Answered</small></div><div class="ysh-rp-st"><b>${tmVal}</b><small>${tmLbl}</small></div></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="s" onclick="yResumeApply(false)">↺ Start Fresh</button><button class="p" onclick="yResumeApply(true)">▶ Resume from Q.${qAt}</button></div></div>`;document.body.appendChild(m);return}}catch(e){}yMockSave()}
+function mtestFont(d){let pct=+J.get('mtFs',100)||100;if(d){pct=Math.max(85,Math.min(140,pct+d*10));J.set('mtFs',pct);toast('Font size: '+pct+'%')}document.documentElement.style.setProperty('--mt-fs',(pct/100).toFixed(2))}
 function yQtDraw(){const e=document.getElementById('yqt'),d=window.YQT;if(!e||!d)return;const rows=d.Q.map((q,i)=>({n:i+1,t:d.qt[i]||0,a:d.ans[i],ok:d.ans[i]!==null&&d.ans[i]==q.correctIndex})).filter(r=>r.a!==null||r.t>0);if(!rows.length)return;const att=rows.filter(r=>r.a!==null),c=att.filter(r=>r.ok),w=att.filter(r=>!r.ok),av=a=>a.length?Math.round(a.reduce((x,r)=>x+r.t,0)/a.length):0,top=[...rows].sort((a,b)=>b.t-a.t).slice(0,3);
  const tip=w.length&&c.length?(av(w)>av(c)?'More time was spent on wrong answers — skip tricky questions and move ahead. / अटके सवाल छोड़कर आगे बढ़ें।':'Wrong answers happened in a hurry — read carefully before marking. / थोड़ा रुककर ध्यान से पढ़ें।'):'';
  e.innerHTML=`<div class="card"><b>⏱ Time analysis / समय विश्लेषण</b><div class="mu" style="font-size:12.5px;margin-top:4px">Avg/question: <b>${av(att)}s</b> · Correct: <b>${av(c)}s</b> · Wrong: <b>${av(w)}s</b></div><div style="font-size:12.5px;margin-top:6px">Slowest: ${top.map(r=>`Q${r.n} <b>${r.t}s</b> ${r.a===null?'⏭':r.ok?'✅':'❌'}`).join(' · ')}</div><div class="mu" style="font-size:12px;margin-top:6px">${tip}</div></div>`}
@@ -4433,13 +4452,14 @@ async ms(folderId,b){const i=String(b||'').indexOf('.'),st=i<0?'':b.slice(0,i),r
  return wrap(back+`<h2 class="pageTitle">${esc(pre+heading)}</h2>`+(subHtml||dirHtml?subHtml+dirHtml:empty))},
 async test(id){const d=await db.doc('mockTests/'+id).get();if(!d.exists)return wrap(back+empty);const t=d.data(),Q=t.questions||[];t.title=mtCleanTitle(Object.assign({id},t));window.T={t,Q,id,start:Date.now(),ans:[],i:0,pal:false,done:false,hi:lang=='hi'};
  return wrap(back+`<h2 class="pageTitle">${esc(t.title)}</h2><div id="mtest"></div>`)},
-async board(id){const s=await db.collection('mockScores').doc(id).collection('scores').limit(300).get();
- const rows=s.docs.map(d=>({uid:d.id,score:+(d.data().score||0),timeSec:d.data().timeSec||0})).sort((a,b)=>b.score-a.score||a.timeSec-b.timeSec);
- const ranks=[];rows.forEach((r,i)=>ranks.push(i>0&&r.score===rows[i-1].score?ranks[i-1]:i+1));
- const me=auth.currentUser.uid,my=rows.findIndex(r=>r.uid==me),med=rk=>rk==1?'🥇 #1':rk==2?'🥈 #2':rk==3?'🥉 #3':'#'+rk;
+async board(id,force){const d=await lbFetch(id,!!force);
+ const rows=d.rows||[],ranks=d.ranks||[],total=d.total||rows.length,me=auth.currentUser?auth.currentUser.uid:'',med=rk=>rk==1?'🥇 #1':rk==2?'🥈 #2':rk==3?'🥉 #3':'#'+rk;
  const row=(r,i)=>`<div class="card" style="${r.uid==me?'border-color:var(--gold);background:var(--yw)':''}"><b>${med(ranks[i])}</b> ${r.uid==me?'(You)':'Student'} — <b>${fmM(r.score)}</b> marks${r.timeSec?` · ${Math.floor(r.timeSec/60)}m ${r.timeSec%60}s`:''}</div>`;
  const fx=(J.get('fmIndex',null)||{}).data||null,fm=fx&&(fx.sets||[]).find(x=>x.id==id),fsb=fm&&(fx.subjects||[]).find(x=>x.id==fm.subjectId);
- return wrap(back+`<h2 class="pageTitle">Leaderboard / लीडरबोर्ड</h2>`+(fm?`<p class="mu">${esc((fsb?fsb.name:'')+' · '+fmLabel(fm,fx.sets))}</p>`:'')+(rows.length?`<p class="mu">${rows.length} ${rows.length==1?'student has':'students have'} taken this test / ${rows.length} छात्रों ने यह टेस्ट दिया</p>`:'')+(my>=0?`<div class="card" style="border-color:var(--gold);background:var(--yw)">🏆 Your Rank / आपकी रैंक: <b>#${ranks[my]}</b> of ${rows.length} (${fmM(rows[my].score)} marks)</div>`:'')+(rows.length?rows.slice(0,20).map(row).join('')+`<p class="mu" style="text-align:center;font-size:11.5px;margin-top:12px">Rank depends only on marks — no names are shown. Equal marks = equal rank. The first attempt's marks are counted.<br>रैंक केवल अंकों से तय होती है — बराबर अंक = बराबर रैंक। पहले प्रयास के अंक गिने जाते हैं।</p>`:empty))},
+ const mins=d.at?Math.max(0,Math.floor((Date.now()-d.at)/60000)):0;
+ const cacheBar=`<div class="ysh-lb-bar"><span class="ysh-lb-tag ${d.cached?'':'live'}">${d.cached?`⚡ Cached (${mins?mins+'m ago':'just now'} • 0 Reads)`:'✓ Live Top 50 • Cached 15 min'}</span><button class="s" style="padding:5px 10px;font-size:12px" onclick="boardRefresh('${esc(id)}')">🔄 Refresh</button></div>`;
+ const myCard=d.myScore!==null&&d.myScore!==undefined?`<div class="card" style="border-color:var(--gold);background:var(--yw)">🏆 Your Rank / आपकी रैंक: <b>${d.myRank?'#'+d.myRank:'#50+'}</b> of ${total} (${fmM(d.myScore)} marks)</div>`:'';
+ return wrap(back+`<h2 class="pageTitle">Leaderboard / लीडरबोर्ड</h2>`+(fm?`<p class="mu">${esc((fsb?fsb.name:'')+' · '+fmLabel(fm,fx.sets))}</p>`:'')+cacheBar+(total?`<p class="mu">${total} ${total==1?'student has':'students have'} taken this test / ${total} छात्रों ने यह टेस्ट दिया</p>`:'')+myCard+(rows.length?rows.slice(0,50).map(row).join('')+`<p class="mu" style="text-align:center;font-size:11.5px;margin-top:12px">Showing Top ${Math.min(50,rows.length)} · Rank depends only on marks — no names are shown. Equal marks = equal rank. The first attempt's marks are counted.<br>शीर्ष ${Math.min(50,rows.length)} · रैंक केवल अंकों से तय होती है — बराबर अंक = बराबर रैंक। पहले प्रयास के अंक गिने जाते हैं।</p>`:empty))},
 async profile(){const d=await db.doc('students/'+auth.currentUser.uid).get().then(x=>x.data()||{}).catch(()=>({}));const ex=J.get('exam',null),g=goalVal();
  const known=QUALS.includes(d.qualification),qs=d.qualification?(known?d.qualification:'Other'):'',qo=known?'':(d.qualification||''),mine=Array.isArray(d.exams)?d.exams:[];
  const opt=(a,v)=>'<option value="">Select</option>'+a.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('');
@@ -4485,8 +4505,27 @@ async function saveAttempt(t,id,correct,totalQ,marks,answers){
  const base={studentEmail:auth.currentUser.email,mockTestId:id,mockTestTitle:t.title,score:sc,total:tt,answers,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},cut=x=>String(x||'').trim().slice(0,100),nm=cut(J.get('stuName','')||(auth.currentUser&&auth.currentUser.displayName)||''),sj=cut(t.subject),fd=cut(t.folderId),full=Object.assign({},base,nm?{studentName:nm}:{},sj?{subject:sj}:{},fd?{folderId:fd}:{});
  db.collection('mockTestAttempts').add(full).catch(()=>{if(full!==base&&Object.keys(full).length>Object.keys(base).length)db.collection('mockTestAttempts').add(base).catch(()=>{})});
  const secs=Math.max(0,Math.round((Date.now()-(window.T&&T.start||Date.now()))/1000));
- try{const ref=db.collection('mockScores').doc(id).collection('scores').doc(auth.currentUser.uid),ex=await ref.get();if(ex.exists){const old=ex.data()?.score;return {first:false,counted:typeof old=='number'?old:+marks}}await ref.set({score:+marks,timeSec:secs,at:firebase.firestore.FieldValue.serverTimestamp()});return {first:true,counted:+marks}}catch(e){return {first:true,counted:+marks}}
+ try{const ref=db.collection('mockScores').doc(id).collection('scores').doc(auth.currentUser.uid),ex=await ref.get();if(ex.exists){const old=ex.data()?.score;return {first:false,counted:typeof old=='number'?old:+marks}}await ref.set({score:+marks,timeSec:secs,at:firebase.firestore.FieldValue.serverTimestamp()});J.set('lb_'+id,null);return {first:true,counted:+marks}}catch(e){return {first:true,counted:+marks}}
 }
+const LB_TTL=900000;
+async function lbCount(q){try{if(q&&typeof q.count==='function'){const r=await q.count().get(),v=r&&r.data?r.data().count:null;if(typeof v==='number')return v}}catch(e){}return null}
+async function lbFetch(id,force){
+ const me=auth.currentUser?auth.currentUser.uid:'';
+ if(!force){const c=J.get('lb_'+id,null);if(c&&c.at&&Date.now()-c.at<LB_TTL&&Array.isArray(c.rows)&&c.uid===me)return Object.assign({},c,{cached:true})}
+ const col=db.collection('mockScores').doc(id).collection('scores');
+ const [s,totCnt]=await Promise.all([col.orderBy('score','desc').limit(50).get(),lbCount(col)]);
+ const rows=s.docs.map(d=>({uid:d.id,score:+(d.data().score||0),timeSec:d.data().timeSec||0})).sort((a,b)=>b.score-a.score||a.timeSec-b.timeSec);
+ const ranks=[];rows.forEach((r,i)=>ranks.push(i>0&&r.score===rows[i-1].score?ranks[i-1]:i+1));
+ let myRank=null,myScore=null,myTime=0;
+ const myIdx=me?rows.findIndex(r=>r.uid==me):-1;
+ if(myIdx>=0){myRank=ranks[myIdx];myScore=rows[myIdx].score;myTime=rows[myIdx].timeSec}
+ else if(me){try{const md=await col.doc(me).get();if(md.exists){myScore=+(md.data().score||0);myTime=md.data().timeSec||0;const hi=await lbCount(col.where('score','>',myScore));if(hi!==null)myRank=hi+1}}catch(e){}}
+ const total=(typeof totCnt==='number'&&totCnt>=rows.length)?totCnt:rows.length;
+ const out={uid:me,rows,ranks,total,myRank,myScore,myTime,at:Date.now()};
+ J.set('lb_'+id,out);
+ return Object.assign({},out,{cached:false});
+}
+async function boardRefresh(id){J.set('lb_'+id,null);await route();toast('Leaderboard refreshed / लीडरबोर्ड अपडेट हो गया')}
 
 let NLIVE=null,NME=null;
 function nPerm(){return typeof Notification!='undefined'?Notification.permission:'unsupported'}
@@ -4527,9 +4566,9 @@ async function delAccGo(){
   delClose();toast('Your account and data have been deleted. / आपका अकाउंट और डेटा डिलीट हो गया है।',4000);
  }finally{const b=document.getElementById('dgo');if(b)b.disabled=false}}
 
-function initTest(){const s=T;window.QS=window.QS||{};QS.mt=s.Q;(window.BMSRC=window.BMSRC||{}).mt=s.t.title||'';s.ans=Array(s.Q.length).fill(null);s.left=s.t.durationMinutes?s.t.durationMinutes*60:0;yResumeInit(s);
+function initTest(){const s=T;window.QS=window.QS||{};QS.mt=s.Q;(window.BMSRC=window.BMSRC||{}).mt=s.t.title||'';s.ans=Array(s.Q.length).fill(null);s.left=s.t.durationMinutes?s.t.durationMinutes*60:0;mtestFont(0);yResumeInit(s);
  drawTest();updTimer();
- timers.push(setInterval(()=>{if(!window.T||T.done)return;if(Date.now()%10000<1000)yMockSave();if(T.t.durationMinutes){T.left=Math.max(0,T.t.durationMinutes*60-Math.floor((Date.now()-T.start)/1000));updTimer();if(T.left<=0)submitTest()}else updTimer()},1000))}
+ timers.push(setInterval(()=>{if(!window.T||T.done||T._paused)return;if(Date.now()%10000<1000)yMockSave();if(T.t.durationMinutes){T.left=Math.max(0,T.t.durationMinutes*60-Math.floor((Date.now()-T.start)/1000));updTimer();if(T.left<=0)submitTest()}else updTimer()},1000))}
 const fmtT=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
 function updTimer(){const e=document.getElementById('mtime');if(!e||!window.T)return;if(T.t.durationMinutes)T.left=Math.max(0,T.t.durationMinutes*60-Math.floor((Date.now()-T.start)/1000));e.textContent='⏱ '+fmtT(T.t.durationMinutes?Math.max(0,T.left):Math.floor((Date.now()-T.start)/1000))+(T.t.durationMinutes?'':'  (no limit)');e.classList.toggle('low',!!T.t.durationMinutes&&T.left<=60)}
 function drawTest(){const s=T,Q=s.Q;if(s.done)return;const box=document.getElementById('mtest');if(!box)return;
@@ -4541,7 +4580,7 @@ function drawTest(){const s=T,Q=s.Q;if(s.done)return;const box=document.getEleme
  const palGrid=pfIdx.length?`<div class="pgrid">${pfIdx.map(k=>`<button class="pn ${s.ans[k]!==null?'ans':''} ${s.revMark[k]?'mrk':''} ${k==s.i?'cur':''}" onclick="jumpTo(${k})">${k+1}</button>`).join('')}</div>`:`<p class="mu" style="font-size:12px;margin:8px 0">No questions in this filter. / इस फ़िल्टर में कोई सवाल नहीं।</p>`;
  const palLegend=`<small class="mu" style="display:block;margin-top:2px">🟢 ${answered} · 🟣 ${marked} · ⚪ ${left}</small>${palTabs}`;
  box.classList.add('live');document.body.classList.add('intest');
- box.innerHTML=`<div class="mtop"><span class="mttl">${esc(s.t.title||'')}</span><span class="mqn">Q ${s.i+1}/${Q.length} • +${mp}${ng?' / −'+ng:''}<span class="mans"> • ${answered}/${Q.length} ans${marked?' · 🟣'+marked:''}</span></span><span id="mtime" class="mtime"></span>
+ box.innerHTML=`<div class="mtop"><span class="mttl">${esc(s.t.title||'')}</span><span class="mqn">Q ${s.i+1}/${Q.length} • +${mp}${ng?' / −'+ng:''}<span class="mans"> • ${answered}/${Q.length} ans${marked?' · 🟣'+marked:''}</span></span><span id="mtime" class="mtime"></span><span id="yshAsPill" class="ysh-as-pill" title="Auto-saved locally / ऑटो-सेव">💾 Saved</span><span class="mtfs-grp"><button class="s mtfs-btn" onclick="mtestFont(-1)" title="Smaller text / छोटा फ़ॉन्ट">A−</button><button class="s mtfs-btn" onclick="mtestFont(1)" title="Larger text / बड़ा फ़ॉन्ट">A+</button></span>
  <button class="s" onclick="w5ScratchToggle()" title="Rough Sheet / Scratchpad"><span class="material-icons" style="font-size:18px;vertical-align:middle">draw</span></button>
   <button class="s mfsbtn" onclick="toggleFS()" title="Full Screen"><span id="mfsb" class="material-icons">${(document.fullscreenElement||document.webkitFullscreenElement)?'fullscreen_exit':'fullscreen'}</span></button>
  <button class="s mpalbtn" onclick="togglePal()" title="Questions"><span class="material-icons">grid_view</span></button>
@@ -5452,18 +5491,30 @@ function studyCard(){const s=touchStreak(),g=goalVal(),gd=goalToday(),ex=J.get('
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function fitTxt(c,t,mw,px,wt){let p=px;do{c.font=`${wt||'700'} ${p}px Poppins,system-ui,sans-serif`;p-=2}while(c.measureText(t).width>mw&&p>20);return t}
 function scoreShare(d){const s=readStreak(),lv=xpInfo().level,ls=[];if(d.rank)ls.push(d.rank);if(s.days>0)ls.push('🔥 '+s.days+'-day streak');ls.push('⭐ Level '+lv);
+ const stu=String(d.student||J.get('stuName','')||(auth.currentUser&&auth.currentUser.displayName)||'').trim().slice(0,36);
+ const dtStr=d.date||new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
  const W=1020,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
- const draw=lg=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#081136');g.addColorStop(1,'#1B2A7A');c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.strokeStyle='#FFFF29';c.lineWidth=6;rrect(c,30,30,W-60,H-60,40);c.stroke();c.textAlign='left';
-  if(lg){c.save();rrect(c,60,64,100,100,24);c.clip();c.fillStyle='#fff';c.fillRect(60,64,100,100);c.drawImage(lg,60,64,100,100);c.restore()}
-  c.fillStyle='#FFFF29';c.font='700 54px Poppins,system-ui,sans-serif';c.fillText('Yash Study Hub',184,128);c.textAlign='center';
-  c.fillStyle='#fff';c.fillText(fitTxt(c,d.title,W-140,46),W/2,290);
-  c.fillStyle='#FFFF29';c.fillText(fitTxt(c,d.big,W-140,190,'800'),W/2,520);
-  c.fillStyle='#B4BBEA';c.font='500 44px Poppins,system-ui,sans-serif';c.fillText(d.bigLabel,W/2,590);
-  d.stats.forEach((x,i)=>{const bx=60+i*310;c.fillStyle='rgba(255,255,255,0.10)';rrect(c,bx,650,280,170,28);c.fill();c.fillStyle='#fff';c.font='700 58px Poppins,system-ui,sans-serif';c.fillText(String(x[1]),bx+140,735);c.fillStyle='#B4BBEA';c.font='500 32px Poppins,system-ui,sans-serif';c.fillText(x[0],bx+140,788)});
-  c.fillStyle='#fff';c.font='600 44px Poppins,system-ui,sans-serif';ls.forEach((l,i)=>c.fillText(l,W/2,900+i*66));
-  c.fillStyle='#FFFF29';c.font='700 56px Poppins,system-ui,sans-serif';c.fillText('Can you beat me? 💪',W/2,1110);c.fillStyle='#fff';c.font='500 38px Poppins,system-ui,sans-serif';c.fillText('क्या आप मुझे हरा सकते हैं?',W/2,1170);
-  c.fillStyle='#B4BBEA';c.font='500 32px Poppins,system-ui,sans-serif';c.fillText('📲 Download Yash Study Hub',W/2,1226);
+ const draw=lg=>{const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#071033');g.addColorStop(.52,'#13236B');g.addColorStop(1,'#0B1544');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(W/2,180,40,W/2,180,520);rg.addColorStop(0,'rgba(255,221,74,0.16)');rg.addColorStop(1,'rgba(255,221,74,0)');c.fillStyle=rg;c.fillRect(0,0,W,H);
+  c.strokeStyle='#FFD84D';c.lineWidth=6;rrect(c,28,28,W-56,H-56,42);c.stroke();
+  c.strokeStyle='rgba(255,216,77,0.28)';c.lineWidth=2;rrect(c,44,44,W-88,H-88,32);c.stroke();
+  c.textAlign='left';
+  if(lg){c.save();rrect(c,68,68,94,94,22);c.clip();c.fillStyle='#fff';c.fillRect(68,68,94,94);c.drawImage(lg,68,68,94,94);c.restore()}
+  c.fillStyle='#FFD84D';c.font='800 48px Poppins,system-ui,sans-serif';c.fillText('Yash Study Hub',182,118);
+  c.fillStyle='#B8C4F2';c.font='500 24px Poppins,system-ui,sans-serif';c.fillText('OFFICIAL SCORECARD',184,152);
+  c.textAlign='right';c.fillStyle='rgba(255,255,255,0.12)';rrect(c,W-258,82,190,48,24);c.fill();c.fillStyle='#E8EEFF';c.font='600 24px Poppins,system-ui,sans-serif';c.fillText(dtStr,W-88,114);
+  c.textAlign='center';
+  if(stu){c.fillStyle='rgba(255,216,77,0.14)';rrect(c,W/2-230,192,460,54,27);c.fill();c.strokeStyle='rgba(255,216,77,0.45)';c.lineWidth=2;rrect(c,W/2-230,192,460,54,27);c.stroke();c.fillStyle='#FFF7CC';c.font='700 30px Poppins,system-ui,sans-serif';c.fillText(fitTxt(c,'👤 '+stu,420,30,'700'),W/2,229)}
+  c.fillStyle='#FFFFFF';c.fillText(fitTxt(c,d.title,W-140,42,'700'),W/2,stu?308:286);
+  c.fillStyle='rgba(255,255,255,0.08)';rrect(c,90,344,W-180,256,34);c.fill();c.strokeStyle='rgba(255,216,77,0.38)';c.lineWidth=2.5;rrect(c,90,344,W-180,256,34);c.stroke();
+  c.fillStyle='#FFD84D';c.fillText(fitTxt(c,d.big,W-220,148,'800'),W/2,492);
+  c.fillStyle='#C7D2FE';c.font='600 36px Poppins,system-ui,sans-serif';c.fillText(d.bigLabel||'Score',W/2,562);
+  const st=Array.isArray(d.stats)?d.stats.slice(0,4):[],n=Math.max(1,st.length),gap=20,totW=W-140,bw=Math.floor((totW-gap*(n-1))/n),cols=['#FFD84D','#6EE7B7','#FCA5A5','#CBD5E1'];
+  st.forEach((x,i)=>{const bx=70+i*(bw+gap);c.fillStyle='rgba(255,255,255,0.10)';rrect(c,bx,638,bw,164,26);c.fill();c.strokeStyle='rgba(255,255,255,0.16)';c.lineWidth=1.5;rrect(c,bx,638,bw,164,26);c.stroke();c.fillStyle=cols[i%cols.length];c.font='800 '+(n>3?46:54)+'px Poppins,system-ui,sans-serif';c.fillText(String(x[1]),bx+bw/2,718);c.fillStyle='#CBD5E1';c.font='500 '+(n>3?26:30)+'px Poppins,system-ui,sans-serif';c.fillText(String(x[0]),bx+bw/2,768)});
+  c.fillStyle='#FFFFFF';c.font='600 38px Poppins,system-ui,sans-serif';ls.forEach((l,i)=>c.fillText(l,W/2,876+i*58));
+  c.fillStyle='#FFD84D';c.font='700 48px Poppins,system-ui,sans-serif';c.fillText('Can you beat my score? 💪',W/2,1084);
+  c.fillStyle='#E2E8F0';c.font='500 34px Poppins,system-ui,sans-serif';c.fillText('क्या आप मुझे हरा सकते हैं?',W/2,1138);
+  c.fillStyle='#FFD84D';rrect(c,W/2-240,1168,480,54,27);c.fill();c.fillStyle='#081136';c.font='800 28px Poppins,system-ui,sans-serif';c.fillText('🌐 yashstudyhub.github.io',W/2,1204);
   ssShow(cv,d)};
  const im=new Image();im.onload=()=>draw(im);im.onerror=()=>draw(null);im.src='logo.png'}
 function ssShow(cv,d){const old=document.getElementById('ssm');if(old)old.remove();const m=document.createElement('div');m.id='ssm';m.className='modal';
@@ -5472,8 +5523,8 @@ function ssShow(cv,d){const old=document.getElementById('ssm');if(old)old.remove
   cv.toBlob(b=>{if(!b){alert(txt);return}const f=new File([b],'score_card.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:txt}).catch(()=>{});
    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='score_card.png';document.body.appendChild(a);a.click();a.remove();if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});alert('Score card downloaded & text copied! / स्कोर कार्ड डाउनलोड और टेक्स्ट कॉपी हो गया।')}},'image/png')}}
-async function ssRank(id){try{const sn=await db.collection('mockScores').doc(id).collection('scores').limit(300).get(),me=auth.currentUser.uid,rows=sn.docs.map(x=>({u:x.id,s:+(x.data().score||0),t:x.data().timeSec||0})).sort((a,b)=>b.s-a.s||a.t-b.t),ranks=[];rows.forEach((r,k)=>ranks.push(k>0&&r.s===rows[k-1].s?ranks[k-1]:k+1));const i=rows.findIndex(r=>r.u==me);return i>=0?`🏆 Rank #${ranks[i]} of ${rows.length}`:''}catch(e){return ''}}
-async function ssMock(){const r=window.MR;if(!r)return;const att=r.c+r.w,acc=att?(r.c/att*100).toFixed(1):'0.0',rk=r.id?await ssRank(r.id):'';scoreShare({title:r.title,big:r.marks+' / '+r.total,bigLabel:'Marks',stats:[['Accuracy',acc+'%'],['Correct',r.c],['Wrong',r.w]],rank:rk})}
+async function ssRank(id){try{const d=await lbFetch(id,false);return d&&d.myRank?`🏆 Rank #${d.myRank} of ${d.total}`:(d&&d.myScore!==null&&d.myScore!==undefined?`🏆 Rank #50+ of ${d.total}`:'')}catch(e){return ''}}
+async function ssMock(){const r=window.MR;if(!r)return;const tq=(window.T&&Array.isArray(T.Q)&&T.Q.length)?T.Q.length:(r.c+r.w),sk=Math.max(0,tq-r.c-r.w),att=r.c+r.w,acc=att?(r.c/att*100).toFixed(1):'0.0',rk=r.id?await ssRank(r.id):'';scoreShare({title:r.title,big:r.marks+' / '+r.total,bigLabel:'Net Marks',stats:[['Accuracy',acc+'%'],['Correct',r.c],['Wrong',r.w],['Skipped',sk]],rank:rk})}
 function ssQuiz(){const s=window.FQ;if(!s)return;let c=0,w=0;s.Q.forEach((q,i)=>{const a=s.ans[i];if(a===null||a===undefined)return;a==q.correctIndex?c++:w++});const t=s.Q.length;scoreShare({title:s.title,big:c+' / '+t,bigLabel:'Correct answers',stats:[['Accuracy',(t?Math.round(c/t*100):0)+'%'],['Correct',c],['Wrong',w]]})}
 function ssDaily(){const r=window.QR;if(!r)return;scoreShare({title:'Daily Quiz',big:r.c+' / '+r.t,bigLabel:'Correct answers',stats:[['Accuracy',(r.t?Math.round(r.c/r.t*100):0)+'%'],['Correct',r.c],['Wrong',r.w]]})}
 function drawReview(){const s=window.T;if(!s||!s.done)return;const Q=s.Q,hi=s.hi,el=document.getElementById('mrev'),lb=document.getElementById('mrevl');if(lb)lb.textContent=hi?'English':'हिंदी';if(!el)return;
@@ -5763,7 +5814,7 @@ async function route(){
  window._scrollMem=window._scrollMem||{};
  if(_prevH)window._scrollMem[_prevH]=_curPos;
  window._lastHash=_curH;
- clearT();document.body.classList.remove('intest');if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
+ clearT();document.body.classList.remove('intest');{const _rp=document.getElementById('yshResumePop');if(_rp)_rp.remove();}if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
  {const p=document.getElementById('tsPill');if(p)p.style.display='none';}
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
