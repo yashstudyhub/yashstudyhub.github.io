@@ -4847,7 +4847,8 @@ async function admMocks(){
   if(!sets.length)return '<p class="mu">No Free MCQs set has been created yet.</p><button class="s" onclick="amFx(0)">Close</button>';const pk=A.fp||[],tot=sets.filter(x=>pk.includes(x.id)).reduce((n,x)=>n+(x.count||0),0);
   return (ix.exams||[]).filter(e=>sets.some(x=>x.examId==e.id)).map(e=>`<div class="adh">${esc((e.emoji||'')+' '+e.name)}</div>`+sets.filter(x=>x.examId==e.id).sort((a,b)=>fmStart(b).localeCompare(fmStart(a))||od(a.subjectId)-od(b.subjectId)).map(x=>cbx(pk.includes(x.id),0,"amFxTog('"+esc(x.id)+"')",`<b style="font-size:13px">${esc(sn(x.subjectId)+' - '+fmLabel(x,sets))}</b><br><small class="mu">${x.count||0} questions</small>`)).join('')).join('')+`<div class="row" style="justify-content:space-between;margin-top:10px"><small>${pk.length} set(s) • ${tot} questions picked</small><span><button class="s" onclick="amFx(0)">Cancel</button> <button class="p" ${pk.length?'':'disabled'} onclick="amFxDo()">Copy</button></span></div>`})():`<button class="s" style="width:100%" onclick="amFx(1)">📥 Copy from Free MCQs</button>`);
  const FO=fs.length>=2?`${AMHR}<div class="adh" style="margin-top:0">Folder order (how students see the exam folders)</div>`+fs.map((f,k)=>`<div class="row" style="padding:4px 0;border-top:${k?'1px solid var(--line)':'0'}"><span style="flex:1"><b style="font-size:13px">${esc(f.examName)}</b> <small class="mu">${(f.batchIds||[]).length?'paid batch':'free'}</small></span><button class="s" ${k?'':'disabled'} onclick="amSync();admRMove('mockTestFolders','${esc(f.id)}',-1)">↑</button><button class="s" ${k<fs.length-1?'':'disabled'} onclick="amSync();admRMove('mockTestFolders','${esc(f.id)}',1)">↓</button></div>`).join(''):'';
- return `<div class="adh" style="margin-top:6px">1. Choose an exam folder or create a new one</div>
+ const EXP=amExpBox(bs,fs);
+ return EXP+`<div class="adh" style="margin-top:6px">1. Choose an exam folder or create a new one</div>
  <div class="row"><select style="flex:1" onchange="amSync();AMS().f=this.value;route()"><option value="">Choose folder</option>${fs.map(f=>`<option value="${esc(f.id)}" ${f.id==A.f?'selected':''}>${esc(f.examName)}</option>`).join('')}</select>${F?`<button class="s" title="Copy this folder to another place" onclick="amCp(1)">📋</button><button class="s" title="Rename this folder" onclick="amRename()">✏️</button><button class="s" title="Delete this folder" onclick="amDelFolder()">🗑️</button>`:''}</div>
  ${F?`<div style="margin:8px 0"><b style="font-size:13px">${ch.length?'Shown ONLY inside the paid batch(es) selected below':'Shown in: FREE Mock Tests (all students)'}</b><br><small class="mu">Tap a batch to add / remove it (max 3). No batch = free.</small><div class="chips">${bs.length?bs.map(b=>`<a class="chip" style="${ch.includes(b.id)?'background:var(--gold);border-color:var(--gold);font-weight:700':''}" onclick="amBatch('${esc(b.id)}')">${b.mockOnly?'📝 ':''}${esc(b.title)}</a>`).join(''):'<small class="mu">No paid batch created yet</small>'}</div></div>`:''}
  ${CP}<div class="row" style="margin-top:8px"><input id="am_nf" placeholder="New exam folder (e.g. SSC CGL)" style="flex:1"><button class="p" onclick="amNewFolder()">➕</button></div>${AMHR}
@@ -4869,11 +4870,107 @@ async function admMocks(){
  ${FXP}${AMHR}<div class="adh" style="margin-top:0">Questions added so far: ${A.d.length}</div>`
  +A.d.map((q,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><b style="width:26px">${i+1}</b><span style="flex:1;min-width:0"><span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px">${esc(q.text)}</span><small class="mu">${q.textHi?'Hindi ✓':'English only'} • ${q.explanation?'Explanation ✓':'No explanation'}</small></span><button class="s" onclick="amDelQ(${i})">🗑️</button></div>`).join('')
  +`<button class="p" style="width:100%;margin-top:12px;min-height:46px" onclick="amPublish()">Publish Mock Test</button>`
- +(A.f?`${AMHR}<div class="adh" style="margin-top:0">Published tests in this folder</div>`+(ts.length?`<div class="card" style="padding:4px 10px">`+ts.map((t,k)=>`<div class="row" style="padding:8px 0;${k?'border-top:1px solid var(--line)':''}"><span style="flex:1;min-width:0"><b style="font-size:13px">${esc(t.title)}</b><br><small class="mu">${t.examStage&&AMST[t.examStage]?esc(AMST[t.examStage])+' • ':''}${t.subject?esc(t.subject)+' • ':''}${(t.questions||[]).length} questions${t.durationMinutes>0?' • '+t.durationMinutes+' min • +'+t.marksPerQuestion+' / -'+t.negativeMarks:''}</small></span><button class="s" ${k?'':'disabled'} onclick="amTMove('${esc(t.id)}',-1)">↑</button><button class="s" ${k<ts.length-1?'':'disabled'} onclick="amTMove('${esc(t.id)}',1)">↓</button><button class="s" onclick="ameOpen('${esc(t.id)}')">✏️</button><button class="s" onclick="amDelTest('${esc(t.id)}')">🗑️</button></div>`).join('')+`</div>`:'<p class="mu">No test is published in this folder yet</p>'):'')+FO;
+ +(A.f?`${AMHR}<div class="adh" style="margin-top:0">Published tests in this folder</div>`+(ts.length?`<div class="card" style="padding:4px 10px">`+ts.map((t,k)=>`<div class="row" style="padding:8px 0;${k?'border-top:1px solid var(--line)':''}"><span style="flex:1;min-width:0"><b style="font-size:13px">${esc(t.title)}</b><br><small class="mu">${t.examStage&&AMST[t.examStage]?esc(AMST[t.examStage])+' • ':''}${t.subject?esc(t.subject)+' • ':''}${(t.questions||[]).length} questions${t.durationMinutes>0?' • '+t.durationMinutes+' min • +'+t.marksPerQuestion+' / -'+t.negativeMarks:''}</small></span><button class="s" ${k?'':'disabled'} onclick="amTMove('${esc(t.id)}',-1)">↑</button><button class="s" ${k<ts.length-1?'':'disabled'} onclick="amTMove('${esc(t.id)}',1)">↓</button><button class="s" title="Export JSON" onclick="amExpOne('${esc(t.id)}')">⬇️</button><button class="s" onclick="ameOpen('${esc(t.id)}')">✏️</button><button class="s" onclick="amDelTest('${esc(t.id)}')">🗑️</button></div>`).join('')+`</div>`:'<p class="mu">No test is published in this folder yet</p>'):'')+FO;
 }
 const SVT=()=>firebase.firestore.FieldValue.serverTimestamp();
 function amCp(v){amSync();const A=AMS();A.cp=v;if(!v){A.cpd=[];A.cps=''}route()}
 function amCpTog(d){const A=AMS();A.cpd=A.cpd.includes(d)?A.cpd.filter(x=>x!=d):[...A.cpd,d]}
+function AMX(){return window._AMX||(window._AMX={open:false,bid:'',mode:'batch',fid:'',sub:'',subs:[],busy:false,loadingSubs:false})}
+function amExpFolders(fs,bid){return (fs||[]).filter(f=>bid==='__free__'?!(f.batchIds&&f.batchIds.length):(Array.isArray(f.batchIds)&&f.batchIds.includes(bid)))}
+function amExpBox(bs,fs){
+ const X=AMX();
+ window._AMX_BS=bs||[];window._AMX_FS=fs||[];
+ if(!X.open)return `<div class="row" style="justify-content:flex-end;margin:4px 0 8px"><button type="button" class="s" style="font-weight:700;border-color:var(--ac)" onclick="amExpOpen(true)">📦 Export Mocks JSON</button></div>`;
+ const bfs=X.bid?amExpFolders(fs,X.bid):[];
+ if(X.fid&&!bfs.some(f=>f.id===X.fid)){X.fid='';X.sub='';X.subs=[]}
+ const bTitle=X.bid==='__free__'?'Free Mock Tests':((bs||[]).find(b=>b.id===X.bid)||{}).title||'';
+ return `<div class="card" id="am_exp_card" style="border:2px solid var(--ac,#2563eb);padding:14px;margin:6px 0 12px">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="font-size:14.5px">📦 Export Mock Tests JSON</b><button type="button" class="s" onclick="amExpOpen(false)">✖ Close</button></div>
+  <span class="adl">1. Select Batch / Source</span>
+  <select id="amx_b" style="width:100%" onchange="amExpSetBatch(this.value)"><option value="">-- Choose Batch or Free Mocks --</option><option value="__free__" ${X.bid==='__free__'?'selected':''}>🆓 Free Mock Tests</option>${(bs||[]).map(b=>`<option value="${esc(b.id)}" ${X.bid===b.id?'selected':''}>${esc(b.title)}</option>`).join('')}</select>
+  ${X.bid?`<div style="margin-top:10px"><span class="adl">2. Export Scope</span>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:4px">
+    <label class="chip" style="cursor:pointer;${X.mode==='batch'?'background:var(--gold);border-color:var(--gold);font-weight:700;color:#111':''}"><input type="radio" name="amxm" value="batch" ${X.mode==='batch'?'checked':''} onchange="amExpSetMode('batch')" style="margin-right:5px">📦 Full Batch (All ${bfs.length} folder${bfs.length===1?'':'s'})</label>
+    <label class="chip" style="cursor:pointer;${X.mode==='topic'?'background:var(--gold);border-color:var(--gold);font-weight:700;color:#111':''}"><input type="radio" name="amxm" value="topic" ${X.mode==='topic'?'checked':''} onchange="amExpSetMode('topic')" style="margin-right:5px">📂 Specific Folder / Topic-Section</label>
+   </div></div>`:''}
+  ${X.bid&&X.mode==='topic'?`<div style="margin-top:10px">
+   <span class="adl">3. Select Exam Folder (${bfs.length})</span>
+   <select id="amx_f" style="width:100%" onchange="amExpSetFolder(this.value)"><option value="">-- Choose Folder --</option>${bfs.map(f=>`<option value="${esc(f.id)}" ${X.fid===f.id?'selected':''}>${esc(f.examName)}</option>`).join('')}</select>
+   ${X.fid?`<span class="adl" style="margin-top:8px">4. Select Topic / Section (Subject)</span>
+   ${X.loadingSubs?'<small class="mu">Loading topics/sections…</small>':`<select id="amx_s" style="width:100%" onchange="AMX().sub=this.value"><option value="">All Topics / Sections in this Folder</option>${(X.subs||[]).map(n=>`<option value="${esc(n)}" ${X.sub===n?'selected':''}>${esc(n)}</option>`).join('')}</select>`}`:''}
+  </div>`:''}
+  ${X.bid?`<div class="row" style="justify-content:space-between;align-items:center;margin-top:12px;gap:8px;flex-wrap:wrap">
+   <small class="mu">${X.mode==='batch'?`Full export: ${esc(bTitle)} (${bfs.length} folder${bfs.length===1?'':'s'})`:(X.fid?(X.sub?`Topic/Section: ${esc(X.sub)}`:'All sets in selected folder'):'Pick a folder to continue')}</small>
+   <button type="button" class="p" id="amx_go" ${(X.busy||(X.mode==='topic'&&!X.fid)||!bfs.length)?'disabled':''} onclick="amExpRun()">${X.busy?'Exporting…':'⬇️ Download JSON'}</button>
+  </div>`:''}
+ </div>`;
+}
+function amExpOpen(v){AMX().open=!!v;route()}
+function amExpSetBatch(bid){const X=AMX();X.bid=bid;X.fid='';X.sub='';X.subs=[];route()}
+function amExpSetMode(m){const X=AMX();X.mode=m;X.fid='';X.sub='';X.subs=[];route()}
+async function amExpSetFolder(fid){
+ const X=AMX();X.fid=fid;X.sub='';X.subs=[];
+ if(!fid){route();return}
+ X.loadingSubs=true;route();
+ try{
+  const ts=bsort(await list(db.collection('mockTests').where('folderId','==',fid)));
+  const seen={};ts.forEach(t=>{const n=(t.subject||'').trim();if(n&&!seen[n.toLowerCase()])seen[n.toLowerCase()]=n});
+  X.subs=Object.values(seen);
+ }catch(e){toast('Could not load topics: '+e.message)}
+ X.loadingSubs=false;route();
+}
+function amExpSaveFile(obj,fname){
+ const safe=String(fname||'ysh_mocks').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,64)||'ysh_mocks';
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+ const u=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=u;a.download=safe+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+function amExpShape(t,fName){
+ const qs=Array.isArray(t.questions)?t.questions:[];
+ return {id:t.id||'',folderId:t.folderId||'',folderName:fName||'',title:t.title||'',examStage:t.examStage||'',subject:t.subject||'',durationMinutes:+(t.durationMinutes||0),marksPerQuestion:+(t.marksPerQuestion||1),negativeMarks:+(t.negativeMarks||0),questionCount:qs.length,questions:qs};
+}
+async function amExpRun(){
+ const X=AMX();if(!X.bid||X.busy)return;
+ const bs=window._AMX_BS||[],fs=window._AMX_FS||[];
+ const bTitle=X.bid==='__free__'?'Free Mock Tests':((bs.find(b=>b.id===X.bid)||{}).title||X.bid);
+ const bfs=amExpFolders(fs,X.bid);
+ const targetFolders=X.mode==='batch'?bfs:bfs.filter(f=>f.id===X.fid);
+ if(!targetFolders.length)return toast('No folder found to export.');
+ X.busy=true;route();
+ try{
+  const fMap={};targetFolders.forEach(f=>fMap[f.id]=f.examName||f.id);
+  const lists=await Promise.all(targetFolders.map(f=>list(db.collection('mockTests').where('folderId','==',f.id)).then(bsort)));
+  let sets=[];
+  lists.forEach((ts,idx)=>{
+   const f=targetFolders[idx],fName=fMap[f.id]||'';
+   ts.forEach(t=>{
+    if(X.mode==='topic'&&X.sub&&String(t.subject||'').trim().toLowerCase()!==X.sub.trim().toLowerCase())return;
+    sets.push(amExpShape(t,fName));
+   });
+  });
+  if(!sets.length){toast('No mock sets matched your selection.');X.busy=false;route();return}
+  const totalQ=sets.reduce((n,s)=>n+s.questionCount,0);
+  const scope=X.mode==='batch'?'full_batch':(X.sub?'topic_section':'folder');
+  const payload={exportedAt:new Date().toISOString(),source:'Yash Study Hub',batchId:X.bid,batchTitle:bTitle,scope,folderName:X.mode==='topic'?(fMap[X.fid]||''):'ALL',topicSection:X.mode==='topic'?(X.sub||'ALL'):'ALL',totalSets:sets.length,totalQuestions:totalQ,sets};
+  const fn=X.mode==='batch'?('ysh_batch_'+bTitle):('ysh_'+bTitle+'_'+(fMap[X.fid]||'')+(X.sub?'_'+X.sub:''));
+  amExpSaveFile(payload,fn);
+  toast(`✅ Exported ${sets.length} set${sets.length===1?'':'s'} (${totalQ} Qs) as JSON!`);
+ }catch(e){alert('Export failed: '+e.message)}
+ X.busy=false;route();
+}
+async function amExpOne(id){
+ try{
+  const d=await db.doc('mockTests/'+id).get();
+  if(!d.exists)return toast('Test not found.');
+  const t=Object.assign({id:d.id},d.data()||{});
+  const fs=window._AMX_FS||[],fName=((fs.find(f=>f.id===t.folderId)||{}).examName)||'';
+  const shaped=amExpShape(t,fName);
+  const payload={exportedAt:new Date().toISOString(),source:'Yash Study Hub',scope:'single_set',totalSets:1,totalQuestions:shaped.questionCount,sets:[shaped]};
+  amExpSaveFile(payload,'ysh_mock_'+(t.title||id));
+  toast(`✅ Exported "${t.title||'Mock'}" (${shaped.questionCount} Qs) as JSON!`);
+ }catch(e){alert('Export failed: '+e.message)}
+}
 async function amCpDo(){amSync();const A=AMS();if(!A.cpd.length)return alert('Tick at least one place.');
  try{const fd=(await db.collection('mockTestFolders').doc(A.f).get()).data();if(!fd)throw new Error('The folder no longer exists.');
   const key=x=>String(x||'').trim().toLowerCase();let ts=bsort(await list(db.collection('mockTests').where('folderId','==',A.f)));if(A.cps)ts=ts.filter(t=>key(t.subject)==key(A.cps));
