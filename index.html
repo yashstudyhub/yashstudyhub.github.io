@@ -976,20 +976,50 @@ nav.bn::before,.topbar img,.w5-fsh,.w5-fring,.tiles .tile .rdot::after{animation
 /* 9. Study Mascot (3D Study Parrot — Zero Grid Overlap, 1s Fly Loop, Blink & Night Sleep) */
 .tiles{padding-bottom:64px}
 #y6-owl{position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:40;width:52px;height:52px;cursor:pointer;user-select:none;will-change:transform;transition:transform .22s cubic-bezier(.2,1.3,.3,1);filter:drop-shadow(0 5px 8px rgba(15,23,42,.24))}
+#y6-owl{animation:y6Breathe 3.2s ease-in-out infinite}#y6-owl svg{overflow:visible}
 #y6-owl:hover{transform:scale(1.07)}
 #y6-owl.happy{animation:y6OwlHop .5s ease 2}
-#y6-owl.fly{animation:y6ParrotFly 1s cubic-bezier(.35,.05,.25,1) forwards;z-index:60;pointer-events:none}
+#y6-owl .y6-wl{transform-origin:22px 46px;transition:transform .2s ease}#y6-owl .y6-wr{transform-origin:58px 46px;transition:transform .2s ease}
+#y6-owl .y6-head{transform-origin:40px 44px;transition:transform .22s ease;animation:y6NeckIdle 6.5s ease-in-out infinite}
+@keyframes y6Breathe{0%,100%{transform:translate3d(0,0,0) scaleY(1)}50%{transform:translate3d(0,-2.5px,0) scaleY(1.02)}}
+@keyframes y6NeckIdle{0%,100%{transform:rotate(0deg) translateY(0)}22%{transform:rotate(-5deg) translateY(-.5px)}48%{transform:rotate(0deg)}72%{transform:rotate(5deg) translateY(-.5px)}}
 @keyframes y6OwlHop{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-12px,0) rotate(-6deg)}}
-@keyframes y6ParrotFly{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}18%{transform:translate3d(2vw,-28vh,0) rotate(-14deg) scale(1.08)}40%{transform:translate3d(-34vw,-56vh,0) rotate(-20deg) scale(1.12)}62%{transform:translate3d(-72vw,-36vh,0) rotate(-8deg) scale(1.08)}82%{transform:translate3d(-42vw,-6vh,0) rotate(14deg) scale(1.04)}100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}}
-#y6-owl .y6-wl{transform-origin:22px 44px}#y6-owl .y6-wr{transform-origin:58px 44px}
-#y6-owl.fly .y6-wl{animation:y6FlapL .13s ease-in-out infinite alternate}#y6-owl.fly .y6-wr{animation:y6FlapR .13s ease-in-out infinite alternate}
-@keyframes y6FlapL{0%{transform:rotate(0deg)}100%{transform:rotate(38deg) translateY(-4px)}}
-@keyframes y6FlapR{0%{transform:rotate(0deg)}100%{transform:rotate(-38deg) translateY(-4px)}}
+#y6-owl.act-neck .y6-head{animation:y6NeckTilt 1.65s cubic-bezier(.35,.05,.25,1) 1}
+@keyframes y6NeckTilt{0%,100%{transform:rotate(0deg) translate(0,0)}18%,34%{transform:rotate(-20deg) translate(-2.5px,1px)}56%,72%{transform:rotate(20deg) translate(2.5px,1px)}86%{transform:rotate(-6deg) translateY(-1px)}}
+#y6-owl.act-nod .y6-head{animation:y6NeckNod 1.15s ease-in-out 1}#y6-owl.act-nod .y6-wl{animation:y6MiniFlapL .25s ease-in-out 2 alternate}#y6-owl.act-nod .y6-wr{animation:y6MiniFlapR .25s ease-in-out 2 alternate}
+@keyframes y6NeckNod{0%,100%{transform:translateY(0) rotate(0deg)}20%{transform:translateY(4px) rotate(7deg)}40%{transform:translateY(-2px) rotate(-4deg)}62%{transform:translateY(4px) rotate(-6deg)}82%{transform:translateY(-1.5px) rotate(3deg)}}
+#y6-owl.act-hop{animation:y6ActHop .9s cubic-bezier(.3,.05,.3,1) 1}#y6-owl.act-hop .y6-head{animation:y6HeadHop .9s ease-in-out 1}#y6-owl.act-hop .y6-wl{animation:y6MiniFlapL .22s ease-in-out 4 alternate}#y6-owl.act-hop .y6-wr{animation:y6MiniFlapR .22s ease-in-out 4 alternate}
+@keyframes y6ActHop{0%,100%{transform:translate3d(0,0,0) scale(1)}14%{transform:translate3d(0,2px,0) scaleY(.92) scaleX(1.06)}34%{transform:translate3d(-4px,-15px,0) rotate(-6deg) scale(1.04)}52%{transform:translate3d(0,0,0) scaleY(.94)}72%{transform:translate3d(4px,-11px,0) rotate(5deg) scale(1.03)}}
+@keyframes y6HeadHop{0%,100%{transform:rotate(0)}34%{transform:rotate(8deg) translateY(-1.5px)}72%{transform:rotate(-8deg) translateY(-1px)}}
+#y6-owl.act-look{animation:y6ActLook 1.45s ease-in-out 1}#y6-owl.act-look .y6-head{animation:y6HeadPeek 1.45s ease-in-out 1}
+@keyframes y6ActLook{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}26%{transform:translate3d(-3px,-1px,0) rotate(-7deg)}64%{transform:translate3d(3px,-1px,0) rotate(7deg)}}
+@keyframes y6HeadPeek{0%,100%{transform:rotate(0) translate(0,0)}26%{transform:rotate(-14deg) translate(-3px,-1.5px)}64%{transform:rotate(14deg) translate(3px,-1.5px)}}
+#y6-owl.act-stretch{animation:y6ActStretch 1.25s ease-in-out 1}#y6-owl.act-stretch .y6-head{animation:y6HeadStretch 1.25s ease-in-out 1}#y6-owl.act-stretch .y6-wl{animation:y6StretchL 1.25s ease-in-out 1}#y6-owl.act-stretch .y6-wr{animation:y6StretchR 1.25s ease-in-out 1}
+@keyframes y6ActStretch{0%,100%{transform:translate3d(0,0,0) scale(1)}45%{transform:translate3d(0,-4px,0) scale(1.08)}}
+@keyframes y6HeadStretch{0%,100%{transform:translateY(0)}45%{transform:translateY(-2.5px) rotate(-5deg)}}
+@keyframes y6StretchL{0%,100%{transform:rotate(0deg)}40%,62%{transform:rotate(56deg) translateY(-5px) scaleX(1.22)}}
+@keyframes y6StretchR{0%,100%{transform:rotate(0deg)}40%,62%{transform:rotate(-56deg) translateY(-5px) scaleX(1.22)}}
+#y6-owl.act-wiggle{animation:y6ActWiggle 1.05s ease-in-out 1}#y6-owl.act-wiggle .y6-head{animation:y6HeadWig 1.05s ease-in-out 1}#y6-owl.act-wiggle .y6-wl{animation:y6MiniFlapL .17s ease-in-out 6 alternate}#y6-owl.act-wiggle .y6-wr{animation:y6MiniFlapR .17s ease-in-out 6 alternate}
+@keyframes y6ActWiggle{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}20%{transform:translate3d(-3px,-3px,0) rotate(-10deg)}42%{transform:translate3d(3px,-4px,0) rotate(10deg)}64%{transform:translate3d(-3px,-3px,0) rotate(-8deg)}84%{transform:translate3d(2px,-2px,0) rotate(6deg)}}
+@keyframes y6HeadWig{0%,100%{transform:rotate(0)}20%{transform:rotate(12deg)}42%{transform:rotate(-12deg)}64%{transform:rotate(10deg)}84%{transform:rotate(-8deg)}}
+@keyframes y6MiniFlapL{0%{transform:rotate(0deg)}100%{transform:rotate(32deg) translateY(-2px)}}
+@keyframes y6MiniFlapR{0%{transform:rotate(0deg)}100%{transform:rotate(-32deg) translateY(-2px)}}
+#y6-owl.fly{animation:y6RealFly 4.5s cubic-bezier(.37,.05,.28,1) forwards;z-index:60;pointer-events:none;filter:drop-shadow(0 12px 15px rgba(15,23,42,.28))}
+#y6-owl.fly .y6-head{animation:none;transform:translateY(-1.5px) rotate(-6deg)}
+#y6-owl.fly .y6-wl{animation:y6RealFlapL .13s ease-in-out infinite alternate}#y6-owl.fly .y6-wr{animation:y6RealFlapR .13s ease-in-out infinite alternate}
+#y6-owl.fly.glide .y6-head{transform:translateY(-1px) rotate(4deg)}
+#y6-owl.fly.glide .y6-wl{animation:none;transform:rotate(54deg) translateY(-5px) scaleX(1.28)}#y6-owl.fly.glide .y6-wr{animation:none;transform:rotate(-54deg) translateY(-5px) scaleX(1.28)}
+@keyframes y6RealFlapL{0%{transform:rotate(-26deg) translateY(3px) scaleX(1.1)}100%{transform:rotate(64deg) translateY(-6px) scaleX(1.28)}}
+@keyframes y6RealFlapR{0%{transform:rotate(26deg) translateY(3px) scaleX(1.1)}100%{transform:rotate(-64deg) translateY(-6px) scaleX(1.28)}}
+@keyframes y6RealFly{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}5%{transform:translate3d(0,4px,0) rotate(4deg) scaleY(.86) scaleX(1.1)}14%{transform:translate3d(-14vw,-26vh,0) rotate(-20deg) scale(1.1)}28%{transform:translate3d(-52vw,-58vh,0) rotate(-14deg) scale(1.18)}42%{transform:translate3d(-76vw,-38vh,0) rotate(12deg) scale(1.14)}56%{transform:translate3d(-38vw,-66vh,0) rotate(16deg) scale(1.18)}70%{transform:translate3d(-6vw,-42vh,0) rotate(18deg) scale(1.12)}84%{transform:translate3d(-44vw,-16vh,0) rotate(-12deg) scale(1.08)}93%{transform:translate3d(-5vw,-7vh,0) rotate(-8deg) scale(1.03)}97%{transform:translate3d(0,3px,0) rotate(2deg) scaleY(.92) scaleX(1.06)}100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}}
+.y6-fspark{position:fixed;z-index:59;pointer-events:none;font-size:13px;animation:y6SparkFade .85s ease-out forwards}
+@keyframes y6SparkFade{0%{opacity:1;transform:translate3d(0,0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate3d(var(--dx,0px),var(--dy,18px),0) scale(.4) rotate(55deg)}}
 #y6-owl .y6-lid{transform-origin:center;animation:y6Blink 4.6s infinite}
+#y6-owl.sleep:not(.fly),#y6-owl.sleep:not(.fly) .y6-head{animation:none!important}
 #y6-owl.sleep .y6-lid{animation:none;transform:scaleY(1)!important}
 #y6-owl.sleep::after{content:'💤';position:absolute;top:-6px;right:-2px;font-size:12px;pointer-events:none}
 #y6-owl.fly.sleep::after{display:none}
-html.ysh-scr #y6-owl .y6-lid{animation-play-state:paused!important}
+html.ysh-scr #y6-owl,html.ysh-scr #y6-owl *{animation-play-state:paused!important}
 @keyframes y6Blink{0%,92%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
 .y6-owl-tip{position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom));z-index:41;background:var(--navy);color:#fff;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:12px;max-width:220px;box-shadow:0 8px 18px rgba(0,0,0,.22);border:1px solid rgba(250,204,21,.55);animation:y6Pop .22s ease}
 
@@ -7095,8 +7125,22 @@ rfInit();
        beak:`<polygon points="40,38 35.5,45 44.5,45" fill="#fb923c"/>`}
     ];
     const x=B[d]||B[1];
-    const svg=`<svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true"><defs>${x.g}</defs>${x.extra}${x.wings}<ellipse cx="40" cy="46" rx="20" ry="23" fill="url(#bB)"/><ellipse cx="40" cy="52" rx="13" ry="13" fill="url(#bY)"/><ellipse cx="33" cy="31" rx="6" ry="2.8" fill="#fff" opacity=".32" transform="rotate(-22 33 31)"/><circle cx="28" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="52" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="33" cy="34" r="5" fill="#fff"/><circle cx="47" cy="34" r="5" fill="#fff"/><circle cx="33.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="47.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="34.8" cy="33" r="1.1" fill="#fff"/><circle cx="48.8" cy="33" r="1.1" fill="#fff"/><ellipse class="y6-lid" cx="33" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/><ellipse class="y6-lid" cx="47" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/>${x.beak}<path d="M34 68 L32 73 M34 68 L36 73 M46 68 L44 73 M46 68 L48 73" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+    const isBodyExtra=(d===2||d===6);
+    const svg=`<svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true"><defs>${x.g}</defs>${isBodyExtra?x.extra:''}${x.wings}<ellipse cx="40" cy="50" rx="19.5" ry="19" fill="url(#bB)"/><ellipse cx="40" cy="53" rx="13" ry="12.5" fill="url(#bY)"/><path d="M34 68 L32 73 M34 68 L36 73 M46 68 L44 73 M46 68 L48 73" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/><g class="y6-head">${isBodyExtra?'':x.extra}<ellipse cx="40" cy="36" rx="17.5" ry="14.5" fill="url(#bB)"/><ellipse cx="33" cy="30" rx="6" ry="2.8" fill="#fff" opacity=".32" transform="rotate(-22 33 30)"/><circle cx="28" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="52" cy="40" r="3" fill="#fda4af" opacity=".68"/><circle cx="33" cy="34" r="5" fill="#fff"/><circle cx="47" cy="34" r="5" fill="#fff"/><circle cx="33.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="47.8" cy="34.4" r="2.6" fill="#0f172a"/><circle cx="34.8" cy="33" r="1.1" fill="#fff"/><circle cx="48.8" cy="33" r="1.1" fill="#fff"/><ellipse class="y6-lid" cx="33" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/><ellipse class="y6-lid" cx="47" cy="34" rx="5.2" ry="5.2" fill="${x.lid}"/>${x.beak}</g></svg>`;
     return {em:x.em,title:x.title,svg};
+  }
+  const Y6_ACTS=['act-neck','act-nod','act-hop','act-look','act-stretch','act-wiggle'];
+  let y6SparkIv=0,y6Glide1=0,y6Glide2=0,y6IdleIv=0,y6ActTo=0;
+  function y6SpawnSpark(d){
+    if(!d||document.documentElement.classList.contains('ysh-scr'))return;
+    const r=d.getBoundingClientRect();if(!r.width)return;
+    const sp=document.createElement('span');sp.className='y6-fspark';
+    sp.textContent=Math.random()>.42?'✨':'🪶';
+    sp.style.left=(r.left+r.width*.45+(Math.random()-.5)*14)+'px';
+    sp.style.top=(r.top+r.height*.55+(Math.random()-.5)*10)+'px';
+    sp.style.setProperty('--dx',((Math.random()-.5)*30).toFixed(0)+'px');
+    sp.style.setProperty('--dy',(12+Math.random()*20).toFixed(0)+'px');
+    document.body.appendChild(sp);setTimeout(()=>{if(sp.parentNode)sp.remove()},880);
   }
   function y6OwlInit(){
     if(document.getElementById('y6-owl'))return;
@@ -7111,18 +7155,32 @@ rfInit();
     };
     document.body.appendChild(d);
     y6OwlSync();
+    if(!y6IdleIv){
+      y6IdleIv=setInterval(()=>{
+        const b=document.getElementById('y6-owl');
+        if(!b||b.style.display==='none'||b.classList.contains('fly')||b.classList.contains('sleep')||document.documentElement.classList.contains('ysh-scr'))return;
+        if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+        const c=Y6_ACTS[Math.floor(Math.random()*Y6_ACTS.length)];
+        b.classList.remove(...Y6_ACTS);void b.offsetWidth;b.classList.add(c);
+        clearTimeout(y6ActTo);y6ActTo=setTimeout(()=>{if(b)b.classList.remove(c)},1700);
+      },5200);
+    }
   }
   function y6OwlSay(msg){
     let t=document.querySelector('.y6-owl-tip');if(t)t.remove();
     t=document.createElement('div');t.className='y6-owl-tip';t.textContent=msg;
     document.body.appendChild(t);
-    clearTimeout(owlTipTo);owlTipTo=setTimeout(()=>{if(t.parentNode)t.remove()},2800);
+    clearTimeout(owlTipTo);owlTipTo=setTimeout(()=>{if(t.parentNode)t.remove()},3500);
   }
   window.y6OwlReact=function(mood){
     const d=document.getElementById('y6-owl');if(!d)return;
     if(mood==='fly'){
-      d.classList.remove('happy','fly');void d.offsetWidth;d.classList.add('fly');
-      clearTimeout(parrotFlyTo);parrotFlyTo=setTimeout(()=>d.classList.remove('fly'),1020);
+      d.classList.remove('happy','fly','glide',...Y6_ACTS);void d.offsetWidth;d.classList.add('fly');
+      clearInterval(y6SparkIv);clearTimeout(y6Glide1);clearTimeout(y6Glide2);clearTimeout(parrotFlyTo);
+      y6SparkIv=setInterval(()=>y6SpawnSpark(d),280);
+      y6Glide1=setTimeout(()=>{if(d)d.classList.add('glide')},1350);
+      y6Glide2=setTimeout(()=>{if(d)d.classList.remove('glide')},2150);
+      parrotFlyTo=setTimeout(()=>{clearInterval(y6SparkIv);if(d)d.classList.remove('fly','glide')},4550);
       return;
     }
     if(mood==='happy'){d.classList.remove('happy');void d.offsetWidth;d.classList.add('happy');setTimeout(()=>d.classList.remove('happy'),1100)}
