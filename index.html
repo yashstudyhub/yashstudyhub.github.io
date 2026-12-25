@@ -89,16 +89,16 @@ iframe{width:100%;border:0;border-radius:12px;background:#000}.v{aspect-ratio:16
 .mtfs-grp{display:inline-flex;gap:3px;align-items:center}
 .mtfs-btn{padding:5px 8px!important;font-size:12px!important;font-weight:800!important;min-width:30px;line-height:1.15}
 .ysh-as-pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#e8f8ee;color:#157a3c;border:1px solid #b7e4c7;white-space:nowrap;transition:transform .15s}
-html.dark .ysh-as-pill{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.35)}
+:root[data-theme="dark"] .ysh-as-pill{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.35)}
 .ysh-rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .ysh-rp-st{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
 .ysh-rp-st b{display:block;font-size:15px;color:var(--ac)}
 .ysh-rp-st small{font-size:11px;color:var(--mu)}
 .ysh-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 10px;padding:8px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
 .ysh-lb-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#157a3c}
-html.dark .ysh-lb-tag{color:#86efac}
+:root[data-theme="dark"] .ysh-lb-tag{color:#86efac}
 .ysh-lb-tag.live{color:var(--ac)}
-html.dark .ysh-lb-tag.live{color:#93c5fd}
+:root[data-theme="dark"] .ysh-lb-tag.live{color:#93c5fd}
 .mtime{font-weight:700;font-size:17px;color:var(--ac);margin-right:auto}
 .opt{display:flex;gap:10px;align-items:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;background:#fff;cursor:pointer}
 .opt.sel{background:#fff3b0;border-color:var(--ac)}
@@ -413,11 +413,18 @@ html.land body.intest{overflow:hidden}
 .mttl,.mqn{display:none}
 html.land #mtest.live{position:fixed;top:var(--oy);left:50%;width:var(--lw);height:var(--fh);transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 html.land #mtest.live>.mmeta{display:none}
-html.land #mtest.live .mtop{position:static;flex:none;flex-wrap:nowrap;gap:6px;height:34px;min-height:34px;padding:0 8px 0 12px;margin:0;border-radius:0}
-html.land #mtest.live .mttl{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:600}
-html.land #mtest.live .mtime{margin:0;font-size:16px;white-space:nowrap}
-html.land #mtest.live .mtop button{height:28px;min-height:28px;padding:0 10px;border-radius:8px;font-size:13px;display:inline-flex;align-items:center}
-html.land #mtest.live .mtop button.s{padding:0 6px}
+html.land #mtest.live .mtop{position:static;flex:none;flex-wrap:nowrap;gap:4px;height:34px;min-height:34px;padding:0 6px 0 8px;margin:0;border-radius:0;overflow:hidden}
+html.land #mtest.live .mttl{display:block;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:600}
+html.land #mtest.live .mtime{margin:0;flex:none;font-size:12.5px;white-space:nowrap}
+html.land #mtest.live .mqn{font-size:11px!important;margin:0 2px!important}
+html.land #mtest.live .ysh-as-pill{display:none}
+html.land #mtest.live .mtfs-grp{flex:none;gap:2px}
+html.land #mtest.live .mtfs-btn{min-width:24px!important;padding:0 5px!important;font-size:11px!important}
+html.land #mtest.live .mtop button{flex:none;height:26px;min-height:26px;padding:0 7px;border-radius:7px;font-size:11.5px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+html.land #mtest.live .mtop button.s{padding:0 5px}
+html.land #mtest.live .mtop .material-icons{font-size:16px!important}
+.modal .mbox{max-height:92vh;overflow-y:auto}
+#ssm .mbox img{max-height:62vh;width:auto;max-width:100%;object-fit:contain;margin:8px auto;display:block}
 html.land #mtest.live .mq{flex:1;min-height:0;display:flex;margin:0;padding:0;border:0;border-radius:0;background:transparent}
 html.land #mtest.live .qcol{flex:1;min-width:0;overflow-y:auto;padding:6px 12px 6px 14px;-webkit-overflow-scrolling:touch}
 html.land #mtest.live .ocol{flex:none;width:clamp(200px,32%,300px);overflow-y:auto;padding:6px 12px 6px 10px;border-left:1px solid rgba(11,18,64,.2);-webkit-overflow-scrolling:touch}
@@ -911,6 +918,19 @@ nav.bn::before,.topbar img,.w5-fsh,.w5-fring,.tiles .tile .rdot::after{animation
 :root[data-theme="dark"] .card.cr.ysh-mdone,:root[data-theme="dark"] .card.ysh-lcard.ysh-mdone{background:linear-gradient(135deg,#092718 0%,#14532d 100%)!important;border-color:rgba(74,222,128,.48)!important;border-left:4px solid #4ade80!important;box-shadow:0 2px 0 rgba(22,101,52,.5),0 4px 10px rgba(0,0,0,.3)!important}
 .ysh-done-pill{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:800;color:#15803d;background:rgba(255,255,255,.92);border:1px solid #86efac;padding:2px 8px;border-radius:999px;line-height:1.35}
 :root[data-theme="dark"] .ysh-done-pill{color:#86efac;background:rgba(15,23,42,.62);border-color:rgba(74,222,128,.45)}
+.ysh-done-acts{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.ysh-da-btn{display:inline-flex;align-items:center;gap:4px;padding:5.5px 11px;border-radius:10px;font-size:11.8px;font-weight:700;border:1.5px solid;cursor:pointer;line-height:1.25;transition:transform .12s}
+.ysh-da-btn:active{transform:scale(.96)}
+.ysh-da-btn.re{background:#fff;color:#1e3a8a;border-color:#93c5fd}
+.ysh-da-btn.sol{background:#081136;color:#ffd400;border-color:#081136}
+:root[data-theme="dark"] .ysh-da-btn.re{background:rgba(15,23,42,.82);color:#93c5fd;border-color:rgba(147,197,253,.45)}
+:root[data-theme="dark"] .ysh-da-btn.sol{background:#ffd400;color:#081136;border-color:#ffd400}
+.ysh-sol-hd{background:linear-gradient(135deg,#081136,#1a3bcc);color:#fff;border-radius:14px;padding:13px 14px;margin:8px 0 12px;box-shadow:0 6px 18px rgba(8,17,54,.18)}
+.ysh-sol-hd b{font-size:14.5px;display:block}
+.ysh-sol-sc{font-size:12px;color:#ffd400;font-weight:700;margin-top:4px}
+.ysh-sol-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ysh-sol-btns .s{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);padding:6px 11px;font-size:12px;font-weight:700;text-decoration:none;border-radius:9px}
+.ysh-sol-btns .p{background:#ffd400;color:#081136;border:1px solid #ffd400;padding:6px 11px;font-size:12px;font-weight:800;border-radius:9px}
 
 .y6-cf-wrap{position:relative;perspective:900px;margin:10px 0 14px}
 .y6-cf-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 18px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -1754,10 +1774,13 @@ function _mtMap(){if(!window._mtTitleMap){try{window._mtTitleMap=JSON.parse(sess
 function mtBuildNums(arr){try{const map=_mtMap(),grp={};(arr||[]).forEach(x=>{if(!x||!x.id)return;const raw=String(x.title||'').trim(),m=raw.match(MT_WEEK_RE);if(!m)return;const pre=String(m[1]||'').replace(/[\s·\-–—|:]+$/,'').trim(),k=(x.folderId||'')+'::'+String(x.examStage||'').trim().toLowerCase()+'::'+String(x.subject||'').trim().toLowerCase()+'::'+pre.toLowerCase();(grp[k]=grp[k]||[]).push({x,pre,wk:m[2]?+m[2]:0});});let ch=0;Object.values(grp).forEach(g=>{g.sort((a,b)=>(itemDateMs(a.x)-itemDateMs(b.x))||(a.wk-b.wk)||ordContent(b.x,a.x));g.forEach((it,i)=>{map[it.x.id]=(it.pre?it.pre+' · ':'')+'Mock Test '+(i+1);ch=1;});});if(ch){try{sessionStorage.setItem('ysh_mtt',JSON.stringify(map))}catch(e){}}}catch(e){}}
 function mtCleanTitle(x,list){if(!x)return '';if(Array.isArray(list)&&list.length)mtBuildNums(list);const raw=String(x.title||'').trim(),map=_mtMap();if(x.id&&map[x.id])return map[x.id];const m=raw.match(MT_WEEK_RE);if(!m)return raw;const pre=String(m[1]||'').replace(/[\s·\-–—|:]+$/,'').trim();return (pre?pre+' · ':'')+'Mock Test 1';}
 function mtDoneKey(){const em=String((typeof auth!=='undefined'&&auth.currentUser&&auth.currentUser.email)||'').toLowerCase().trim();return em?'mtDone_'+em:'mtDone';}
-function mtMarkDone(id,netM,maxM){try{if(!id)return;const k=mtDoneKey(),d=J.get(k,{});d[id]={s:fmM(netM)+'/'+fmM(maxM),at:Date.now()};J.set(k,d);}catch(e){}}
+function mtMarkDone(id,netM,maxM,ans){try{if(!id)return;const k=mtDoneKey(),d=J.get(k,{});const rec={s:fmM(netM)+'/'+fmM(maxM),at:Date.now()};if(Array.isArray(ans))rec.ans=ans.map(v=>v===null||v===undefined?null:+v);d[id]=rec;J.set(k,d);}catch(e){}}
 function mtGetDone(id){try{if(!id)return null;const d=J.get(mtDoneKey(),{});if(d&&d[id])return typeof d[id]==='object'?d[id]:{s:String(d[id])};const fd=J.get('fmDone',{});if(fd&&fd[id])return {s:String(fd[id])};}catch(e){}return null;}
+function mtDoneActs(kind,id){return `<div class="ysh-done-acts" onclick="event.stopPropagation()"><button type="button" class="ysh-da-btn re" onclick="mtReattempt('${kind}','${esc(id)}')">🔄 Re-attempt</button><button type="button" class="ysh-da-btn sol" onclick="mtOpenSolution('${kind}','${esc(id)}')">📖 Solution</button></div>`}
+function mtReattempt(kind,id){window._yshOpenSol=null;const h='#/'+kind+'/'+id;try{const r=J.get('mockResume',null);if(r&&r.hash===h)yMockClear();}catch(e){}if(location.hash===h)route();else location.hash=h}
+function mtOpenSolution(kind,id){window._yshOpenSol={id:String(id||''),kind:kind||'test'};const h='#/'+kind+'/'+id;if(location.hash===h)route();else location.hash=h}
 const mrow=x=>{const q=(x.questions||[]).length,mpq=x.marksPerQuestion==null?1:+x.marksPerQuestion,ng=+x.negativeMarks||0,dn=mtGetDone(x.id);
- return `<div class="card cr${dn?' ysh-mdone':''}" style="cursor:pointer" onclick="location.hash='#/test/${esc(x.id)}'"><span style="font-size:22px">${dn?'✅':'📝'}</span><span style="flex:1"><b>${esc(mtCleanTitle(x))}</b><br><small class="mu">${q} questions • ${x.durationMinutes>0?x.durationMinutes+' min':'No timer'} • ${fmM(q*mpq)} marks${ng>0?' • −'+fmM(ng)+' negative':''}</small>${dn?`<br><span class="ysh-done-pill">✅ Completed${dn.s?' · '+esc(dn.s):''}</span>`:''}</span><a href="#/board/${esc(x.id)}" onclick="event.stopPropagation()" title="Leaderboard" style="font-size:20px;padding:4px 6px">🏆</a><span class="material-icons mu">chevron_right</span></div>`};
+ return `<div class="card cr${dn?' ysh-mdone':''}" style="cursor:pointer" onclick="location.hash='#/test/${esc(x.id)}'"><span style="font-size:22px">${dn?'✅':'📝'}</span><span style="flex:1;min-width:0"><b>${esc(mtCleanTitle(x))}</b><br><small class="mu">${q} questions • ${x.durationMinutes>0?x.durationMinutes+' min':'No timer'} • ${fmM(q*mpq)} marks${ng>0?' • −'+fmM(ng)+' negative':''}</small>${dn?`<br><span class="ysh-done-pill">✅ Completed${dn.s?' · '+esc(dn.s):''}</span>${mtDoneActs('test',x.id)}`:''}</span><a href="#/board/${esc(x.id)}" onclick="event.stopPropagation()" title="Leaderboard" style="font-size:20px;padding:4px 6px">🏆</a><span class="material-icons mu">chevron_right</span></div>`};
 
 function loginView(mode='login'){
  const oldPwa=document.getElementById('yshPwaPop');if(oldPwa)oldPwa.remove();
@@ -4314,7 +4337,7 @@ async fmx(eid){fmSeen();const ix=await fmIndex();fmSeen(ix);const e=(ix?.exams||
  return wrap(back+`<h2 class="pageTitle">${esc(e.name)}</h2><div>`+su.map(s=>lrow('fms/'+eid+'/'+s.id,s.emoji||'📚',s.name,(n=>n+(n==1?' test':' tests'))(ix.sets.filter(x=>x.examId==eid&&x.subjectId==s.id).length))).join('')+'</div>')},
 async fms(eid,sid){fmSeen();const ix=await fmIndex();fmSeen(ix);const e=(ix?.exams||[]).find(x=>x.id==eid),s=(ix?.subjects||[]).find(x=>x.id==sid);if(!e||!s)return wrap(back+empty);
  const sets=ix.sets.filter(x=>x.examId==eid&&x.subjectId==sid).sort(fmOrd),st=ix.settings;
- return wrap(back+`<h2 class="pageTitle">${esc(s.name)}</h2><div id="finfo"></div>`+(sets.length?sets.map(m=>{const dn=mtGetDone(m.id);return `<div class="card ysh-lcard${dn?' ysh-mdone':''}"><div class="row" style="justify-content:space-between;gap:6px"><a href="#/fmq/${esc(m.id)}" style="flex:1;color:var(--tx)"><span style="font-size:22px">${dn?'✅':'📝'}</span> <b>${esc(fmLabel(m,sets))}</b><br><small class="mu">${esc(fmSub(m,st))}</small>${dn?`<br><span class="ysh-done-pill">✅ Completed${dn.s?' · '+esc(dn.s):''}</span>`:''}</a><a class="s" href="#/board/${esc(m.id)}" title="Leaderboard / लीडरबोर्ड" style="text-decoration:none;padding:8px">🏆</a></div></div>`}).join(''):`<p class="mu">${sid=='english'?'No English test yet. A new test of 25 English MCQs arrives automatically twice a month (1st and 3rd week, Monday).':'No test for this subject yet. A new test of 25 MCQs arrives automatically twice a month (1st and 3rd week, Monday).'}</p>`))},
+ return wrap(back+`<h2 class="pageTitle">${esc(s.name)}</h2><div id="finfo"></div>`+(sets.length?sets.map(m=>{const dn=mtGetDone(m.id);return `<div class="card ysh-lcard${dn?' ysh-mdone':''}"><div class="row" style="justify-content:space-between;gap:6px"><a href="#/fmq/${esc(m.id)}" style="flex:1;color:var(--tx)"><span style="font-size:22px">${dn?'✅':'📝'}</span> <b>${esc(fmLabel(m,sets))}</b><br><small class="mu">${esc(fmSub(m,st))}</small>${dn?`<br><span class="ysh-done-pill">✅ Completed${dn.s?' · '+esc(dn.s):''}</span>`:''}</a><a class="s" href="#/board/${esc(m.id)}" title="Leaderboard / लीडरबोर्ड" style="text-decoration:none;padding:8px">🏆</a></div>${dn?mtDoneActs('fmq',m.id):''}</div>`}).join(''):`<p class="mu">${sid=='english'?'No English test yet. A new test of 25 English MCQs arrives automatically twice a month (1st and 3rd week, Monday).':'No test for this subject yet. A new test of 25 MCQs arrives automatically twice a month (1st and 3rd week, Monday).'}</p>`))},
 async fmq(sid){const ix=await fmIndex();const m=(ix?.sets||[]).find(x=>x.id==sid);if(!m)return wrap(back+empty);
  let set;try{set=await fmSet(sid)}catch(e){return wrap(back+'<p class="err">This test could not be opened. Check your internet and try again.</p>')}
  fmRemember(m);const sb=ix.subjects.find(x=>x.id==m.subjectId),st=ix.settings,nm=(sb?sb.name:'')+' · '+fmLabel(m);
@@ -4540,7 +4563,7 @@ async function saveAttempt(t,id,correct,totalQ,marks,answers){
  const tt=Math.max(0,Math.round(totalQ)),sc=Math.min(tt,Math.max(0,Math.round(correct)));
  const mpq=t&&t.marksPerQuestion!=null?+t.marksPerQuestion:1,maxM=+(tt*mpq).toFixed(2),netM=+(+marks||0).toFixed(2);
  const attCnt=Array.isArray(answers)?answers.filter(v=>v!==null&&v!==undefined&&v>=0).length:sc,wrCnt=Math.max(0,attCnt-sc);
- mtMarkDone(id,netM,maxM);
+ mtMarkDone(id,netM,maxM,answers);
  const base={studentEmail:auth.currentUser.email,mockTestId:id,mockTestTitle:t.title,score:sc,total:tt,answers,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},cut=x=>String(x||'').trim().slice(0,100),nm=cut(J.get('stuName','')||(auth.currentUser&&auth.currentUser.displayName)||''),sj=cut(t.subject),fd=cut(t.folderId),full=Object.assign({},base,nm?{studentName:nm}:{},sj?{subject:sj}:{},fd?{folderId:fd}:{});
  db.collection('mockTestAttempts').add(full).catch(()=>{if(full!==base&&Object.keys(full).length>Object.keys(base).length)db.collection('mockTestAttempts').add(base).catch(()=>{})});
  const secs=Math.max(0,Math.round((Date.now()-(window.T&&T.start||Date.now()))/1000));
@@ -4605,7 +4628,20 @@ async function delAccGo(){
   delClose();toast('Your account and data have been deleted. / आपका अकाउंट और डेटा डिलीट हो गया है।',4000);
  }finally{const b=document.getElementById('dgo');if(b)b.disabled=false}}
 
-function initTest(){const s=T;window.QS=window.QS||{};QS.mt=s.Q;(window.BMSRC=window.BMSRC||{}).mt=s.t.title||'';s.ans=Array(s.Q.length).fill(null);s.left=s.t.durationMinutes?s.t.durationMinutes*60:0;mtestFont(0);yResumeInit(s);
+function initTest(){const s=T;window.QS=window.QS||{};QS.mt=s.Q;(window.BMSRC=window.BMSRC||{}).mt=s.t.title||'';mtestFont(0);
+ if(window._yshOpenSol&&window._yshOpenSol.id===String(s.id||'')){
+  const solKind=window._yshOpenSol.kind||(location.hash.startsWith('#/fmq/')?'fmq':'test');window._yshOpenSol=null;
+  const dn=mtGetDone(s.id),hasAns=!!(dn&&Array.isArray(dn.ans)&&dn.ans.length===s.Q.length);
+  s.ans=hasAns?dn.ans.slice():Array(s.Q.length).fill(null);s.done=true;
+  const box=document.getElementById('mtest');
+  if(box){
+   box.classList.remove('live');document.body.classList.remove('intest');
+   box.innerHTML=`<div class="ysh-sol-hd"><b>📖 ${esc(s.t.title||'Solutions')} — Solution & Review</b><div class="ysh-sol-sc">${dn&&dn.s?'✅ Last Score: '+esc(dn.s)+' · ':''}${hasAns?'Your saved answers highlighted':'Correct answers & explanations'}</div><div class="ysh-sol-btns"><button type="button" class="p" onclick="mtReattempt('${solKind}','${esc(s.id)}')">🔄 Re-attempt Test</button>${s.id?`<a class="s" href="#/board/${esc(s.id)}">🏆 Leaderboard</a>`:''}<button type="button" class="s" id="mrevl" onclick="revLang()">${s.hi?'English':'हिंदी'}</button></div></div><div id="mrev"></div>`;
+   drawReview();
+  }
+  return;
+ }
+ s.ans=Array(s.Q.length).fill(null);s.left=s.t.durationMinutes?s.t.durationMinutes*60:0;yResumeInit(s);
  drawTest();updTimer();
  timers.push(setInterval(()=>{if(!window.T||T.done||T._paused)return;if(Date.now()%10000<1000)yMockSave();if(T.t.durationMinutes){T.left=Math.max(0,T.t.durationMinutes*60-Math.floor((Date.now()-T.start)/1000));updTimer();if(T.left<=0)submitTest()}else updTimer()},1000))}
 const fmtT=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
@@ -5753,7 +5789,7 @@ function submitTest(){if(!T||T.done)return;yQT();window.YQT={qt:(T.qt||[]).slice
  let attP=Promise.resolve({first:true,counted:marks});
  if(s.rev){revRecord(Q.slice(),s.ans,true,true);revMockDone(Q);window.MR={title:t.title,id:'',marks,total,c,w}}else{addMistakes(Q.filter((q,i)=>s.ans[i]!==null&&s.ans[i]!=q.correctIndex),sub,t.title);
  addGoal(c+w);if(c+w>0)xpAdd((total>0?marks/total*100:0)>=80?30:20);lifeTest(c,w,marks,total);attP=saveAttempt(t,s.id,c,Q.length,marks,s.ans);window.MR={title:t.title,id:s.id,marks,total,c,w}}
- document.getElementById('mtest').innerHTML=`${auto?'<p class="mu" style="text-align:center">⏰ Time is up — your test was submitted automatically.<br>समय समाप्त — टेस्ट अपने आप सबमिट हो गया।</p>':''}<div class="bigm"><small>${esc(t.title||'Result')}</small><b>${fmM(marks)} / ${fmM(total)}</b><small>Marks</small>${ng>0?`<small style="margin-top:4px">+${fmM(plus)}  −${fmM(minus)} (negative)</small>`:''}</div><div class="sg"><div class="st"><small>Accuracy</small><b>${c+w?(c/(c+w)*100).toFixed(1):'0.0'}%</b></div><div class="st"><small>Correct</small><b style="color:var(--okc)">${c}</b></div><div class="st"><small>Wrong</small><b style="color:var(--bad)">${w}</b></div><div class="st"><small>Unattempted</small><b>${skipped}</b></div><div class="st"><small>Time</small><b>${fmtT(secs)}</b></div><div class="st"><small>Rank</small><b id="rk">—</b></div></div><p id="rknote" class="mu" style="text-align:center;font-size:11.5px;display:none"></p>${s.rev?'<p class="mu">Revision Mock: right answers move up your revision steps, wrong ones come back tomorrow.<br>रिवीज़न मॉक: सही जवाब अगले स्टेप पर जाते हैं, गलत कल फिर आएँगे।</p>':''}${s.id?`<a class="card" href="#/board/${s.id}">🏆 Leaderboard</a>`:''}${yScoreExtras(marks,total,_prevAvg)}<div id="yqt"></div><div class="row"><button class="p" onclick="ssMock()">Share Score Card / स्कोर कार्ड शेयर करें</button>${w>0?`<button class="s" onclick="yRetryWrong()">🔁 Re-attempt Wrong (${w}) / गलत सवाल फिर करें</button>`:''}</div><div class="row"><a class="btnlink" href="#/${s.rev?'revision':'home'}">${s.rev?'Back to Smart Revision / वापस रिवीज़न':'Back to Home'}</a></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:16px"><h2 class="pageTitle" style="margin:0">Review / समीक्षा</h2><button class="s" id="mrevl" onclick="revLang()">${hi?'English':'हिंदी'}</button></div><div id="mrev"></div>`;
+ document.getElementById('mtest').innerHTML=`${auto?'<p class="mu" style="text-align:center">⏰ Time is up — your test was submitted automatically.<br>समय समाप्त — टेस्ट अपने आप सबमिट हो गया।</p>':''}<div class="bigm"><small>${esc(t.title||'Result')}</small><b>${fmM(marks)} / ${fmM(total)}</b><small>Marks</small>${ng>0?`<small style="margin-top:4px">+${fmM(plus)}  −${fmM(minus)} (negative)</small>`:''}</div><div class="sg"><div class="st"><small>Accuracy</small><b>${c+w?(c/(c+w)*100).toFixed(1):'0.0'}%</b></div><div class="st"><small>Correct</small><b style="color:var(--okc)">${c}</b></div><div class="st"><small>Wrong</small><b style="color:var(--bad)">${w}</b></div><div class="st"><small>Unattempted</small><b>${skipped}</b></div><div class="st"><small>Time</small><b>${fmtT(secs)}</b></div><div class="st"><small>Rank</small><b id="rk">—</b></div></div><p id="rknote" class="mu" style="text-align:center;font-size:11.5px;display:none"></p>${s.rev?'<p class="mu">Revision Mock: right answers move up your revision steps, wrong ones come back tomorrow.<br>रिवीज़न मॉक: सही जवाब अगले स्टेप पर जाते हैं, गलत कल फिर आएँगे।</p>':''}${s.id?`<a class="card" href="#/board/${s.id}">🏆 Leaderboard</a>`:''}${yScoreExtras(marks,total,_prevAvg)}<div id="yqt"></div><div class="row"><button class="p" onclick="ssMock()">Share Score Card / स्कोर कार्ड शेयर करें</button>${s.id&&!s.rev?`<button class="s" onclick="mtReattempt(location.hash.startsWith('#/fmq/')?'fmq':'test','${esc(s.id)}')">🔄 Re-attempt</button>`:''}${w>0?`<button class="s" onclick="yRetryWrong()">🔁 Re-attempt Wrong (${w}) / गलत सवाल फिर करें</button>`:''}</div><div class="row"><a class="btnlink" href="#/${s.rev?'revision':'home'}">${s.rev?'Back to Smart Revision / वापस रिवीज़न':'Back to Home'}</a></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:16px"><h2 class="pageTitle" style="margin:0">Review / समीक्षा</h2><button class="s" id="mrevl" onclick="revLang()">${hi?'English':'हिंदी'}</button></div><div id="mrev"></div>`;
  drawReview();if(typeof y6ResultAnim==='function')y6ResultAnim(marks,total,c,w,skipped);yCutoffDraw();if(total>0&&(marks/total*100)>=80)yCelebrate('🎉 Great score! / शानदार स्कोर! '+Math.round(marks/total*100)+'%');
  if(s.id)attP.then(info=>ssRank(s.id).then(r=>({info,r}))).then(({info,r})=>{const e=document.getElementById('rk'),nt=document.getElementById('rknote');if(e&&r)e.textContent=r.replace(/^.*#/,'#').replace(' of ',' / ');if(nt&&info&&!info.first){nt.style.display='block';nt.textContent=`Retake: your rank is based on your first attempt (${fmM(info.counted)} marks). / रीटेक: आपकी रैंक पहले प्रयास (${fmM(info.counted)} अंक) पर आधारित है।`}});
  scrollTo(0,0)}
@@ -7189,7 +7225,7 @@ rfInit();
     const d=document.getElementById('y6-owl');if(!d)return;
     const hr=new Date().getHours();d.classList.toggle('sleep',hr>=22||hr<5);
     const show=y6FxOn()&&['home','flashcards','vocab','saved','revq','quiz','trophyroom','spinwheel'].includes(page||'home');
-    d.style.display=show?'block':'none';
+    d.style.display=show?'block':'none';if(!show){clearInterval(y6SparkIv);d.classList.remove('fly','glide');}
     const tp=document.getElementById('tsPill');
     const lift=tp&&tp.style.display&&tp.style.display!=='none';
     d.style.bottom=lift?'calc(132px + env(safe-area-inset-bottom))':'calc(82px + env(safe-area-inset-bottom))';
