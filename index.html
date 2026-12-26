@@ -2003,19 +2003,35 @@ const YTP_HI=[
  {id:202,title:'2. प्रतियोगी परीक्षा की तैयारी',level:'Hindi',words:26,text:"नियमित अभ्यास और सही समय प्रबंधन से किसी भी प्रतियोगी परीक्षा में सफलता प्राप्त की जा सकती है इसलिए प्रतिदिन मॉक टेस्ट और रिवीज़न करना आवश्यक है।"}
 ];
 let YT=null;
-function yTypInit(scope){
+function yTypInit(scope,meta){
  const sc=scope||(YT&&YT.scope)||'free';
  if(!YT||YT.scope!==sc){
   if(YT&&YT.iv)clearInterval(YT.iv);
-  YT={scope:sc,lang:'en',mins:sc==='ahc'?20:5,idx:0,lvl:'All',mode:sc==='ahc'?'exam':'practice',fs:16,full:false,hw:false,bs:0,run:false,done:false,left:(sc==='ahc'?20:5)*60,t0:0,t1:0,iv:null,typed:''};
+  YT={scope:sc,batchId:(meta&&meta.batchId)||'',batchTitle:(meta&&meta.batchTitle)||'',lang:'en',mins:sc==='ahc'?20:5,idx:0,lvl:'All',mode:sc==='ahc'?'exam':'practice',fs:16,full:false,hw:false,bs:0,run:false,done:false,left:(sc==='ahc'?20:5)*60,t0:0,t1:0,iv:null,typed:''};
+ }else if(meta){
+  if(meta.batchId)YT.batchId=meta.batchId;
+  if(meta.batchTitle)YT.batchTitle=meta.batchTitle;
  }
 }
-function yTypMount(scope){yTypInit(scope);setTimeout(yTypDraw,0)}
+function yTypMount(scope,meta){yTypInit(scope,meta);setTimeout(yTypDraw,0)}
 function yTypList(){if(YT.scope==='ahc')return YT.lvl==='All'?YTP_AHC:YTP_AHC.filter(p=>p.level===YT.lvl);return YT.lang=='hi'?YTP_HI:YTP_GEN}
 function yTypCur(){const arr=yTypList();return arr[YT.idx%arr.length]||arr[0]}
 function yTypNorm(s){return String(s||'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-')}
 function yTypStart(){if(!YT||YT.run||YT.done)return;YT.run=true;YT.t0=Date.now();YT.t1=0;clearInterval(YT.iv);YT.iv=setInterval(()=>{if(!YT||!YT.run)return;const el=Math.floor((Date.now()-YT.t0)/1000);YT.left=Math.max(0,YT.mins*60-el);const te=document.getElementById('ytypT');if(te)te.textContent=fmtT(YT.left);if(YT.left<=0)yTypFinish()},250)}
-function yTypFinish(){if(!YT||YT.done)return;YT.run=false;YT.done=true;YT.t1=Date.now();clearInterval(YT.iv);const st=yTypStats(),p=yTypCur();const bk=YT.scope==='ahc'?'typBestAhc':'typBest';const best=J.get(bk,0);if(st.netWpm>best)J.set(bk,st.netWpm);if(YT.scope==='ahc'){const dn=J.get('typDone',{});dn[p.id]=Math.max(dn[p.id]||0,st.netWpm);J.set('typDone',dn)}if(st.qual)yCelebrate(YT.scope==='ahc'?'⌨️ AHC Qualified: '+st.netWpm+' Net WPM · '+st.marks+'/50!':'⌨️ Great typing: '+st.netWpm+' WPM!');yTypDraw()}
+function yTypSavePaidAttempt(st,p){
+ try{
+  if(!YT||!YT.scope||YT.scope==='free'||!auth||!auth.currentUser||!db)return;
+  const cut=(v,n)=>String(v||'').trim().slice(0,n||100);
+  const nm=cut(J.get('stuName','')||auth.currentUser.displayName||'',100);
+  const bLbl=cut(YT.batchTitle||(YT.scope==='ahc'?'AHC RO/ARO Mains 2026':'Paid Batch'),75);
+  const tid=cut('typing_'+(YT.batchId||YT.scope)+'_'+(p&&p.id?p.id:'p1'),100);
+  const ttl=cut(((p&&p.title)||'Typing Passage')+' | '+st.netWpm+' Net WPM | '+st.acc+'% acc | '+st.marks+'/50 | '+(st.qual?'QUALIFIED':'BELOW GATE'),300);
+  const scInt=Math.min(500,Math.max(0,Math.round((+st.marks||0)*10)));
+  const rec=Object.assign({studentEmail:auth.currentUser.email,mockTestId:tid,mockTestTitle:ttl,score:scInt,total:500,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},nm?{studentName:nm}:{},{subject:cut(bLbl+' › Typing Test',100),folderId:cut(YT.batchId||YT.scope,100)});
+  db.collection('mockTestAttempts').add(rec).catch(()=>{});
+ }catch(e){}
+}
+function yTypFinish(){if(!YT||YT.done)return;YT.run=false;YT.done=true;YT.t1=Date.now();clearInterval(YT.iv);const st=yTypStats(),p=yTypCur();const bk=YT.scope==='ahc'?'typBestAhc':'typBest';const best=J.get(bk,0);if(st.netWpm>best)J.set(bk,st.netWpm);if(YT.scope==='ahc'){const dn=J.get('typDone',{});dn[p.id]=Math.max(dn[p.id]||0,st.netWpm);J.set('typDone',dn)}if(YT.scope&&YT.scope!=='free')yTypSavePaidAttempt(st,p);if(st.qual)yCelebrate(YT.scope==='ahc'?'⌨️ AHC Qualified: '+st.netWpm+' Net WPM · '+st.marks+'/50!':'⌨️ Great typing: '+st.netWpm+' WPM!');yTypDraw()}
 function yTypStats(){
  const p=yTypCur(),src=p.text.trim().split(/\s+/),clean=yTypNorm(YT.typed),usr=clean.trim()?clean.trim().split(/\s+/):[];
  let ok=0,bad=0,errs=[];
@@ -5177,7 +5193,7 @@ async function admAttempts(){
  if(!a.length)return `<p class="mu">No mock test attempts yet.</p><button class="s" onclick="route()">🔄 Refresh</button>`;
  window._admMtMeta=window._admMtMeta||{};
  window._admFoldMap=window._admFoldMap||{};
- const needIds=[...new Set(a.filter(x=>x.mockTestId&&(!window._admMtMeta[x.mockTestId]||window._admMtMeta[x.mockTestId].examName===undefined)).map(x=>x.mockTestId))];
+ const needIds=[...new Set(a.filter(x=>x.mockTestId&&!String(x.mockTestId).startsWith('typing_')&&(!window._admMtMeta[x.mockTestId]||window._admMtMeta[x.mockTestId].examName===undefined)).map(x=>x.mockTestId))];
  if(needIds.length){
   let fmIx=null;
   await Promise.all(needIds.map(async mid=>{
@@ -5215,12 +5231,18 @@ async function admAttempts(){
  }
  return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu" style="font-size:12px">Latest ${a.length} attempts • only the latest 10 are kept</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
  +a.map(x=>{
+  const sName=x.studentName||(x.studentEmail&&window._admStuName[x.studentEmail])||'';
+  if(String(x.mockTestId||'').startsWith('typing_')){
+   const pts=String(x.mockTestTitle||'').split(' | ');
+   const pTtl=pts[0]||'Typing Test',wpmS=pts[1]||'',accS=pts[2]||'',mkS=pts[3]||(fmM((+x.score||0)/10)+'/50'),qS=pts[4]||'';
+   const qOk=qS==='QUALIFIED',tPl=x.subject||'Paid Batch › Typing Test';
+   return `<div class="card row" style="justify-content:space-between;align-items:flex-start;margin:0 0 8px;gap:8px;border-left:4px solid #7c3aed"><span style="min-width:0;flex:1"><span style="display:inline-block;margin:0 0 4px;font-size:11px;font-weight:800;color:#6d28d9;background:rgba(124,58,237,.10);border:1px solid rgba(124,58,237,.28);padding:1.5px 8px;border-radius:999px">⌨️ ${esc(tPl)}</span><br><b style="font-size:14px">${esc(pTtl)}</b>${sName?`<br><span style="font-size:12.5px;font-weight:700">👤 ${esc(sName)}</span>`:''}<br><small class="mu" style="overflow-wrap:anywhere">${esc(x.studentEmail||'')}</small>${x.submittedAt?`<br><small class="mu">${esc(dtf(x.submittedAt))}</small>`:''}</span><span style="text-align:right;white-space:nowrap"><b style="font-size:16px;color:${qOk?'var(--okc,#15803d)':'#b45309'}">${esc(mkS)}</b>${wpmS||accS?`<br><small class="mu">${esc([wpmS,accS].filter(Boolean).join(' · '))}</small>`:''}${qS?`<br><span style="display:inline-block;margin-top:3px;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:${qOk?'rgba(22,163,74,.14)':'rgba(217,119,6,.15)'};color:${qOk?'var(--okc,#15803d)':'#b45309'}">${qOk?'✅ Qualified':'⚠ Below Gate'}</span>`:''}</span></div>`;
+  }
   const mt=(x.mockTestId&&window._admMtMeta[x.mockTestId])||{};
   const fNm=x.examName||mt.examName||'';
   const stg=mt.examStage?(mt.examStage.charAt(0).toUpperCase()+mt.examStage.slice(1)):'';
   const sNm=x.subject||mt.subject||'';
   const pl=[...new Set([fNm,stg,sNm].filter(Boolean))].join(' › ');
-  const sName=x.studentName||(x.studentEmail&&window._admStuName[x.studentEmail])||'';
   const cor=+x.score||0,tot=+x.total||0;
   const att=Array.isArray(x.answers)?x.answers.filter(v=>v!==null&&v!==undefined&&v>=0).length:cor;
   const wr=typeof x.wrong==='number'?x.wrong:Math.max(0,att-cor);
