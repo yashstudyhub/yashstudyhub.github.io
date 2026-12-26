@@ -633,6 +633,17 @@ nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!impo
   50%{transform:translate3d(0,-1.8px,0) scale(1.04)}
 }
 @media(prefers-reduced-motion:reduce){.tiles .tile .e{animation:none!important}}
+
+/* ===== 60FPS MOBILE SMOOTHNESS OPTIMIZATION ===== */
+a,button,.card,.tile,.opt,.chip{touch-action:manipulation}
+.card.cr,.card.ysh-lcard{contain:layout style paint;content-visibility:auto;contain-intrinsic-size:auto 88px}
+details.bx{contain:layout style}
+.tiles .tile .e,.topbar img,nav.bn::before{animation:none!important}
+nav.bn::before{display:none!important}
+#y6-owl,#y6-owl.fly{filter:none!important}
+.w5-fid,.w5-ftag{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.ysh-scr .w5-fmed,html.ysh-scr .w5-fsh,html.ysh-scr .w5-fring,html.ysh-scr .zgd-dot,html.ysh-scr .tiles .tile .rdot::after,html.ysh-scr .ysh-g-hl{animation-play-state:paused!important}
+@keyframes yshPulseGold{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:.88}}
 /* ===== END YSH HOMEPAGE 3D UPGRADE ===== */
 
 </style><style id="yread">
@@ -3044,7 +3055,7 @@ function w5StopGridAmbientFx(){
  const old=document.getElementById('w5GridFxCvs');
  if(old&&old.parentNode)old.parentNode.removeChild(old);
 }
-function w5StartGridAmbientFx(fx,cols){
+function w5StartGridAmbientFx(fx,cols){w5StopGridAmbientFx();return;
  w5StopGridAmbientFx();
  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  if(!document.getElementById('w5FestCard'))return;
