@@ -512,7 +512,7 @@ body.intest .card,#mtest.live .card{box-shadow:none!important;transform:none!imp
 :root[data-theme=dark] .tile.y3d-tap-blink{box-shadow:0 1px 0 #6e5910,0 0 18px var(--y3d-bglow)!important}
 a.card.y3d-tap-blink,.stool.y3d-tap-blink,.chip.y3d-tap-blink{transform:translateY(2px)!important;box-shadow:0 1px 0 rgba(16,28,90,.08),0 0 16px var(--y3d-bglow)!important;border-color:var(--y3d-bring)!important}
 nav.bn a.y3d-tap-blink,aside.side a.y3d-tap-blink{transform:translateY(1px)!important;box-shadow:0 0 16px var(--y3d-bglow)!important;color:#fff!important}
-@keyframes y3dTapBlink{0%{background:var(--y3d-bbg);filter:brightness(1.1)}55%{background:var(--y3d-bbg);filter:brightness(1.05)}100%{filter:brightness(1)}}
+@keyframes y3dTapBlink{0%{transform:scale(.97);background:var(--y3d-bbg)}60%{transform:scale(1);background:var(--y3d-bbg)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.y3d-tap-blink{animation:none!important}}
 
 /* Clean single-line Home Header (title + tagline never wrap to 2 lines) */
@@ -1981,7 +1981,7 @@ async function yReading(){const f=J.get('readFont',100),m=J.get('readMode','norm
  return wrap(back+`<h2 class="pageTitle">Font &amp; Reading Mode / फ़ॉन्ट और रीडिंग मोड</h2><div class="card"><b>Text size / अक्षर का आकार</b><div class="row" style="justify-content:center;align-items:center;margin:8px 0"><button class="s" ${i<=0?'disabled':''} onclick="yReadFont(-1)">A−</button><b style="min-width:64px;text-align:center;font-size:18px">${f}%</b><button class="s" ${i>=YRF.length-1?'disabled':''} onclick="yReadFont(1)">A+</button><button class="s" onclick="yReadFont(0)">Reset</button></div><p style="margin:6px 0">Sample: The quick brown fox jumps over the lazy dog.<br>नमूना: सफलता मेहनत से मिलती है।</p><p class="mu" style="font-size:12px">Also applies to Mock Test questions &amp; options. / मॉक टेस्ट के सवाल-विकल्पों पर भी लागू।</p></div><div class="card"><b>Reading mode / रीडिंग मोड</b><div class="row" style="margin:8px 0">${chip('normal','☀️','Normal')}${chip('sepia','📜','Sepia')}${chip('night','🌙','Night')}</div><p class="mu" style="font-size:12px"><b>Sepia</b>: soft warm paper tint for eye comfort. <b>Night</b>: warm low-blue-light dark mode. Normal uses the top Dark/Light switch. / <b>Sepia</b>: आँखों के आराम के लिए हल्का पीला पेपर मोड। <b>Night</b>: कम नीली रोशनी वाला डार्क मोड।</p></div>`+y3dBlinkCard())}
 // ===== END YSH PLUS 3 =====
 
-const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['heatmap','🟩','84d Heatmap & Score Trend','84-day consistency heatmap + mock score graph'],['planner','🗓️','Weekly Planner / प्लानर','Day-wise study plan, auto-ticks with timer / दिन के अनुसार स्टडी प्लान, टाइमर से ऑटो-टिक'],['vocab','🔤','Vocab Revision / वोकैब','Remember words with spaced repetition / स्पेस्ड रिपिटिशन से शब्द याद करें'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','English & Hindi live WPM & accuracy'],['search','🔎','Search / खोजें','Search batches, videos, PDFs, mocks or notes / बैच, वीडियो, PDF, मॉक या नोट्स खोजें'],['reading','🔆','Font, Reading & 3D Blink','Text size, Sepia/Night mode & 3D tap blink color'],['idcard','🪪','Digital Aspirant ID Card','Share your official Yash Study Hub Aspirant ID Card / अपना आधिकारिक ID कार्ड शेयर करें'],['backup','📁','Backup / बैकअप','Export / import your progress file / प्रोग्रेस फ़ाइल एक्सपोर्ट / इम्पोर्ट करें']];
+const YTOOLS=[['analytics','📈','Analytics / एनालिटिक्स','Mock test score, subject-wise accuracy, rank & percentile'],['vocab','🔤','Vocab Revision / वोकैब','Remember words with spaced repetition / स्पेस्ड रिपिटिशन से शब्द याद करें'],['typing','⌨️','Typing Test / टाइपिंग टेस्ट','English & Hindi live WPM & accuracy'],['reading','🔆','Font, Reading & 3D Blink','Text size, Sepia/Night mode & 3D tap blink color'],['idcard','🪪','Digital Aspirant ID Card','Share your official Yash Study Hub Aspirant ID Card / अपना आधिकारिक ID कार्ड शेयर करें'],['backup','📁','Backup / बैकअप','Export / import your progress file / प्रोग्रेस फ़ाइल एक्सपोर्ट / इम्पोर्ट करें']];
 const yToolsCard=()=>`<a class="card cr" href="#/tools" style="margin-top:10px"><span style="width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:22px;flex:none">🧰</span><span style="flex:1;min-width:0"><b>More Tools / और टूल्स</b><br><small class="mu">Analytics, Planner, Pomodoro, Typing Test…</small></span><span class="material-icons mu">chevron_right</span></a>`;
 const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width:100%"><a class="card" href="#/mistakebook" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">📕</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mistake Book</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">गलती नोटबुक</small></span></a><a class="card" href="#/formulas" style="flex:1 1 0;width:0;min-width:0;margin:0;overflow:hidden;text-decoration:none;color:inherit;display:flex;align-items:center;gap:8px;padding:10px"><span style="width:32px;height:32px;border-radius:9px;background:var(--navy);color:var(--yel);display:grid;place-items:center;font-size:16px;flex:none">⚡</span><span style="min-width:0;flex:1"><b style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Pocket Formulas</b><small class="mu" style="font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">8 Tabs • Daily</small></span></a></div>`;
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
@@ -2771,23 +2771,23 @@ async function zStudyCard(){
  };
  const _Y3D_MULTI=['gold','cyan','emerald','violet'];
  let _y3dMi=0;
- const _y3dApplyPal=k=>{
-  const p=_Y3D_PAL[k]||_Y3D_PAL.gold,dark=document.documentElement.getAttribute('data-theme')==='dark',r=document.documentElement.style;
+ let _y3dBmCache=null;
+ const _y3dApplyPal=(k,target)=>{
+  const p=_Y3D_PAL[k]||_Y3D_PAL.gold,dark=document.documentElement.getAttribute('data-theme')==='dark',r=(target||document.documentElement).style;
   r.setProperty('--y3d-bbg',dark?p.dbg:p.bg);
   r.setProperty('--y3d-bring',p.ring);
   r.setProperty('--y3d-bglow',p.glow);
  };
- window.y3dBlinkMode=()=>J.get('blinkMode','multi');
- window.y3dSetBlink=m=>{J.set('blinkMode',m);if(m==='gold'||m==='cyan')_y3dApplyPal(m);toast('Tap Blink: '+(m==='gold'?'⚡ Gold':m==='cyan'?'💎 Cyan Neon':m==='multi'?'🌈 Multi-Color':'Off'));route()};
+ window.y3dBlinkMode=()=>{if(_y3dBmCache===null)_y3dBmCache=J.get('blinkMode','multi');return _y3dBmCache};
+ window.y3dSetBlink=m=>{_y3dBmCache=m;J.set('blinkMode',m);if(m==='gold'||m==='cyan')_y3dApplyPal(m);toast('Tap Blink: '+(m==='gold'?'⚡ Gold':m==='cyan'?'💎 Cyan Neon':m==='multi'?'🌈 Multi-Color':'Off'));route()};
  document.addEventListener('pointerdown',e=>{
   if(document.body.classList.contains('intest'))return;
-  const m=J.get('blinkMode','multi');if(m==='off')return;
+  const m=window.y3dBlinkMode();if(m==='off')return;
   const el=e.target&&e.target.closest?e.target.closest('.tile,a.card,.stool,.chip,nav.bn a,aside.side a'):null;
   if(!el)return;
-  _y3dApplyPal(m==='multi'?_Y3D_MULTI[(_y3dMi++)%_Y3D_MULTI.length]:m);
-  el.classList.remove('y3d-tap-blink');
-  void el.offsetWidth;
-  el.classList.add('y3d-tap-blink');
+  _y3dApplyPal(m==='multi'?_Y3D_MULTI[(_y3dMi++)%_Y3D_MULTI.length]:m,el);
+  if(el.classList.contains('y3d-tap-blink'))el.classList.remove('y3d-tap-blink');
+  requestAnimationFrame(()=>el.classList.add('y3d-tap-blink'));
   clearTimeout(el._ybt);
   el._ybt=setTimeout(()=>el.classList.remove('y3d-tap-blink'),220);
  },{passive:true});
@@ -5481,7 +5481,7 @@ const boostCard=()=>{const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span c
 function toolsCards(){const ts=(J.get('studySecs',{}))[dayKey()]||0,mi=J.get('mistakes',[]).length,ex=sylExam(),sd=J.get('sylDone',{}),rvo=revOverview(),pl0=planBuild(),wk0=weeklyBuild(),bl=badgeList(),bu=bl.filter(b=>b.cur>=b.t).length,bsn=J.get('badgesSeen',[]),bn2=bl.filter(b=>b.cur>=b.t&&!bsn.includes(b.id)).length;
  const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;
  let sl='Pick your exam';if(ex){const c=sylCount(ex,sd);sl=Math.round(c[0]/c[1]*100)+'% done'}
- return `<div class="card"><b>🛠️ Study Tools / स्टडी टूल्स</b><div class="stgrid">${mk('badges','🏅','Badges',bu+' / '+bl.length+' unlocked'+(bn2?' · '+bn2+' new':''))}${mk('saved','⭐','Saved Questions',J.get('bmk',[]).length?J.get('bmk',[]).length+' saved':'Tap ⭐ in any quiz')}${mk('flashcards','🃏','Flashcards',fcSub())}</div></div>
+ return `<div class="card"><b>🛠️ Study Tools / स्टडी टूल्स</b><div class="stgrid">${mk('badges','🏅','Badges',bu+' / '+bl.length+' unlocked'+(bn2?' · '+bn2+' new':''))}${mk('saved','⭐','Saved Questions',J.get('bmk',[]).length?J.get('bmk',[]).length+' saved':'Tap ⭐ in any quiz')}</div></div>
  <div class="card"><b>🚀 Smart Study / स्मार्ट स्टडी</b><div class="stgrid">${mk('plan','📅','Today\'s Plan',pl0.doneCount>=pl0.total?'All done ✓':'Plan for today')}${mk('speed','⚡','Speed Maths','Today: '+speedToday()+' rounds')}${mk('syllabus','📚','Syllabus',sl)}${mk('weekly','📈','Weekly Report','Score '+wk0.score+' '+wk0.emoji)}</div></div>`}
 
 // ---------- Aaj ka Gyaan (data + logic ported from the App) ----------
@@ -6107,7 +6107,7 @@ async function route(){
   if(my!==window.RT)return;
   const _doRender=()=>{
    app.innerHTML=(p=='home'?'':topBar())+body;
-   if(typeof y6FxOn==='function'&&y6FxOn()&&!['test','revmock','fmq'].includes(p)){app.classList.remove('y6-page-in');void app.offsetWidth;app.classList.add('y6-page-in');clearTimeout(window._y6PinT);window._y6PinT=setTimeout(()=>app.classList.remove('y6-page-in'),180)}
+   if(typeof y6FxOn==='function'&&y6FxOn()&&!['test','revmock','fmq'].includes(p)){app.classList.remove('y6-page-in');requestAnimationFrame(()=>app.classList.add('y6-page-in'));clearTimeout(window._y6PinT);window._y6PinT=setTimeout(()=>app.classList.remove('y6-page-in'),190)}
    if(p=='home'){initHome();qDot();fmDot();dlDot();mcDot();dlHomeBadge()}
    if(p=='downloads')dlListDraw();
    if(p=='dlview'&&a)dlOpenView(a);
@@ -7252,7 +7252,7 @@ rfInit();
   function y6OwlSync(page){
     const d=document.getElementById('y6-owl');if(!d)return;
     const hr=new Date().getHours();d.classList.toggle('sleep',hr>=22||hr<5);
-    const show=y6FxOn()&&['home','flashcards','vocab','saved','revq','quiz'].includes(page||'home');
+    const show=y6FxOn()&&['home','vocab','saved','revq','quiz'].includes(page||'home');
     d.style.display=show?'block':'none';if(!show){clearInterval(y6SparkIv);d.classList.remove('fly','glide');}
     const tp=document.getElementById('tsPill');
     const lift=tp&&tp.style.display&&tp.style.display!=='none';
