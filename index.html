@@ -644,6 +644,42 @@ nav.bn::before{display:none!important}
 .w5-fid,.w5-ftag{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.ysh-scr .w5-fmed,html.ysh-scr .w5-fsh,html.ysh-scr .w5-fring,html.ysh-scr .zgd-dot,html.ysh-scr .tiles .tile .rdot::after,html.ysh-scr .ysh-g-hl{animation-play-state:paused!important}
 @keyframes yshPulseGold{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:.88}}
+
+/* ===== 4-in-1 3D Science & Geography Explorer ===== */
+.y6c-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:8px 0 10px}
+.y6c-tab{padding:8px 6px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--tx);font-size:11.8px;font-weight:700;cursor:pointer;text-align:center;touch-action:manipulation}
+.y6c-tab.on{background:linear-gradient(135deg,#081136,#1a3bcc);color:#ffd400;border-color:#081136}
+.y6c-stage{position:relative;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#101c4a 0%,#05091a 75%,#02040d 100%);min-height:262px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;border:1.5px solid rgba(147,197,253,.28);margin-bottom:10px;contain:layout style paint}
+.y6c-stage.riv{background:linear-gradient(180deg,#082f49 0%,#0c4a6e 48%,#064e3b 100%)}
+.y6c-stage.mtn{background:linear-gradient(180deg,#0f172a 0%,#1e3a8a 46%,#312e81 78%,#0f172a 100%)}
+.y6c-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 14% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 18%,#fef08a,transparent),radial-gradient(1.5px 1.5px at 85% 74%,#bae6fd,transparent),radial-gradient(1px 1px at 24% 80%,#fff,transparent),radial-gradient(1.3px 1.3px at 56% 14%,#fff,transparent);opacity:.58;pointer-events:none}
+.y6c-top{position:absolute;top:8px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;z-index:6;gap:6px}
+.y6c-pill{background:rgba(8,17,54,.76);color:#fde68a;border:1px solid rgba(255,212,0,.38);padding:3px 8px;border-radius:999px;font-size:10.2px;font-weight:700;white-space:nowrap}
+.y6c-back{background:rgba(8,17,54,.86);color:#fff;border:1px solid rgba(255,255,255,.32);padding:3.5px 9px;border-radius:999px;font-size:10.8px;font-weight:700;cursor:pointer}
+.y6c-focus{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:18px;width:100%;animation:y6cZoom .26s ease-out}
+@keyframes y6cZoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.y6c-pbox{position:relative;width:150px;height:150px;display:grid;place-items:center;perspective:600px}
+.y6c-sph{width:120px;height:120px;border-radius:50%;position:relative;overflow:hidden;box-shadow:inset -20px -16px 28px rgba(0,0,0,.62),inset 10px 10px 20px rgba(255,255,255,.3),0 0 28px var(--pglow,rgba(96,165,250,.45));animation:y6cFloat 4s ease-in-out infinite}
+@keyframes y6cFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+.y6c-sph .y6c-tex{position:absolute;inset:0;width:240%;height:100%;animation:y6cSpin var(--rot,14s) linear infinite;opacity:.92}
+@keyframes y6cSpin{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.y6c-sph .y6c-sh{position:absolute;top:12px;left:18px;width:40px;height:20px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.45),transparent 72%);transform:rotate(-28deg);pointer-events:none}
+.y6c-ring{position:absolute;width:190px;height:52px;border-radius:50%;border:9px solid rgba(253,224,71,.72);box-shadow:inset 0 0 0 4px rgba(180,83,9,.45);transform:rotateX(72deg) rotateZ(-16deg);pointer-events:none}
+.y6c-uring{position:absolute;width:160px;height:42px;border-radius:50%;border:4px solid rgba(165,243,252,.65);transform:rotateY(68deg) rotateZ(78deg);pointer-events:none}
+.y6c-morb{position:absolute;width:158px;height:158px;animation:y6cFlat 6s linear infinite;pointer-events:none}
+.y6c-mdot{position:absolute;top:7px;left:50%;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f8fafc,#94a3b8 70%,#475569)}
+@keyframes y6cFlat{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.y6c-meta{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:9px;z-index:4}
+.y6c-fc{background:rgba(8,17,54,.72);border:1px solid rgba(255,255,255,.24);color:#f1f5f9;font-size:10.2px;font-weight:700;padding:3px 8px;border-radius:8px}
+.y6c-svg{width:100%;max-width:340px;height:184px;display:block}
+.y6c-esvg{width:186px;height:186px;display:block}
+.y6c-elyr{cursor:pointer;transition:opacity .18s ease}
+.y6c-elyr.dim{opacity:.42}
+.y6c-flow{stroke-dasharray:10 8;animation:y6cFlow 1.6s linear infinite}
+@keyframes y6cFlow{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+.y6c-cld{animation:y6cCld 7s ease-in-out infinite alternate}
+@keyframes y6cCld{from{transform:translate3d(-6px,0,0)}to{transform:translate3d(8px,0,0)}}
+html.ysh-scr .y6c-sph,html.ysh-scr .y6c-tex,html.ysh-scr .y6c-morb,html.ysh-scr .y6c-flow,html.ysh-scr .y6c-cld{animation-play-state:paused!important}
 /* ===== END YSH HOMEPAGE 3D UPGRADE ===== */
 
 </style><style id="yread">
@@ -1987,7 +2023,7 @@ const yHomeQuickPair=()=>`<div style="display:flex;gap:8px;margin-top:10px;width
 async function yTools(){return wrap(back+`<h2 class="pageTitle">More Tools / और टूल्स</h2><div>`+YTOOLS.map(t=>lrow(t[0],t[1],t[2],t[3])).join('')+`</div>`)}
 const yGridTileSmart=()=>`<a class="card" href="#/smartstudy" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🚀</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Smart Study</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Plan, Maths, Syllabus, GK, Drill…</small></a>`;
 const yGridTileTools=()=>`<a class="card" href="#/studytools" style="margin:0;text-decoration:none;color:inherit;display:block"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:24px">🛠️</span><span class="material-icons mu" style="font-size:18px">chevron_right</span></div><b style="font-size:13.5px;display:block">Study Tools</b><small class="mu" style="font-size:11px;line-height:1.3;display:block;margin-top:3px">Timer, Badges, Notes, Calculators…</small></a>`;
-async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Drills</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('alpha','🔤','Alphabet Trainer','A=1..Z=26 & A↔Z')}${mk('gkmatch','🧩','GK Match Game','Parks, HQ, Polity')}${mk('rcreader','📖','RC Speed Reader','WPM & Pacer')}${mk('minidi','📊','Mini DI Trainer','Tables, Charts & 30s')}${mk('ineqsyll','⚖️','Inequality & Syllogism','5-Opt Banking Drill')}${mk('descriptive','📄','Descriptive Lab','Essay & Letter 250w')}${mk('indiagk','🗺️','Visual India GK','Interactive Map Quiz')}${mk('cosmos3d','🪐','3D Science GK','Solar System & Earth')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
+async function ySmartStudyHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>⚡ Exam Practice &amp; Drills</b><div class="stgrid">${mk('edrill','🔢','Exam Rapid Drills','Series, Quadratic, %')}${mk('engdrill','🔤','Spellings & Pairs','Confusing & Phrasal')}${mk('alpha','🔤','Alphabet Trainer','A=1..Z=26 & A↔Z')}${mk('gkmatch','🧩','GK Match Game','Parks, HQ, Polity')}${mk('rcreader','📖','RC Speed Reader','WPM & Pacer')}${mk('minidi','📊','Mini DI Trainer','Tables, Charts & 30s')}${mk('ineqsyll','⚖️','Inequality & Syllogism','5-Opt Banking Drill')}${mk('descriptive','📄','Descriptive Lab','Essay & Letter 250w')}${mk('cosmos3d','🪐','3D Science & Geo','Planets, Rivers, Peaks')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Smart Study &amp; Boost</h2>`+p.slice(1).join('\n')+extra+(rfOn('feature_exam_boost')?boostCard():''))}
 async function yStudyToolsHub(){const p=toolsCards().split(/\n\s*(?=<div class="card"><b>🚀)/);const mk=(h,e,t,s)=>`<a class="stool" href="#/${h}"><span class="e">${e}</span><b>${t}</b><small>${s}</small></a>`;const extra=`<div class="card"><b>✨ Extra Study Utilities</b><div class="stgrid">${mk('exams','🎯','Multi-Exam Tracker','Countdowns & tasks')}${mk('pdfmarks','🔖','PDF Bookmarks','Saved page notes')}${mk('studycard','🖼️','Daily Study Card','Shareable PNG card')}${mk('cutoff','🎯','Cutoff Simulator','Safe attempts calc')}${mk('scratchpad','✍️','Live Rough Sheet','On-screen Scratchpad')}</div></div>`;return wrap(back+`<h2 class="pageTitle">Study &amp; Exam Tools</h2>`+(p[0]||'')+extra+moreCard())}
 // ===== YSH PLUS 4: pictures on Current Affairs one-liners (no Firestore reads/writes) =====
 const YCA_STOP=new Set(['India','Indian','The','On','In','A','An','As','At','New','Union','Government','Centre','Ministry','Minister','State','States','Prime','President','Chief','Today','Day','World','National','International','Mission','Scheme','Bank','Cabinet','Supreme','Court','Committee','Commission','Report','Index','Year','Week','Month','First','Second','Global','Asia','Asian','Govt','PM','CM','MoU','MoUs','FY','Rs','Also','Over','After','Before']);
@@ -7024,43 +7060,190 @@ rfInit();
 
   // --- 5. Solar System & Earth Layers 3D (#/cosmos3d) ---
   const Y6_PLANETS=[
-    {n:'Sun / सूर्य',c:'#f97316',r:0,sp:0,f:'Star at center · 71% Hydrogen, 26.5% Helium · Light reaches Earth in 8 min 20 sec.'},
-    {n:'Mercury / बुध',c:'#9ca3af',r:36,sp:6,f:'Smallest & closest planet · No moons · Fastest revolution (88 days).'},
-    {n:'Venus / शुक्र',c:'#fbbf24',r:52,sp:9,f:'Hottest planet (CO₂) · Evening/Morning Star · Rotates East to West (clockwise).'},
-    {n:'Earth / पृथ्वी',c:'#3b82f6',r:68,sp:12,f:'Blue Planet · 1 Moon · Densest planet (5.5 g/cm³) · 23.5° axial tilt.'},
-    {n:'Mars / मंगल',c:'#ef4444',r:84,sp:16,f:'Red Planet (Iron Oxide) · 2 Moons (Phobos & Deimos) · Olympus Mons.'},
-    {n:'Jupiter / बृहस्पति',c:'#d97706',r:100,sp:21,f:'Largest planet · Fastest rotation (~9.9 hrs) · Ganymede is largest moon.'},
-    {n:'Saturn / शनि',c:'#eab308',r:114,sp:26,f:'Ringed planet · Least dense (can float on water) · Titan is largest moon.'},
-    {n:'Uranus / अरुण',c:'#38bdf8',r:126,sp:31,f:'Greenish (Methane) · Rotates on its side (East to West) · Discovered by Herschel.'},
-    {n:'Neptune / वरुण',c:'#2563eb',r:136,sp:36,f:'Farthest planet · Coldest & windiest · 165 Earth years per orbit.'}
+    {n:'Sun / सूर्य',tag:'G-Type Star',moons:'Center Star',yr:'~25d spin',c:'#f97316',r:0,sp:0,glow:'rgba(251,146,60,.82)',rot:'16s',
+     bg:'radial-gradient(circle at 35% 32%,#fef9c3,#fbbf24 38%,#f97316 70%,#b45309 100%)',
+     tex:'repeating-radial-gradient(circle at 20% 40%,rgba(254,240,138,.45) 0 12px,rgba(234,88,12,.3) 12px 26px)',
+     f:'Star at center · 71% Hydrogen, 26.5% Helium · Nuclear Fusion · Sunlight reaches Earth in 8 min 20 sec · Surface ~5500°C.',
+     hi:'केंद्र का तारा · 71% हाइड्रोजन, 26.5% हीलियम · नाभिकीय संलयन · प्रकाश पृथ्वी पर 8 मिनट 20 सेकंड में पहुँचता है।'},
+    {n:'Mercury / बुध',tag:'Smallest & Closest',moons:'0 Moons',yr:'88 days',c:'#9ca3af',r:36,sp:6,glow:'rgba(148,163,184,.55)',rot:'20s',
+     bg:'radial-gradient(circle at 35% 30%,#e2e8f0,#94a3b8 55%,#475569 100%)',
+     tex:'radial-gradient(circle at 28% 35%,rgba(51,65,85,.5) 0 8px,transparent 9px),radial-gradient(circle at 62% 58%,rgba(51,65,85,.45) 0 11px,transparent 12px)',
+     f:'Smallest & closest planet to Sun · Fastest orbit (88 days) · No moons, no atmosphere.',
+     hi:'सबसे छोटा और सूर्य के सबसे नजदीक ग्रह · सबसे तेज़ परिक्रमा (88 दिन) · कोई उपग्रह नहीं।'},
+    {n:'Venus / शुक्र',tag:'Hottest · Morning Star',moons:'0 Moons',yr:'225d (E→W)',c:'#fbbf24',r:48,sp:9,glow:'rgba(250,204,21,.62)',rot:'18s',
+     bg:'radial-gradient(circle at 32% 30%,#fef08a,#eab308 55%,#a16207 100%)',
+     tex:'repeating-linear-gradient(12deg,rgba(254,249,195,.32) 0 10px,rgba(202,138,4,.28) 10px 22px)',
+     f:'Hottest & brightest planet (96% CO₂ greenhouse) · Morning & Evening Star · Earth’s twin · Rotates East to West.',
+     hi:'सबसे गर्म व चमकीला ग्रह · भोर व सांझ का तारा · पृथ्वी की जुड़वाँ बहन · पूर्व से पश्चिम घूर्णन।'},
+    {n:'Earth / पृथ्वी',tag:'Blue Planet',moons:'1 Moon 🌙',yr:'365.25 days',c:'#3b82f6',r:62,sp:12,glow:'rgba(56,189,248,.68)',rot:'12s',hasMoon:1,
+     bg:'radial-gradient(circle at 32% 30%,#60a5fa,#2563eb 55%,#1e3a8a 100%)',
+     tex:'radial-gradient(ellipse at 25% 42%,#22c55e 0 22px,transparent 24px),radial-gradient(ellipse at 52% 62%,#16a34a 0 18px,transparent 20px),radial-gradient(ellipse at 74% 38%,#22c55e 0 24px,transparent 26px)',
+     f:'Blue Planet (71% water) · Densest planet (5.51 g/cm³) · 23.5° axial tilt causes seasons · 1 Moon.',
+     hi:'नीला ग्रह (71% जल) · सर्वाधिक घनत्व (5.51 g/cm³) · 23.5° झुकाव से ऋतु परिवर्तन · 1 उपग्रह (चंद्रमा)।'},
+    {n:'Mars / मंगल',tag:'Red Planet',moons:'2 (Phobos, Deimos)',yr:'687 days',c:'#ef4444',r:76,sp:16,glow:'rgba(248,113,113,.62)',rot:'13s',
+     bg:'radial-gradient(circle at 32% 30%,#fca5a5,#ef4444 48%,#991b1b 100%)',
+     tex:'radial-gradient(ellipse at 50% 6%,#fff 0 14px,transparent 16px),radial-gradient(circle at 35% 55%,rgba(127,29,29,.5) 0 16px,transparent 18px)',
+     f:'Red Planet (Iron Oxide) · 2 moons: Phobos & Deimos · Olympus Mons (tallest volcano in Solar System).',
+     hi:'लाल ग्रह (आयरन ऑक्साइड के कारण) · 2 उपग्रह: फ़ोबोस व डीमोस · ओलंपस मॉन्स सबसे ऊँचा ज्वालामुखी।'},
+    {n:'Jupiter / बृहस्पति',tag:'Largest Planet',moons:'95 (Ganymede)',yr:'9h 55m spin',c:'#d97706',r:92,sp:21,glow:'rgba(245,158,11,.62)',rot:'9s',
+     bg:'radial-gradient(circle at 32% 30%,#fde68a,#d97706 55%,#78350f 100%)',
+     tex:'repeating-linear-gradient(0deg,rgba(254,243,199,.45) 0 9px,rgba(180,83,9,.45) 9px 18px),radial-gradient(ellipse at 45% 62%,#dc2626 0 11px,transparent 13px)',
+     f:'Largest planet · Fastest rotation (~10 hrs) · Great Red Spot storm · Ganymede is largest moon.',
+     hi:'सबसे बड़ा ग्रह · सबसे तेज़ घूर्णन (~10 घंटे) · ग्रेट रेड स्पॉट तूफ़ान · गैनीमेड सबसे बड़ा उपग्रह।'},
+    {n:'Saturn / शनि',tag:'Ringed Planet',moons:'146 (Titan)',yr:'29.5 years',c:'#eab308',r:108,sp:27,glow:'rgba(253,224,71,.62)',rot:'10s',hasRing:1,
+     bg:'radial-gradient(circle at 35% 30%,#fef9c3,#eab308 55%,#854d0e 100%)',
+     tex:'repeating-linear-gradient(0deg,rgba(254,249,195,.42) 0 8px,rgba(161,98,7,.35) 8px 16px)',
+     f:'Lowest density (0.687 g/cm³ — floats in water!) · Famous icy rings · Titan is its largest moon.',
+     hi:'सबसे कम घनत्व (पानी में तैर सकता है) · बर्फीले वलय (Rings) · टाइटन सबसे बड़ा उपग्रह।'},
+    {n:'Uranus / अरुण',tag:'Rolling Planet',moons:'28 Moons',yr:'84y (98° tilt)',c:'#38bdf8',r:122,sp:33,glow:'rgba(56,189,248,.65)',rot:'14s',hasUring:1,
+     bg:'radial-gradient(circle at 35% 30%,#cffafe,#38bdf8 55%,#0369a1 100%)',
+     tex:'repeating-linear-gradient(82deg,rgba(224,242,254,.35) 0 12px,rgba(14,165,233,.25) 12px 24px)',
+     f:'Ice Giant (Methane cyan glow) · 98° axial tilt (Rolling Planet) · Rotates East to West.',
+     hi:'लेटा हुआ ग्रह (98° झुकाव) · मीथेन गैस के कारण हरा-नीला रंग · पूर्व से पश्चिम घूर्णन।'},
+    {n:'Neptune / वरुण',tag:'Farthest & Windiest',moons:'16 (Triton)',yr:'165 years',c:'#2563eb',r:136,sp:40,glow:'rgba(59,130,246,.72)',rot:'13s',
+     bg:'radial-gradient(circle at 35% 30%,#93c5fd,#2563eb 55%,#172554 100%)',
+     tex:'repeating-linear-gradient(4deg,rgba(191,219,254,.32) 0 10px,rgba(30,58,138,.45) 10px 22px)',
+     f:'Farthest planet · Coldest & windiest (2100 km/h winds) · Longest orbit (165 years) · Triton moon.',
+     hi:'सूर्य से सबसे दूर ग्रह · सबसे ठंडा व तेज़ हवाओं वाला · सबसे लंबी परिक्रमा (165 वर्ष)।'}
   ];
   const Y6_LAYERS=[
-    {n:'Crust / भूपर्पटी',d:'0–35 km',bg:'linear-gradient(135deg,#0284c7,#0369a1)',f:'Outermost solid shell · SiAl (Silica + Aluminium) · Moho discontinuity separates Crust & Mantle.'},
-    {n:'Mantle / मेंटल',d:'35–2900 km',bg:'linear-gradient(135deg,#ea580c,#c2410c)',f:'84% of Earth volume · SiMa (Silica + Magnesium) · Asthenosphere is source of magma.'},
-    {n:'Outer Core / बाहरी क्रोड',d:'2900–5150 km',bg:'linear-gradient(135deg,#f59e0b,#d97706)',f:'Liquid Iron & Nickel (NiFe) · Generates Earth’s magnetic field · Gutenberg discontinuity.'},
-    {n:'Inner Core / आंतरिक क्रोड',d:'5150–6371 km',bg:'linear-gradient(135deg,#facc15,#ca8a04)',f:'Solid Iron & Nickel under extreme pressure · Temp ~5500°C · Lehmann discontinuity.'}
+    {n:'Crust / भूपर्पटी',d:'0–35 km',comp:'SiAl (Silica + Al)',st:'Solid Rock',disc:'Moho Discontinuity',
+     f:'Outermost thin solid shell (<1% volume) · Continental = SiAl, Oceanic = SiMa · Separated from Mantle by Moho discontinuity.',
+     hi:'सबसे बाहरी ठोस परत (<1% आयतन) · महाद्वीपीय = SiAl, महासागरीय = SiMa · मोहो असंबद्धता मेंटल से अलग करती है।'},
+    {n:'Mantle / मेंटल',d:'35–2900 km',comp:'SiMa (Silica + Mg)',st:'Semi-solid Magma',disc:'Gutenberg Discontinuity',
+     f:'Thickest layer (~84% volume) · Upper Mantle Asthenosphere is source of magma · Gutenberg discontinuity separates Mantle & Core.',
+     hi:'सबसे मोटी परत (~84% आयतन) · एस्थेनोस्फीयर मैग्मा का स्रोत है · गुटेनबर्ग असंबद्धता क्रोड से अलग करती है।'},
+    {n:'Outer Core / बाहरी क्रोड',d:'2900–5150 km',comp:'NiFe (Liquid)',st:'Molten Metal',disc:'Lehmann Discontinuity',
+     f:'Liquid Iron & Nickel · Generates Earth’s Magnetic Field · S-waves cannot pass through it.',
+     hi:'पिघला लोहा व निकेल · पृथ्वी का चुंबकीय क्षेत्र यहीं बनता है · S-तरंगें इससे नहीं गुज़रतीं।'},
+    {n:'Inner Core / आंतरिक क्रोड',d:'5150–6371 km',comp:'NiFe (Solid)',st:'Solid (~5500°C)',disc:'Center (6371 km)',
+     f:'Solid Iron & Nickel under extreme pressure · Temp ~5500°C · Lehmann discontinuity.',
+     hi:'अत्यधिक दबाव के कारण ~5500°C पर भी ठोस · लेहमैन असंबद्धता बाहरी व आंतरिक क्रोड को अलग करती है।'}
   ];
-  window.Y6COS={tab:'solar',sel:3,lsel:0};
+  const Y6_RIVERS=[
+    {n:'Ganga / गंगा',len:'2,525 km',dir:'NW → E → SE',countries:'India · Bangladesh',states:'UK → UP → Bihar → JH → WB',
+     path:'M 42 54 C 96 68, 152 84, 214 88 C 254 90, 282 108, 308 142',origPt:[42,54,'Uttarakhand'],mouthPt:[306,154,'Bay of Bengal (SE)'],
+     stPts:[[104,76,'UP'],[186,91,'Bihar'],[248,96,'WB'],[286,124,'Bangladesh']],
+     tribs:[{nm:'Ghaghara',x:140,y:36,tx:152,ty:80,s:'L'},{nm:'Gandak',x:192,y:34,tx:196,ty:86,s:'L'},{nm:'Kosi',x:240,y:36,tx:236,ty:90,s:'L'},{nm:'Yamuna',x:84,y:146,tx:136,ty:80,s:'R'},{nm:'Son',x:174,y:152,tx:190,ty:88,s:'R'}],
+     lTxt:'Ramganga, Gomti, Ghaghara, Gandak, Kosi (North)',rTxt:'Yamuna, Son (South)',
+     f:'Longest river of India (2,525 km) · Devprayag (Bhagirathi + Alaknanda) · Flows NW → E → SE into Bay of Bengal (Sundarbans Delta).',
+     hi:'भारत की सबसे लंबी नदी (2,525 किमी) · बाएँ (उत्तर) से घाघरा, गंडक, कोसी व दाएँ (दक्षिण) से यमुना, सोन मिलती हैं।'},
+    {n:'Brahmaputra / ब्रह्मपुत्र',len:'2,900 km (916 India)',dir:'E (Tibet) → S → W (Assam) → S',countries:'China (Tibet) · India · Bangladesh',states:'Arunachal → Assam',
+     path:'M 44 46 C 122 36, 224 36, 288 46 C 304 52, 294 78, 252 88 C 194 100, 146 98, 128 112 C 118 124, 122 140, 128 156',origPt:[44,46,'Tibet (China)'],mouthPt:[128,166,'Bay of Bengal (S)'],
+     stPts:[[156,36,'Tsangpo (Tibet)'],[286,62,'Arunachal'],[204,96,'Assam'],[102,136,'Bangladesh']],
+     tribs:[{nm:'Subansiri',x:236,y:62,tx:234,ty:90,s:'R'},{nm:'Manas',x:176,y:64,tx:178,ty:96,s:'R'},{nm:'Teesta',x:126,y:74,tx:134,ty:108,s:'R'},{nm:'Lohit',x:302,y:96,tx:272,ty:84,s:'L'},{nm:'Kopili',x:224,y:134,tx:206,ty:96,s:'L'}],
+     lTxt:'Lohit, Dibang, Kopili (East/South)',rTxt:'Subansiri, Manas, Teesta (North)',
+     f:'Tsangpo (Tibet) flows East → sharp U-turn at Namcha Barwa into Arunachal (Dihang) → West across Assam (Majuli island) → South into Bangladesh (Jamuna).',
+     hi:'तिब्बत में पूर्व (सांगपो), अरुणाचल में दक्षिण मुड़कर असम में पश्चिम, फिर बांग्लादेश (जमुना) से बंगाल की खाड़ी।'},
+    {n:'Indus / सिंधु',len:'2,880 km (1,114 India)',dir:'SE → NW → SW',countries:'China (Tibet) · India · Pakistan',states:'Ladakh (Leh)',
+     path:'M 294 58 C 242 44, 186 38, 134 48 C 96 58, 76 96, 56 150',origPt:[294,58,'Tibet (China)'],mouthPt:[56,162,'Arabian Sea (SW)'],
+     stPts:[[214,44,'Ladakh (India)'],[84,84,'Pakistan']],
+     tribs:[{nm:'Shyok',x:178,y:24,tx:164,ty:42,s:'R'},{nm:'Kabul',x:56,y:62,tx:92,ty:72,s:'R'},{nm:'Jhelum',x:154,y:82,tx:82,ty:100,s:'L'},{nm:'Chenab',x:184,y:102,tx:78,ty:110,s:'L'},{nm:'Satluj',x:230,y:134,tx:72,ty:122,s:'L'}],
+     lTxt:'Jhelum, Chenab, Ravi, Beas, Satluj (East / Panjnad)',rTxt:'Shyok, Gilgit, Kabul (West/North)',
+     f:'Originates in Tibet (East), flows NW through Ladakh, bends SW through Pakistan into Arabian Sea · Panjnad joins from East (Left-Bank) · Indus Treaty 1960.',
+     hi:'तिब्बत से उत्तर-पश्चिम (लद्दाख) होते हुए पाकिस्तान में दक्षिण-पश्चिम बहकर अरब सागर में गिरती है · पंचनद पूर्व से मिलती हैं।'},
+    {n:'Narmada / नर्मदा',len:'1,312 km',dir:'E → W (Rift Valley)',countries:'India',states:'MP → MH → Gujarat',
+     path:'M 296 96 C 234 94, 152 96, 46 102',origPt:[296,96,'Amarkantak (MP)'],mouthPt:[44,118,'Arabian Sea (W)'],
+     stPts:[[214,92,'Madhya Pradesh'],[116,96,'Gujarat']],
+     tribs:[{nm:'Vindhya (N)',x:180,y:44,tx:180,ty:52,s:'N'},{nm:'Hiran',x:244,y:56,tx:240,ty:94,s:'R'},{nm:'Orsang',x:126,y:58,tx:124,ty:98,s:'R'},{nm:'Tawa',x:212,y:144,tx:208,ty:98,s:'L'},{nm:'Satpura (S)',x:140,y:152,tx:140,ty:146,s:'N'}],
+     lTxt:'Tawa, Shakkar, Sher (South / Satpura)',rTxt:'Hiran, Orsang, Barna (North / Vindhya)',
+     f:'Flows strictly EAST → WEST through Rift Valley between Vindhya (North) & Satpura (South) · Forms Estuary (Arabian Sea) · Sardar Sarovar Dam.',
+     hi:'अमरकंटक (MP) से पूर्व→पश्चिम (विंध्य उत्तर व सतपुड़ा दक्षिण भ्रंश घाटी) बहकर गुजरात से अरब सागर (एश्चुअरी) में गिरती है।'},
+    {n:'Godavari / गोदावरी',len:'1,465 km',dir:'W → SE',countries:'India',states:'MH → TG → AP',
+     path:'M 48 68 C 118 76, 198 98, 298 140',origPt:[48,68,'Nashik (MH)'],mouthPt:[298,154,'Bay of Bengal (SE)'],
+     stPts:[[122,82,'Maharashtra'],[194,104,'Telangana'],[256,126,'Andhra Pr.']],
+     tribs:[{nm:'Pranhita',x:182,y:44,tx:178,ty:94,s:'L'},{nm:'Indravati',x:236,y:52,tx:226,ty:110,s:'L'},{nm:'Sabari',x:278,y:76,tx:262,ty:126,s:'L'},{nm:'Manjira',x:126,y:140,tx:146,ty:88,s:'R'}],
+     lTxt:'Purna, Pranhita, Indravati, Sabari (North)',rTxt:'Manjira, Pravara (South)',
+     f:'Longest Peninsular river (“Dakshin Ganga”) · Flows West → SE from Trimbakeshwar (Maharashtra) via Telangana & Andhra Pradesh into Bay of Bengal.',
+     hi:'“दक्षिण गंगा” · महाराष्ट्र (नासिक) से पश्चिम→दक्षिण-पूर्व (तेलंगाना, आंध्र प्रदेश) होते हुए बंगाल की खाड़ी में गिरती है।'},
+    {n:'Krishna / कृष्णा',len:'1,400 km',dir:'W → E → SE',countries:'India',states:'MH → KA → TG → AP',
+     path:'M 48 76 C 118 92, 204 102, 298 134',origPt:[48,76,'Mahabaleshwar (MH)'],mouthPt:[298,148,'Bay of Bengal (E)'],
+     stPts:[[116,90,'Karnataka'],[194,104,'Telangana'],[254,122,'Andhra Pr.']],
+     tribs:[{nm:'Bhima',x:142,y:42,tx:148,ty:94,s:'L'},{nm:'Musi (Hyd)',x:218,y:48,tx:214,ty:108,s:'L'},{nm:'Koyna',x:82,y:134,tx:88,ty:86,s:'R'},{nm:'Tungabhadra',x:176,y:152,tx:194,ty:104,s:'R'}],
+     lTxt:'Bhima, Musi, Munneru (North)',rTxt:'Koyna, Ghataprabha, Tungabhadra (South)',
+     f:'2nd longest Peninsular river · Flows W → E/SE · Nagarjuna Sagar & Almatti Dams · Hyderabad lies on Musi.',
+     hi:'महाबलेश्वर (MH) से पश्चिम→पूर्व (कर्नाटक, तेलंगाना, आंध्र प्रदेश) · उत्तर से भीमा/मूसी व दक्षिण से तुंगभद्रा मिलती है।'},
+    {n:'Yamuna / यमुना',len:'1,376 km',dir:'N → S → SE',countries:'India',states:'UK → HR/Delhi → UP',
+     path:'M 86 38 C 94 74, 146 102, 286 138',origPt:[86,38,'Yamunotri (UK)'],mouthPt:[282,152,'Prayagraj (Ganga)'],
+     stPts:[[112,72,'Delhi/HR'],[198,116,'UP (Agra)']],
+     tribs:[{nm:'Hindon',x:146,y:44,tx:120,ty:78,s:'L'},{nm:'Chambal',x:102,y:146,tx:164,ty:106,s:'R'},{nm:'Betwa',x:180,y:156,tx:212,ty:120,s:'R'},{nm:'Ken',x:236,y:158,tx:248,ty:128,s:'R'}],
+     lTxt:'Tons, Hindon (North/East)',rTxt:'Chambal, Sindh, Betwa, Ken (South — W→E order)',
+     f:'Longest tributary of Ganga · Flows N → SE via Delhi, Mathura, Agra to Prayagraj · Peninsular tributaries join from South in W→E order: Chambal, Sindh, Betwa, Ken.',
+     hi:'यमुनोत्री से उत्तर→दक्षिण-पूर्व (दिल्ली, आगरा, प्रयागराज) · दक्षिण से पश्चिम→पूर्व क्रम में चंबल, सिंध, बेतवा, केन मिलती हैं।'},
+    {n:'Kaveri / कावेरी',len:'805 km',dir:'W → SE',countries:'India',states:'Karnataka → Tamil Nadu',
+     path:'M 52 72 C 128 84, 214 106, 296 138',origPt:[52,72,'Talakaveri (KA)'],mouthPt:[296,152,'Bay of Bengal (E)'],
+     stPts:[[132,88,'Karnataka'],[228,116,'Tamil Nadu']],
+     tribs:[{nm:'Hemavati',x:116,y:40,tx:116,ty:82,s:'L'},{nm:'Shimsha',x:174,y:46,tx:166,ty:94,s:'L'},{nm:'Kabini',x:108,y:142,tx:126,ty:86,s:'R'},{nm:'Bhavani',x:186,y:148,tx:196,ty:104,s:'R'},{nm:'Amaravati',x:244,y:152,tx:242,ty:118,s:'R'}],
+     lTxt:'Hemavati, Shimsha, Arkavati (North)',rTxt:'Kabini, Bhavani, Amaravati (South)',
+     f:'“Ganga of the South” · Perennial (both SW & NE monsoons) · Flows W → SE across Karnataka & Tamil Nadu · Mettur Dam & Shivanasamudra Falls.',
+     hi:'“दक्षिण की गंगा” · कर्नाटक (तालकावेरी) से पश्चिम→दक्षिण-पूर्व तमिलनाडु होते हुए बंगाल की खाड़ी में गिरती है।'}
+  ];
+  const Y6_MTNS=[
+    {n:'K2 (Godwin-Austen)',h:8611,range:'Karakoram Range',state:'Ladakh (PoK)',tag:'Highest in India · 2nd World',snow:1,
+     f:'Highest peak of India & 2nd highest in the World (8,611 m) · Located in Karakoram Range (Trans-Himalaya), Ladakh (PoK).',
+     hi:'भारत की सबसे ऊँची और विश्व की दूसरी सबसे ऊँची चोटी (8,611 मी) · काराकोरम श्रेणी (लद्दाख/पीओके)।'},
+    {n:'Kanchenjunga / कंचनजंगा',h:8586,range:'Greater Himalayas',state:'Sikkim',tag:'Highest in Undisputed India',snow:1,
+     f:'3rd highest peak in the World (8,586 m) · Highest in undisputed India · Kanchenjunga National Park (UNESCO Mixed Site), Sikkim.',
+     hi:'विश्व की तीसरी सबसे ऊँची चोटी (8,586 मी) · सिक्किम · कंचनजंगा नेशनल पार्क (यूनेस्को विश्व धरोहर)।'},
+    {n:'Nanda Devi / नंदा देवी',h:7816,range:'Garhwal Himalayas',state:'Uttarakhand',tag:'Highest Entirely in India',snow:1,
+     f:'Highest peak located entirely within India (7,816 m) · Uttarakhand · Nanda Devi Biosphere Reserve (UNESCO).',
+     hi:'पूर्णतः भारत में स्थित सबसे ऊँची चोटी (7,816 मी) · उत्तराखंड · नंदा देवी बायोस्फीयर रिजर्व।'},
+    {n:'Mount Everest / माउंट एवरेस्ट',h:8849,range:'Greater Himalayas',state:'Nepal–Tibet Border',tag:'Highest in World',snow:1,
+     f:'Highest peak on Earth (8,848.86 m) · Sagarmatha (Nepal) & Chomolungma (Tibet) · First climbed 1953.',
+     hi:'विश्व की सबसे ऊँची चोटी (8,848.86 मी) · नेपाल में सागरमाथा व तिब्बत में चोमोलुंगमा कहलाती है।'},
+    {n:'Anamudi / अनाईमुडी',h:2695,range:'Western Ghats (Anamalai)',state:'Kerala',tag:'Highest in South India',snow:0,
+     f:'Highest peak of Peninsular / South India & Western Ghats (2,695 m) · Eravikulam National Park, Kerala.',
+     hi:'दक्षिण भारत व पश्चिमी घाट की सबसे ऊँची चोटी (2,695 मी) · केरल (एराविकुलम नेशनल पार्क)।'},
+    {n:'Doddabetta / डोडाबेट्टा',h:2637,range:'Nilgiri Hills',state:'Tamil Nadu',tag:'Highest in Nilgiris',snow:0,
+     f:'Highest peak of Nilgiri Hills (2,637 m) · Near Ooty, Tamil Nadu · Western & Eastern Ghats meet at Nilgiris.',
+     hi:'नीलगिरि पर्वत की सबसे ऊँची चोटी (2,637 मी) · तमिलनाडु (ऊटी के पास) · पश्चिमी व पूर्वी घाट का मिलन स्थल।'},
+    {n:'Guru Shikhar / गुरु शिखर',h:1722,range:'Aravalli Range',state:'Rajasthan',tag:'Oldest Fold Mountains',snow:0,
+     f:'Highest peak of Aravalli Range (1,722 m) · Mount Abu, Rajasthan · Oldest residual/fold mountain range in India.',
+     hi:'अरावली पर्वत की सबसे ऊँची चोटी (1,722 मी) · माउंट आबू, राजस्थान · भारत की सबसे प्राचीन पर्वत श्रृंखला।'},
+    {n:'Mahendragiri / महेंद्रगिरि',h:1501,range:'Eastern Ghats',state:'Odisha',tag:'Eastern Ghats Landmark',snow:0,
+     f:'Famous peak of Eastern Ghats (1,501 m) in Gajapati, Odisha · Note: Jindhagada (1,690 m, AP) is highest in Eastern Ghats.',
+     hi:'पूर्वी घाट की प्रमुख चोटी (1,501 मी, ओडिशा) · पूर्वी घाट की सर्वोच्च चोटी जिंदागाड़ा (1,690 मी, आंध्र प्रदेश) है।'}
+  ];
+  window.Y6COS={tab:'solar',sel:3,lsel:0,rsel:0,msel:0};
   window.y6CosmosDraw=function(){
     const el=document.getElementById('y6cos');if(!el)return;
-    const isS=Y6COS.tab==='solar';
-    let h=`<div class="chips"><a class="chip ${isS?'on':''}" onclick="Y6COS.tab='solar';y6CosmosDraw()">🪐 Solar System 3D</a><a class="chip ${!isS?'on':''}" onclick="Y6COS.tab='earth';y6CosmosDraw()">🌍 Earth Layers 3D</a></div>`;
-    if(isS){
-      const orbs=Y6_PLANETS.slice(1).map((p,idx)=>`<div class="y6-orb" style="width:${p.r*1.8}px;height:${p.r*1.8}px;--sp:${p.sp}s"><div class="y6-pl" style="background:${p.c}" title="${esc(p.n)}" onclick="Y6COS.sel=${idx+1};y6CosmosDraw()"></div></div>`).join('');
-      const cur=Y6_PLANETS[Y6COS.sel]||Y6_PLANETS[3];
-      h+=`<div class="y6-space"><div class="y6-sys"><div class="y6-sun" onclick="Y6COS.sel=0;y6CosmosDraw()"></div>${orbs}</div></div>
-      <div class="chips">${Y6_PLANETS.map((p,i)=>`<a class="chip ${Y6COS.sel===i?'on':''}" onclick="Y6COS.sel=${i};y6CosmosDraw()">${esc(p.n.split(' / ')[0])}</a>`).join('')}</div>
-      <div class="card"><b>${esc(cur.n)}</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(cur.f)}</p></div>`;
+    const tb=Y6COS.tab||'solar';
+    let h=`<div class="y6c-tabs"><button type="button" class="y6c-tab ${tb==='solar'?'on':''}" onclick="Y6COS.tab='solar';y6CosmosDraw()">🪐 Solar System 3D</button><button type="button" class="y6c-tab ${tb==='earth'?'on':''}" onclick="Y6COS.tab='earth';y6CosmosDraw()">🌍 Earth Layers 3D</button><button type="button" class="y6c-tab ${tb==='river'?'on':''}" onclick="Y6COS.tab='river';y6CosmosDraw()">🌊 3D River Systems</button><button type="button" class="y6c-tab ${tb==='mtn'?'on':''}" onclick="Y6COS.tab='mtn';y6CosmosDraw()">🏔️ 3D Mountains &amp; States</button></div>`;
+    if(tb==='solar'){
+      const isOv=Y6COS.sel===-1;
+      if(isOv){
+        const orbs=Y6_PLANETS.slice(1).map((p,idx)=>`<div class="y6-orb" style="width:${p.r*1.8}px;height:${p.r*1.8}px;--sp:${p.sp}s"><div class="y6-pl" style="background:${p.c}" title="${esc(p.n)}" onclick="Y6COS.sel=${idx+1};y6CosmosDraw()"></div></div>`).join('');
+        h+=`<div class="y6c-stage"><div class="y6c-stars"></div><div class="y6c-top"><span class="y6c-pill">🌌 Solar System Overview</span><span class="y6c-pill">Tap any planet 👇</span></div><div class="y6-sys"><div class="y6-sun" onclick="Y6COS.sel=0;y6CosmosDraw()"></div>${orbs}</div></div>`;
+      }else{
+        const p=Y6_PLANETS[Y6COS.sel]||Y6_PLANETS[3];
+        h+=`<div class="y6c-stage"><div class="y6c-stars"></div><div class="y6c-top"><span class="y6c-pill">🔍 3D Close-Up · ${esc(p.tag)}</span><button type="button" class="y6c-back" onclick="Y6COS.sel=-1;y6CosmosDraw()">🌌 All Planets</button></div><div class="y6c-focus"><div class="y6c-pbox">${p.hasMoon?'<div class="y6c-morb"><div class="y6c-mdot"></div></div>':''}<div class="y6c-sph" style="background:${p.bg};--pglow:${p.glow};--rot:${p.rot}"><div class="y6c-tex" style="background:${p.tex}"></div><div class="y6c-sh"></div></div>${p.hasRing?'<div class="y6c-ring"></div>':''}${p.hasUring?'<div class="y6c-uring"></div>':''}</div><div class="y6c-meta"><span class="y6c-fc">🪐 ${esc(p.moons)}</span><span class="y6c-fc">⏱️ ${esc(p.yr)}</span></div></div></div>`;
+      }
+      h+=`<div class="chips"><a class="chip ${isOv?'on':''}" onclick="Y6COS.sel=-1;y6CosmosDraw()">🌌 Overview</a>${Y6_PLANETS.map((p,i)=>`<a class="chip ${Y6COS.sel===i?'on':''}" onclick="Y6COS.sel=${i};y6CosmosDraw()">${esc(p.n.split(' / ')[0])}</a>`).join('')}</div>`;
+      const cur=isOv?null:(Y6_PLANETS[Y6COS.sel]||Y6_PLANETS[3]);
+      h+=cur?`<div class="card"><b>${esc(cur.n)}</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(cur.f)}</p><p style="margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5">${esc(cur.hi)}</p></div>`:`<div class="card"><b>Solar System 3D Overview</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">Tap any planet chip (or orbiting dot) to zoom into its dedicated 3D model + SSC/Railway exam facts.</p></div>`;
+    }else if(tb==='earth'){
+      const l=Y6_LAYERS[Y6COS.lsel]||Y6_LAYERS[0],cl=i=>Y6COS.lsel===i?'y6c-elyr':'y6c-elyr dim';
+      h+=`<div class="y6c-stage"><div class="y6c-stars"></div><div class="y6c-top"><span class="y6c-pill">🔪 3D Earth Cutaway</span><span class="y6c-pill">${esc(l.d)}</span></div><div class="y6c-focus"><svg class="y6c-esvg" viewBox="0 0 220 220"><defs><radialGradient id="y6gC" cx="35%" cy="30%" r="72%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="65%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/></radialGradient><radialGradient id="y6gM" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fb923c"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#9a3412"/></radialGradient><radialGradient id="y6gO" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#fde047"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient><radialGradient id="y6gI" cx="38%" cy="32%" r="70%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="65%" stop-color="#facc15"/><stop offset="100%" stop-color="#ca8a04"/></radialGradient></defs><circle class="${cl(0)}" cx="110" cy="110" r="95" fill="url(#y6gC)" stroke="${Y6COS.lsel===0?'#fef08a':'rgba(255,255,255,.25)'}" stroke-width="${Y6COS.lsel===0?3.5:1.5}" onclick="Y6COS.lsel=0;y6CosmosDraw()"/><path d="M35 88 Q52 65 76 74 Q82 95 62 110 Q42 108 35 88 Z" fill="#22c55e" opacity=".72" pointer-events="none"/><path d="M52 135 Q70 128 84 148 Q74 170 55 162 Z" fill="#16a34a" opacity=".7" pointer-events="none"/><path class="${cl(1)}" d="M110 110 L110 22 A88 88 0 0 1 198 110 Z" fill="url(#y6gM)" stroke="${Y6COS.lsel===1?'#fef08a':'rgba(255,255,255,.3)'}" stroke-width="${Y6COS.lsel===1?3.5:1.2}" onclick="Y6COS.lsel=1;y6CosmosDraw()"/><path class="${cl(2)}" d="M110 110 L110 52 A58 58 0 0 1 168 110 Z" fill="url(#y6gO)" stroke="${Y6COS.lsel===2?'#fef08a':'rgba(255,255,255,.35)'}" stroke-width="${Y6COS.lsel===2?3.5:1.2}" onclick="Y6COS.lsel=2;y6CosmosDraw()"/><circle class="${cl(3)}" cx="110" cy="110" r="28" fill="url(#y6gI)" stroke="${Y6COS.lsel===3?'#ffffff':'rgba(255,255,255,.4)'}" stroke-width="${Y6COS.lsel===3?3.5:1.2}" onclick="Y6COS.lsel=3;y6CosmosDraw()"/><text x="110" y="114" text-anchor="middle" fill="#081136" font-size="9.5" font-weight="800" pointer-events="none">CORE</text><text x="150" y="64" text-anchor="middle" fill="#fff" font-size="9" font-weight="800" pointer-events="none">MANTLE</text><text x="58" y="64" text-anchor="middle" fill="#e0f2fe" font-size="9.5" font-weight="800" pointer-events="none">CRUST</text></svg><div class="y6c-meta"><span class="y6c-fc">🧪 ${esc(l.comp)}</span><span class="y6c-fc">🌡️ ${esc(l.st)}</span><span class="y6c-fc">📏 ${esc(l.disc)}</span></div></div></div>
+      <div class="chips">${Y6_LAYERS.map((x,i)=>`<a class="chip ${Y6COS.lsel===i?'on':''}" onclick="Y6COS.lsel=${i};y6CosmosDraw()">${esc(x.n.split(' / ')[0])}</a>`).join('')}</div>
+      <div class="card"><b>${esc(l.n)} (${esc(l.d)})</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(l.f)}</p><p style="margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5">${esc(l.hi)}</p></div>`;
+    }else if(tb==='river'){
+      const r=Y6_RIVERS[Y6COS.rsel]||Y6_RIVERS[0];
+      const tSvg=r.tribs.map(x=>{if(x.s==='N')return `<rect x="${x.x-36}" y="${x.y-10}" width="72" height="16" rx="8" fill="rgba(120,53,15,.85)" stroke="#fcd34d" stroke-width="1"/><text x="${x.x}" y="${x.y+1.5}" text-anchor="middle" fill="#fef08a" font-size="8.5" font-weight="800">⛰️ ${esc(x.nm)}</text>`;const col=x.s==='L'?'#7dd3fc':'#fde047',ly=x.y<x.ty?x.y-6:x.y+12;return `<path d="M ${x.x} ${x.y} Q ${(x.x+x.tx)/2} ${(x.y+x.ty)/2} ${x.tx} ${x.ty}" stroke="${col}" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".92"/><circle cx="${x.x}" cy="${x.y}" r="3" fill="${col}"/><text x="${x.x}" y="${ly}" text-anchor="middle" fill="${col}" font-size="8.8" font-weight="800">${esc(x.nm)}</text>`}).join('');
+      const stSvg=r.stPts.map(sp=>`<rect x="${sp[0]-28}" y="${sp[1]-8}" width="56" height="14" rx="7" fill="rgba(8,17,54,.78)" stroke="rgba(255,255,255,.32)" stroke-width=".8"/><text x="${sp[0]}" y="${sp[1]+2}" text-anchor="middle" fill="#fff" font-size="7.8" font-weight="700">${esc(sp[2])}</text>`).join('');
+      h+=`<div class="y6c-stage riv"><div class="y6c-top"><span class="y6c-pill">🌊 ${esc(r.dir)}</span><span class="y6c-pill">📏 ${esc(r.len)}</span></div><div class="y6c-focus"><svg class="y6c-svg" viewBox="0 0 340 185"><defs><linearGradient id="y6terr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f3d2e"/><stop offset="55%" stop-color="#14532d"/><stop offset="100%" stop-color="#0c4a6e"/></linearGradient></defs><polygon points="10,162 28,22 332,22 314,162" fill="url(#y6terr)" stroke="rgba(125,211,252,.35)" stroke-width="1.3"/><polygon points="10,162 314,162 314,174 10,174" fill="#064e3b"/><polygon points="314,162 332,22 332,34 314,174" fill="#082f49"/><g transform="translate(306,40)" opacity=".92"><circle cx="0" cy="0" r="13" fill="rgba(8,17,54,.75)" stroke="#fde047" stroke-width="1"/><text x="0" y="-4" text-anchor="middle" fill="#fde047" font-size="8" font-weight="800">N</text><text x="0" y="10" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-weight="700">S</text><text x="-8" y="2.5" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-weight="700">W</text><text x="8" y="2.5" text-anchor="middle" fill="#94a3b8" font-size="6.5" font-weight="700">E</text></g>${tSvg}<path d="${r.path}" stroke="#0284c7" stroke-width="12" fill="none" stroke-linecap="round" opacity=".52"/><path d="${r.path}" stroke="#38bdf8" stroke-width="6.5" fill="none" stroke-linecap="round"/><path class="y6c-flow" d="${r.path}" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${r.origPt[0]}" cy="${r.origPt[1]}" r="5.5" fill="#fde047" stroke="#081136" stroke-width="1.5"/><text x="${Math.min(280,Math.max(46,r.origPt[0]))}" y="${Math.max(16,r.origPt[1]-9)}" text-anchor="middle" fill="#fef08a" font-size="8.5" font-weight="800">🏔️ ${esc(r.origPt[2])}</text>${stSvg}<text x="${Math.min(310,Math.max(66,r.mouthPt[0]))}" y="${r.mouthPt[1]}" text-anchor="middle" fill="#7dd3fc" font-size="8.8" font-weight="800">🌊 ${esc(r.mouthPt[2])}</text></svg><div class="y6c-meta"><span class="y6c-fc" style="color:#7dd3fc">● Left-Bank</span><span class="y6c-fc" style="color:#fde047">● Right-Bank</span><span class="y6c-fc">🌍 ${esc(r.countries)}</span></div></div></div>
+      <div class="chips">${Y6_RIVERS.map((x,i)=>`<a class="chip ${Y6COS.rsel===i?'on':''}" onclick="Y6COS.rsel=${i};y6CosmosDraw()">${esc(x.n.split(' / ')[0])}</a>`).join('')}</div>
+      <div class="card"><b>${esc(r.n)} (${esc(r.dir)})</b><p style="margin:5px 0 0;font-size:12.5px;line-height:1.5"><b>States:</b> ${esc(r.states)} · <b>Countries:</b> ${esc(r.countries)}<br><b style="color:#0284c7">Left-Bank:</b> ${esc(r.lTxt)}<br><b style="color:#b45309">Right-Bank:</b> ${esc(r.rTxt)}</p><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(r.f)}</p><p style="margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5">${esc(r.hi)}</p></div>`;
     }else{
-      const cur=Y6_LAYERS[Y6COS.lsel]||Y6_LAYERS[0];
-      h+=`<div class="y6-earth-box">${Y6_LAYERS.map((l,i)=>`<div class="y6-layer ${Y6COS.lsel===i?'act':''}" style="background:${l.bg}" onclick="Y6COS.lsel=${i};y6CosmosDraw()"><span>${esc(l.n)}</span><small>${esc(l.d)}</small></div>`).join('')}</div>
-      <div class="card"><b>${esc(cur.n)} (${esc(cur.d)})</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(cur.f)}</p></div>`;
+      const mt=Y6_MTNS[Y6COS.msel]||Y6_MTNS[0],pct=Math.max(36,Math.min(100,Math.round(mt.h/8849*100))),topY=Math.round(152-pct*1.18);
+      h+=`<div class="y6c-stage mtn"><div class="y6c-stars"></div><div class="y6c-top"><span class="y6c-pill">🏔️ ${esc(mt.range)}</span><span class="y6c-pill">📍 ${esc(mt.state)}</span></div><div class="y6c-focus"><svg class="y6c-svg" viewBox="0 0 340 185"><defs><linearGradient id="y6mL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${mt.snow?'#e2e8f0':'#86efac'}"/><stop offset="45%" stop-color="${mt.snow?'#64748b':'#15803d'}"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="y6mR" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${mt.snow?'#94a3b8':'#16a34a'}"/><stop offset="50%" stop-color="${mt.snow?'#334155':'#14532d'}"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><polygon points="10,162 84,82 156,162" fill="#1e293b" opacity=".68"/><polygon points="200,162 276,92 332,162" fill="#1e293b" opacity=".65"/><g class="y6c-cld" opacity=".42" fill="#e0f2fe"><ellipse cx="76" cy="64" rx="26" ry="8"/><ellipse cx="268" cy="54" rx="28" ry="8"/></g><polygon points="74,162 170,${topY} 170,162" fill="url(#y6mL)"/><polygon points="170,${topY} 268,162 170,162" fill="url(#y6mR)"/>${mt.snow?`<polygon points="170,${topY} 142,${topY+36} 156,${topY+30} 170,${topY+40} 184,${topY+30} 198,${topY+36}" fill="#ffffff" opacity=".95"/>`:''}<ellipse cx="170" cy="164" rx="135" ry="10" fill="rgba(2,6,23,.55)"/><line x1="292" y1="${topY}" x2="292" y2="162" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 3"/><line x1="170" y1="${topY}" x2="292" y2="${topY}" stroke="#fde047" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/><circle cx="170" cy="${topY}" r="4.5" fill="#fde047"/><rect x="242" y="${Math.max(18,topY-14)}" width="88" height="22" rx="11" fill="#ffd400"/><text x="286" y="${Math.max(33,topY+1)}" text-anchor="middle" fill="#081136" font-size="11" font-weight="800">${mt.h.toLocaleString()} m</text><text x="170" y="178" text-anchor="middle" fill="#bae6fd" font-size="10" font-weight="800">📍 ${esc(mt.state)} • ${esc(mt.range)}</text></svg><div class="y6c-meta"><span class="y6c-fc">⛰️ ${mt.h.toLocaleString()} m</span><span class="y6c-fc">📍 ${esc(mt.state)}</span><span class="y6c-fc">⭐ ${esc(mt.tag)}</span></div></div></div>
+      <div class="chips">${Y6_MTNS.map((x,i)=>`<a class="chip ${Y6COS.msel===i?'on':''}" onclick="Y6COS.msel=${i};y6CosmosDraw()">${esc(x.n.split(' / ')[0])}</a>`).join('')}</div>
+      <div class="card"><b>${esc(mt.n)} (${mt.h.toLocaleString()} m)</b><p style="margin:6px 0 0;font-size:13px;line-height:1.5">${esc(mt.f)}</p><p style="margin:6px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5">${esc(mt.hi)}</p></div>`;
     }
     el.innerHTML=h;
   };
   window.y6CosmosView=async function(){
     setTimeout(y6CosmosDraw,0);
-    return wrap(back+`<h2 class="pageTitle">🪐 3D Science GK Explorer</h2><p class="mu" style="font-size:12px">Tap any planet or Earth layer for SSC / Railway exam facts.</p><div id="y6cos"></div>`);
+    return wrap(back+`<h2 class="pageTitle">🪐 3D Science &amp; Geography Explorer</h2><p class="mu" style="font-size:12px">Tap any Planet, Earth Layer, River, or Mountain Peak for its 3D visual &amp; exam facts.</p><div id="y6cos"></div>`);
   };
 
   // --- 6. Animated Result Reveal (Mock Test) ---
