@@ -760,6 +760,34 @@ input,textarea,select,[contenteditable="true"]{user-select:text!important;-webki
 .yrec-chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Formula table */
 .yftbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.yftbl td,.yftbl th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+
+/* === Paid PDF Logs (Admin Panel) === */
+.plog-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.plog-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.plog-chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;touch-action:manipulation}
+.plog-chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plog-card{border-left:4px solid #2563eb;margin:0 0 9px;padding:11px 12px}
+.plog-card.dl{border-left-color:#16a34a}
+.plog-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.plog-batch{display:inline-block;font-size:11px;font-weight:800;color:#1d4ed8;background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.22);border-radius:999px;padding:2px 8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plog-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.plog-badge.dl{color:#15803d;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.28)}
+.plog-badge.onl{color:#1d4ed8;background:rgba(37,99,235,.10);border:1px solid rgba(37,99,235,.25)}
+.plog-ttl{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 4px;line-height:1.35;word-break:break-word}
+.plog-stu{font-size:12.5px;color:var(--mu);margin:0 0 6px;line-height:1.35;word-break:break-word}
+.plog-stu b{color:var(--ink);font-weight:700}
+.plog-bot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plog-time{font-size:11.5px;color:var(--mu)}
+.plog-act{display:flex;align-items:center;gap:6px}
+.plog-cnt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#1e3a8a;background:rgba(30,58,138,.10);border:1px solid rgba(30,58,138,.22);border-radius:999px;padding:3px 9px}
+.plog-cnt.hot{color:#b45309;background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.36)}
+.plog-del{border:1px solid var(--line);background:transparent;color:var(--mu);border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer;line-height:1.2;touch-action:manipulation}
+:root[data-theme="dark"] .plog-chip.on{background:#3b82f6;border-color:#3b82f6;color:#fff}
+:root[data-theme="dark"] .plog-batch{color:#93c5fd;background:rgba(59,130,246,.18);border-color:rgba(147,197,253,.28)}
+:root[data-theme="dark"] .plog-badge.dl{color:#86efac;background:rgba(34,197,94,.18);border-color:rgba(134,239,172,.30)}
+:root[data-theme="dark"] .plog-badge.onl{color:#93c5fd;background:rgba(59,130,246,.18);border-color:rgba(147,197,253,.30)}
+:root[data-theme="dark"] .plog-cnt{color:#bfdbfe;background:rgba(59,130,246,.20);border-color:rgba(147,197,253,.30)}
+:root[data-theme="dark"] .plog-cnt.hot{color:#fcd34d;background:rgba(245,158,11,.22);border-color:rgba(252,211,77,.35)}
 </style>
 <script>try{var h=document.documentElement,f=JSON.parse(localStorage.getItem('ysh_readFont')||'100'),m=JSON.parse(localStorage.getItem('ysh_readMode')||'"normal"');h.style.setProperty('--yz',f/100);if(m!='normal')h.setAttribute('data-read',m)}catch(e){}</script>
 <style id="w5css">
@@ -1244,7 +1272,7 @@ button.s:not(.mtop button.s):active{
 :root[data-theme="dark"][data-y6acc="violet"]{--ac:#a78bfa}
 :root[data-theme="dark"][data-y6acc="crimson"]{--ac:#f87171}
 :root[data-theme="dark"][data-y6acc="amber"]{--ac:#fbbf24}
-:root[data-y6card="glass"] .card,:root[data-y6card="glass"] .tile{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);background:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.55)!important}
+:root[data-y6card="glass"] .card,:root[data-y6card="glass"] .tile{background:rgba(255,255,255,.84)!important;border-color:rgba(255,255,255,.55)!important}
 :root[data-theme="dark"][data-y6card="glass"] .card,:root[data-theme="dark"][data-y6card="glass"] .tile{background:rgba(15,23,54,.68)!important;border-color:rgba(148,163,184,.28)!important}
 :root[data-y6card="flat"] .card,:root[data-y6card="flat"] .tile{box-shadow:none!important}
 :root[data-y6dens="compact"] .card{padding:10px 12px;margin:7px 0;border-radius:12px}
@@ -4454,6 +4482,7 @@ async pdf(l,t,ext=true){let u=decodeURIComponent(l).trim();const ti=decodeURICom
  let fn=(ti.replace(/[\\/:*?"<>|]/g,'_').trim()||'Yash Study Hub PDF');if(!/\.pdf$/i.test(fn))fn+='.pdf';
  const native=!id;
  window.CUR_PDF={url:u,dl,src,gv,title:ti,paid:!ext,native};window.pdfLoaded=false;clearTimeout(window.pdfT);
+ if(!ext&&typeof pdfLogTrack==='function'){const _bc=window._curBatchCtx||{};pdfLogTrack('open',{paid:true,id:typeof dlIdFor==='function'?dlIdFor(u):'',url:u,title:ti||'PDF',bid:_bc.bid||'',btitle:_bc.btitle||''});}
  if(native){
   setTimeout(()=>{if(typeof pdfNativeLoad==='function')pdfNativeLoad(u,gv,ext)},40);
   return wrap(`<div class="pdfhd"><a href="javascript:history.back()" title="Back"><span class="material-icons">arrow_back</span></a><b>${esc(ti)}</b><a id="dlvz1" title="Zoom out" style="display:none" onclick="dlZoom(-0.25)"><span class="material-icons">zoom_out</span></a><a id="dlvz2" title="Zoom in" style="display:none" onclick="dlZoom(0.25)"><span class="material-icons">zoom_in</span></a><a id="pdfdlb" title="Download in Web / वेब में डाउनलोड करें" onclick="dlSaveCurrent(this)"><span class="material-icons">download</span></a><a title="Bookmark page / पेज बुकमार्क करें" onclick="zPmOpen(false)"><span class="material-icons">bookmark_add</span></a><a title="Reload" onclick="pdfReload()"><span class="material-icons">refresh</span></a></div>
@@ -4475,7 +4504,7 @@ async batch(id){
  const d=await db.doc('batches/'+id).get();if(!d.exists)return wrap(back+empty);const b=d.data();let exp=null;
  if(b.price>0){const r=await bchk(id,ls.get('code_'+id)||'');
   if(!r.granted)return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2>`+lockedView(b,id,r));
-  exp=r.exp||null;const _ems=exp?exp.getTime():0;window._curBatchCtx={bid:id,expMs:_ems};if(_ems>0)ls.set('bexp_'+id,String(_ems));}
+  exp=r.exp||null;const _ems=exp?exp.getTime():0;window._curBatchCtx={bid:id,btitle:String(b.title||''),expMs:_ems};if(_ems>0)ls.set('bexp_'+id,String(_ems));}
  let welc='';
  if(b.price>0&&!ls.get(bKey('bunl_',id))){ls.set(bKey('bunl_',id),'1');welc=`<div class="ysh-welc"><span class="ico">🎉</span><div><b>Batch Unlocked! / बैच अनलॉक हो गया!</b><small>Welcome! All PDFs and mock tests are ready below.</small></div></div>`;setTimeout(()=>{try{if(typeof yCelebrate==='function')yCelebrate()}catch(e){}},120)}
  const mo=b.mockOnly===true;
@@ -4748,14 +4777,14 @@ function confirmSubmit(){if(T.done)return;const un=T.ans.filter(a=>a===null).len
 function addMonthsEnd(base,m){const b=new Date(base),ty=b.getFullYear(),tm=b.getMonth()+m,last=new Date(ty,tm+1,0).getDate();return new Date(ty,tm,Math.min(b.getDate(),last),23,59,59,999)}
 function admDefault(bid){return (window.ADM&&ADM[bid])||0}
 
-const ADT=[['stats','Stats'],['grants','Grants'],['batches','Batches'],['pdfs','PDFs'],['videos','Videos'],['mocks','Mock Tests'],['free','Free MCQs'],['attempts','Attempts'],['branding','Branding'],['banners','Banners'],['notify','Notify'],['queries','Queries']];
+const ADT=[['stats','Stats'],['grants','Grants'],['batches','Batches'],['pdfs','PDFs'],['videos','Videos'],['mocks','Mock Tests'],['free','Free MCQs'],['attempts','Attempts'],['pdflogs','PDF Logs'],['branding','Branding'],['banners','Banners'],['notify','Notify'],['queries','Queries']];
 const $v=id=>(document.getElementById(id)||{}).value||'';
 async function adminPage(){
  if(!isAdminUser()){const u=auth.currentUser;if(u&&String(u.email).toLowerCase()==ADMIN_EMAIL&&!u.emailVerified)return wrap(back+admVerifyHtml(u.email));return wrap(back+'<div class="card">This page is for the admin only. / यह पेज केवल एडमिन के लिए है।</div>')}
  const t=window.ADTAB||'stats';if(t!='branding')window.ADOK=0;
  const bar=`<div class="adbar"><div class="adt">Admin Panel</div><div class="adtabs">${ADT.map(x=>`<a class="${x[0]==t?'on':''}" onclick="ADTAB='${x[0]}';route()">${x[1]}</a>`).join('')}</div></div>`;
  if(t=='grants')return wrap(bar)+await adminGrantsPage();
- return wrap(bar+await ({videos:admContent,pdfs:admContent,queries:admQueries,banners:admBanners,notify:admNotify,stats:admStats,batches:admBatches,mocks:admMocks,attempts:admAttempts,branding:admBranding,free:admFree}[t])(t));
+ return wrap(bar+await ({videos:admContent,pdfs:admContent,queries:admQueries,banners:admBanners,notify:admNotify,stats:admStats,batches:admBatches,mocks:admMocks,attempts:admAttempts,pdflogs:admPdfLogs,branding:admBranding,free:admFree}[t])(t));
 }
 async function admAdd(col,d,mark){try{await db.collection(col).add({...d,createdAt:firebase.firestore.FieldValue.serverTimestamp()});if(mark)await db.doc('appConfig/main').set({[mark]:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});try{fqClear()}catch(e){}toast('Saved ✅');route()}catch(e){alert('Could not save / सेव नहीं हुआ: '+e.message)}}
 async function admDel(col,id){if(!confirm('Delete? / हटाएँ?'))return;try{await db.collection(col).doc(id).delete();try{fqClear()}catch(e){}route()}catch(e){alert(e.message)}}
@@ -5230,6 +5259,182 @@ function admParseMcq(t){const sp=x=>{const i=x.indexOf('||');return i<0?[x.trim(
   else if(q&&(m=l.match(/^ANS\s*[:.)]?\s*([A-D])/i)))q.c='ABCD'.indexOf(m[1].toUpperCase());
   else if(q&&(m=l.match(/^EXP\s*[:.)]\s*(.*)$/i)))[q.e,q.eh]=sp(m[1])}
  push();return{out,err}}
+
+/* === Paid Batch PDF Activity Tracking (1 doc / student / PDF + Offline Queue) === */
+function _pdfLogKey(info){
+ const raw=String((info&&info.id)||(typeof dlIdFor==='function'&&info&&info.url?dlIdFor(info.url):'')||'').replace(/[^a-zA-Z0-9_-]/g,'');
+ if(raw)return raw.slice(0,80);
+ let h=5381,str=String((info&&info.url)||(info&&info.title)||'pdf');
+ for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;
+ return ('p'+h.toString(36)+'_'+str.length).slice(0,80);
+}
+function _pdfLogQueuePush(item){
+ try{
+  const q=Array.isArray(J.get('pdfLogQ',[]))?J.get('pdfLogQ',[]):[];
+  const ex=q.find(x=>x.pdfId===item.pdfId&&x.uid===item.uid);
+  if(ex){
+   ex.inc=(+ex.inc||0)+(+item.inc||0);
+   if(item.downloaded)ex.downloaded=true;
+   if(item.lastAction)ex.lastAction=item.lastAction;
+   if(item.batchId)ex.batchId=item.batchId;
+   if(item.batchTitle)ex.batchTitle=item.batchTitle;
+   if(item.pdfTitle)ex.pdfTitle=item.pdfTitle;
+  }else{
+   q.push(item);
+  }
+  J.set('pdfLogQ',q.slice(-40));
+ }catch(e){}
+}
+async function _pdfLogWriteOne(item){
+ if(!db||!auth||!auth.currentUser)return false;
+ const u=auth.currentUser;
+ if(item.uid&&item.uid!==u.uid)return true;
+ const docId=(u.uid+'_'+item.pdfId).slice(0,160);
+ const inc=Math.max(0,Math.min(500,parseInt(item.inc,10)||0));
+ const payload={
+  uid:u.uid,
+  studentEmail:String(item.studentEmail||u.email||'').trim().toLowerCase().slice(0,200),
+  studentName:String(item.studentName||J.get('stuName','')||u.displayName||'').trim().slice(0,100),
+  batchId:String(item.batchId||'').trim().slice(0,80),
+  batchTitle:String(item.batchTitle||'').trim().slice(0,160),
+  pdfId:String(item.pdfId||'').slice(0,80),
+  pdfTitle:String(item.pdfTitle||'Paid PDF').trim().slice(0,240),
+  openCount:firebase.firestore.FieldValue.increment(inc),
+  lastAction:item.lastAction==='download'?'download':'open',
+  lastOpenedAt:firebase.firestore.FieldValue.serverTimestamp()
+ };
+ if(item.downloaded===true)payload.downloaded=true;
+ await db.collection('pdfLogs').doc(docId).set(payload,{merge:true});
+ return true;
+}
+function pdfLogTrack(action,info){
+ try{
+  if(!info||info.paid!==true)return;
+  const u=auth&&auth.currentUser;if(!u)return;
+  const pdfId=_pdfLogKey(info);
+  const item={
+   uid:u.uid,
+   studentEmail:String(u.email||'').trim().toLowerCase().slice(0,200),
+   studentName:String(J.get('stuName','')||u.displayName||'').trim().slice(0,100),
+   batchId:String(info.bid||'').trim().slice(0,80),
+   batchTitle:String(info.btitle||'').trim().slice(0,160),
+   pdfId,
+   pdfTitle:String(info.title||'Paid PDF').trim().slice(0,240),
+   inc:action==='download'?0:1,
+   downloaded:action==='download'?true:false,
+   lastAction:action==='download'?'download':'open'
+  };
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){
+   _pdfLogQueuePush(item);
+   return;
+  }
+  _pdfLogWriteOne(item).catch(()=>{_pdfLogQueuePush(item)});
+ }catch(e){}
+}
+async function pdfLogFlush(){
+ try{
+  if(window._pdfLogFlushing||!auth||!auth.currentUser||!db)return;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false)return;
+  const q=Array.isArray(J.get('pdfLogQ',[]))?J.get('pdfLogQ',[]):[];
+  if(!q.length)return;
+  window._pdfLogFlushing=true;
+  const rem=[];
+  for(const item of q){
+   try{await _pdfLogWriteOne(item)}catch(e){rem.push(item)}
+  }
+  J.set('pdfLogQ',rem);
+ }catch(e){}finally{window._pdfLogFlushing=false}
+}
+if(typeof window!=='undefined'&&!window._pdfLogOnlineBound){
+ window._pdfLogOnlineBound=true;
+ window.addEventListener('online',()=>{try{pdfLogFlush()}catch(e){}});
+}
+function _plogAgo(ts){
+ try{
+  const ms=typeof tsMs==='function'?tsMs(ts):(ts&&ts.toMillis?ts.toMillis():(+ts||0));
+  if(!ms)return 'Just now';
+  const d=Math.max(0,Math.floor((Date.now()-ms)/1000));
+  if(d<60)return 'Just now';
+  if(d<3600)return Math.floor(d/60)+'m ago';
+  if(d<86400)return Math.floor(d/3600)+'h ago';
+  if(d<604800)return Math.floor(d/86400)+'d ago';
+  return new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ }catch(e){return ''}
+}
+function _admPdfLogsHtml(rows,f){
+ const dlC=rows.filter(x=>x.downloaded===true).length;
+ const hotC=rows.filter(x=>(+x.openCount||0)>=5).length;
+ const vis=f==='dl'?rows.filter(x=>x.downloaded===true):f==='hot'?rows.filter(x=>(+x.openCount||0)>=5):rows;
+ const chips=`<div class="plog-chips">`
+  +`<button type="button" class="plog-chip ${f==='all'?'on':''}" onclick="admPdfLogFilter('all')">All (${rows.length})</button>`
+  +`<button type="button" class="plog-chip ${f==='dl'?'on':''}" onclick="admPdfLogFilter('dl')">📥 Downloaded (${dlC})</button>`
+  +`<button type="button" class="plog-chip ${f==='hot'?'on':''}" onclick="admPdfLogFilter('hot')">🔥 Opened 5+ (${hotC})</button>`
+  +`</div>`;
+ const body=vis.length?vis.map(x=>{
+  const isDl=x.downloaded===true;
+  const cnt=+x.openCount||0;
+  const isHot=cnt>=5;
+  const sName=String(x.studentName||(x.studentEmail&&window._admStuName&&window._admStuName[x.studentEmail])||'').trim();
+  const bLbl=String(x.batchTitle||x.batchId||'Paid Batch').trim();
+  return `<div class="card plog-card ${isDl?'dl':''}">`
+   +`<div class="plog-top">`
+   +`<span class="plog-batch">📚 ${esc(bLbl)}</span>`
+   +`<span class="plog-badge ${isDl?'dl':'onl'}">${isDl?'📥 Downloaded':'🌐 Online Only'}</span>`
+   +`</div>`
+   +`<div class="plog-ttl">📄 ${esc(x.pdfTitle||'Paid PDF')}</div>`
+   +`<div class="plog-stu">👤 ${sName?`<b>${esc(sName)}</b> · `:''}${esc(x.studentEmail||'')}</div>`
+   +`<div class="plog-bot">`
+   +`<span class="plog-time">Last opened: ${esc(_plogAgo(x.lastOpenedAt))}</span>`
+   +`<span class="plog-act">`
+   +`<span class="plog-cnt ${isHot?'hot':''}">👁️ ${cnt}× opens</span>`
+   +`<button type="button" class="plog-del" title="Delete log" onclick="admDelPdfLog('${esc(x.id)}')">🗑️</button>`
+   +`</span>`
+   +`</div>`
+   +`</div>`;
+ }).join(''):`<div class="card"><p class="mu" style="margin:0">No matching Paid PDF logs for this filter.</p></div>`;
+ return chips+body;
+}
+function admPdfLogFilter(f){
+ window._admPdfF=f||'all';
+ const box=document.getElementById('admPdfLogsBox');
+ if(box&&Array.isArray(window._admPdfRows))box.innerHTML=_admPdfLogsHtml(window._admPdfRows,window._admPdfF);
+}
+async function admDelPdfLog(id){
+ if(!id||!confirm('Delete this PDF log entry?'))return;
+ try{
+  await db.collection('pdfLogs').doc(id).delete();
+  if(Array.isArray(window._admPdfRows))window._admPdfRows=window._admPdfRows.filter(x=>x.id!==id);
+  admPdfLogFilter(window._admPdfF||'all');
+  toast('Deleted ✅');
+ }catch(e){alert('Could not delete: '+e.message)}
+}
+async function admPdfLogs(){
+ let rows;
+ try{
+  rows=await list(db.collection('pdfLogs').orderBy('lastOpenedAt','desc').limit(30));
+ }catch(e){
+  return `<p class="err">Could not load PDF logs: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`;
+ }
+ window._admPdfRows=rows;
+ window._admPdfF=window._admPdfF||'all';
+ if(!rows.length){
+  return `<div class="plog-bar"><span class="mu" style="font-size:12px">Paid Batch PDF activity • 1 record per student per PDF</span><button class="s" title="Refresh" onclick="route()">🔄</button></div><div class="card"><p class="mu" style="margin:0">No Paid Batch PDF activity recorded yet. When a Paid Batch student opens or downloads a Paid PDF, it will appear here automatically.</p></div>`;
+ }
+ window._admStuName=window._admStuName||{};
+ const needEm=[...new Set(rows.filter(x=>!x.studentName&&x.studentEmail&&window._admStuName[x.studentEmail]===undefined).map(x=>x.studentEmail))];
+ if(needEm.length){
+  await Promise.all(needEm.map(async em=>{
+   try{
+    const sn=await db.collection('students').where('email','==',em).limit(1).get();
+    const sd=sn.docs[0]?sn.docs[0].data()||{}:{};
+    window._admStuName[em]=String(sd.name||sd.displayName||sd.studentName||'').trim();
+   }catch(e){window._admStuName[em]=''}
+  }));
+ }
+ return `<div class="plog-bar"><span class="mu" style="font-size:12px">Paid Batch PDF activity • latest ${rows.length} records</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
+  +`<div id="admPdfLogsBox">${_admPdfLogsHtml(rows,window._admPdfF)}</div>`;
+}
+
 async function admAttempts(){
  let a;try{a=await list(db.collection('mockTestAttempts').orderBy('submittedAt','desc').limit(10))}catch(e){return `<p class="err">Could not load attempts: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`}
  if(!a.length)return `<p class="mu">No mock test attempts yet.</p><button class="s" onclick="route()">🔄 Refresh</button>`;
@@ -6196,6 +6401,7 @@ auth.onAuthStateChanged(async u=>{
  window.NEEDSETUP=false;
  try{if(pr.status=='fulfilled'){const sn=pr.value,d=sn.exists?sn.data():null;
   if(!d||!d.profileComplete){window.NEEDSETUP=true;window.SPROF=d||{}}else if(d.name)J.set('stuName',String(d.name).trim());
+  setTimeout(()=>{try{if(typeof pdfLogFlush==='function')pdfLogFlush()}catch(e){}},1200);
   if(isAdminUser()){const dt=d&&typeof d.adminGhToken==='string'?d.adminGhToken.trim():'';if(dt)ghTokSet(dt);else if(ghTok())db.doc('students/'+u.uid).set({adminGhToken:ghTok()},{merge:true}).catch(()=>{})}
   if(d)actPing(u.uid)}}catch(e){}
  if(!window.NEEDSETUP&&!location.hash)location.hash='#/home';
@@ -6494,7 +6700,8 @@ async function dlSaveCurrent(btn){
     }
    }
   }catch(e){}
-  const _ctx=cur.paid&&window._curBatchCtx?window._curBatchCtx:{};await dlPut({id,title:cur.title||'PDF',url:cur.url,src:cur.src,paid:!!cur.paid,bid:_ctx.bid||'',expMs:_ctx.expMs||0,mode,blob,size,savedAt:Date.now()});
+  const _ctx=cur.paid&&window._curBatchCtx?window._curBatchCtx:{};await dlPut({id,title:cur.title||'PDF',url:cur.url,src:cur.src,paid:!!cur.paid,bid:_ctx.bid||'',btitle:_ctx.btitle||'',expMs:_ctx.expMs||0,mode,blob,size,savedAt:Date.now()});
+  if(cur.paid&&typeof pdfLogTrack==='function')pdfLogTrack('download',{paid:true,id,url:cur.url,title:cur.title||'PDF',bid:_ctx.bid||'',btitle:_ctx.btitle||''});
   if(btn){btn.innerHTML='<span class="material-icons" style="color:var(--yel)">download_done</span>'}
   dlPopup(cur.title||'PDF',false,mode==='blob');
  }catch(e){
@@ -6598,6 +6805,7 @@ async function dlOpenView(id){
   const rec=await dlGet(id);
   if(!rec){box.innerHTML='<div class="card"><p class="mu">PDF not found in Downloads. / PDF डाउनलोड्स में नहीं मिली।</p><a class="btnlink" href="#/downloads">← Back to Downloads</a></div>';return}
   if(dlIsExpired(rec)){await dlDel(id).catch(()=>{});box.innerHTML=`<div class="card" style="text-align:center;padding:20px"><div style="font-size:36px;margin-bottom:6px">⏳</div><b>Batch Validity Expired / बैच की वैधता समाप्त हो गई है</b><p class="mu" style="margin:8px 0 12px">Your paid batch access has expired, so this saved PDF has been removed. Renew your batch to continue reading.<br>आपके पेड बैच की वैधता समाप्त हो गई है। पढ़ने के लिए बैच रिन्यू करें।</p><a class="p" style="display:inline-block;text-decoration:none;padding:9px 16px;border-radius:10px" href="#/${rec.bid?'batch/'+esc(rec.bid):'batches'}">Renew Batch →</a></div>`;return}
+  if(rec.paid&&typeof pdfLogTrack==='function')pdfLogTrack('open',{paid:true,id:rec.id||id,url:rec.url||'',title:rec.title||'PDF',bid:rec.bid||'',btitle:rec.btitle||''});
   if(tt)tt.textContent=rec.title||'PDF';
   if(rec.mode==='blob'&&rec.blob){
    box.innerHTML='<p class="mu" style="padding:16px;text-align:center">Rendering PDF… / PDF खुल रही है…</p>';
