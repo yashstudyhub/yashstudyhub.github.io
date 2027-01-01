@@ -2092,18 +2092,33 @@ function yTypMount(scope,meta){yTypInit(scope,meta);setTimeout(yTypDraw,0)}
 function yTypList(){if(YT.scope==='ahc')return YT.lvl==='All'?YTP_AHC:YTP_AHC.filter(p=>p.level===YT.lvl);return YT.lang=='hi'?YTP_HI:YTP_GEN}
 function yTypCur(){const arr=yTypList();return arr[YT.idx%arr.length]||arr[0]}
 function yTypNorm(s){return String(s||'').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-')}
-function yTypStart(){if(!YT||YT.run||YT.done)return;YT.run=true;YT.t0=Date.now();YT.t1=0;clearInterval(YT.iv);YT.iv=setInterval(()=>{if(!YT||!YT.run)return;const el=Math.floor((Date.now()-YT.t0)/1000);YT.left=Math.max(0,YT.mins*60-el);const te=document.getElementById('ytypT');if(te)te.textContent=fmtT(YT.left);if(YT.left<=0)yTypFinish()},250)}
+function yTypStart(){if(!YT||YT.run||YT.done)return;YT.run=true;YT.t0=Date.now();YT.t1=0;const sb=document.getElementById('ytypSub');if(sb)sb.style.display='';clearInterval(YT.iv);YT.iv=setInterval(()=>{if(!YT||!YT.run)return;const el=Math.floor((Date.now()-YT.t0)/1000);YT.left=Math.max(0,YT.mins*60-el);const te=document.getElementById('ytypT');if(te)te.textContent=fmtT(YT.left);if(YT.left<=0)yTypFinish()},250)}
 function yTypSavePaidAttempt(st,p){
  try{
   if(!YT||!YT.scope||YT.scope==='free'||!auth||!auth.currentUser||!db)return;
+  const u=auth.currentUser;
+  const em=String(u.email||'').trim().slice(0,200);
+  if(!em)return;
+  const ctx=window._curBatchCtx||{};
   const cut=(v,n)=>String(v||'').trim().slice(0,n||100);
-  const nm=cut(J.get('stuName','')||auth.currentUser.displayName||'',100);
-  const bLbl=cut(YT.batchTitle||(YT.scope==='ahc'?'AHC RO/ARO Mains 2026':'Paid Batch'),75);
-  const tid=cut('typing_'+(YT.batchId||YT.scope)+'_'+(p&&p.id?p.id:'p1'),100);
+  const bid=cut(YT.batchId||ctx.bid||YT.scope,100);
+  const bLbl=cut(YT.batchTitle||ctx.btitle||(YT.scope==='ahc'?'AHC RO/ARO Mains 2026':'Paid Batch'),75);
+  const nm=cut(J.get('stuName','')||u.displayName||'',100);
+  const tid=cut('typing_'+bid+'_'+(p&&p.id?p.id:'p1'),100);
   const ttl=cut(((p&&p.title)||'Typing Passage')+' | '+st.netWpm+' Net WPM | '+st.acc+'% acc | '+st.marks+'/50 | '+(st.qual?'QUALIFIED':'BELOW GATE'),300);
   const scInt=Math.min(500,Math.max(0,Math.round((+st.marks||0)*10)));
-  const rec=Object.assign({studentEmail:auth.currentUser.email,mockTestId:tid,mockTestTitle:ttl,score:scInt,total:500,answers:[],submittedAt:firebase.firestore.FieldValue.serverTimestamp()},nm?{studentName:nm}:{},{subject:cut(bLbl+' › Typing Test',100),folderId:cut(YT.batchId||YT.scope,100)});
-  db.collection('mockTestAttempts').add(rec).catch(()=>{});
+  const base={studentEmail:em,mockTestId:tid,mockTestTitle:ttl,score:scInt,total:500,answers:[],submittedAt:firebase.firestore.FieldValue.serverTimestamp()};
+  const full=Object.assign({},base,nm?{studentName:nm}:{},{subject:cut(bLbl+' › Typing Test',100),folderId:bid});
+  YT._syncState='saving';YT._syncMsg='';
+  const setSt=(txt,ok)=>{
+   YT._syncState=ok?'saved':'err';YT._syncMsg=txt;
+   const el=document.getElementById('ytypSync');if(el){el.textContent=txt;el.style.color=ok?'var(--okc,#15803d)':'#b45309';}
+  };
+  db.collection('mockTestAttempts').add(full)
+   .then(()=>setSt('☁️ Attempt synced with Admin Panel',true))
+   .catch(()=>db.collection('mockTestAttempts').add(base)
+    .then(()=>setSt('☁️ Attempt synced with Admin Panel',true))
+    .catch(err=>setSt('⚠️ Sync failed: '+(err&&err.message?err.message:'check internet'),false)));
  }catch(e){}
 }
 function yTypFinish(){if(!YT||YT.done)return;YT.run=false;YT.done=true;YT.t1=Date.now();clearInterval(YT.iv);const st=yTypStats(),p=yTypCur();const bk=YT.scope==='ahc'?'typBestAhc':'typBest';const best=J.get(bk,0);if(st.netWpm>best)J.set(bk,st.netWpm);if(YT.scope==='ahc'){const dn=J.get('typDone',{});dn[p.id]=Math.max(dn[p.id]||0,st.netWpm);J.set('typDone',dn)}if(YT.scope&&YT.scope!=='free')yTypSavePaidAttempt(st,p);if(st.qual)yCelebrate(YT.scope==='ahc'?'⌨️ AHC Qualified: '+st.netWpm+' Net WPM · '+st.marks+'/50!':'⌨️ Great typing: '+st.netWpm+' WPM!');yTypDraw()}
@@ -2164,7 +2179,7 @@ function yTypDraw(){
  yTypInit();el.style.setProperty('--yt-fs',(YT.fs||16)+'px');
  const ahc=YT.scope==='ahc',best=J.get(ahc?'typBestAhc':'typBest',0),arr=yTypList(),p=yTypCur(),dn=J.get('typDone',{}),st=YT.done?yTypStats():null;
  const opts=arr.map((x,i)=>`<option value="${i}" ${i===(YT.idx%arr.length)?'selected':''}>${ahc&&dn[x.id]?'✓ ':''}${esc(x.title)} [${x.level} • ${x.words}w]</option>`).join('');
- const resHtml=YT.done&&st?`<div class="ytyp-res ${st.qual?'pass':'fail'}"><b>${ahc?(st.qual?'✅ QUALIFIED — AHC RO/ARO 2026 Standard! / उत्तीर्ण':'⚠️ NEEDS PRACTICE — Target: ≥25 Net WPM & ≥25/50 Marks'):(st.qual?'✅ Great Typing! / शानदार टाइपिंग!':'✅ Test Complete! Keep practising for higher speed & accuracy.')}</b><br><small class="mu">Net WPM: <b>${st.netWpm}</b> · Gross: <b>${st.grossWpm}</b> · Correct: <b style="color:var(--okc)">${st.ok}</b> · Errors: <b style="color:var(--bad)">${st.bad}</b> · Keystrokes: <b>${st.keys}</b> · Backspaces: <b>${YT.bs}</b>${ahc?` · Est. Marks: <b>${st.marks} / 50</b>`:''}</small>${st.errs.length?`<div class="ytyp-merr"><b>Mistake Review (First ${st.errs.length} errors):</b><table><tr><th>#</th><th>Expected</th><th>You Typed</th></tr>${st.errs.map(r=>`<tr><td>${r.n}</td><td style="color:var(--okc);font-weight:700">${esc(r.exp)}</td><td style="color:var(--bad);font-weight:700">${esc(r.got)}</td></tr>`).join('')}</table></div>`:'<p style="color:var(--okc);font-weight:700;margin:6px 0 0;font-size:12px">🎯 Zero Mistakes! 100% Accuracy!</p>'}</div>`:'';
+ const resHtml=YT.done&&st?`<div class="ytyp-res ${st.qual?'pass':'fail'}"><b>${ahc?(st.qual?'✅ QUALIFIED — AHC RO/ARO 2026 Standard! / उत्तीर्ण':'⚠️ NEEDS PRACTICE — Target: ≥25 Net WPM & ≥25/50 Marks'):(st.qual?'✅ Great Typing! / शानदार टाइपिंग!':'✅ Test Complete! Keep practising for higher speed & accuracy.')}</b><br><small class="mu">Net WPM: <b>${st.netWpm}</b> · Gross: <b>${st.grossWpm}</b> · Correct: <b style="color:var(--okc)">${st.ok}</b> · Errors: <b style="color:var(--bad)">${st.bad}</b> · Keystrokes: <b>${st.keys}</b> · Backspaces: <b>${YT.bs}</b>${ahc?` · Est. Marks: <b>${st.marks} / 50</b>`:''}</small>${ahc?`<div id="ytypSync" style="font-size:11.5px;font-weight:700;margin-top:5px;color:${YT._syncState==='saved'?'var(--okc,#15803d)':YT._syncState==='err'?'#b45309':'var(--mu)'}">${YT._syncMsg||(YT._syncState==='saving'?'☁️ Saving attempt…':'')}</div>`:''}${st.errs.length?`<div class="ytyp-merr"><b>Mistake Review (First ${st.errs.length} errors):</b><table><tr><th>#</th><th>Expected</th><th>You Typed</th></tr>${st.errs.map(r=>`<tr><td>${r.n}</td><td style="color:var(--okc);font-weight:700">${esc(r.exp)}</td><td style="color:var(--bad);font-weight:700">${esc(r.got)}</td></tr>`).join('')}</table></div>`:'<p style="color:var(--okc);font-weight:700;margin:6px 0 0;font-size:12px">🎯 Zero Mistakes! 100% Accuracy!</p>'}</div>`:'';
  const timers=ahc?[20,10,5,3,1]:[1,3,5,10,15];
  el.className='ytyp-wrap'+(YT.full?' ytyp-fs':'');
  el.innerHTML=`<div class="chips" style="margin-bottom:6px">
@@ -2189,7 +2204,7 @@ function yTypDraw(){
    <button class="s" onclick="yTypReset('',0,-1)">← Prev</button>
    <button class="s" onclick="yTypReset('',0,0)">↺ Restart</button>
    <button class="s" onclick="yTypReset('',0,1)">Next Passage →</button>
-   ${YT.run?'<button class="p" onclick="yTypFinish()">✓ Submit Test</button>':''}
+   <button id="ytypSub" class="p" onclick="yTypFinish()" style="${YT.run&&!YT.done?'':'display:none'}">✓ Submit Test</button>
   </div>
   ${resHtml}
  </div>`;
@@ -4519,7 +4534,7 @@ async batch(id){
  const opened=btOpenSet(id);
  const fold=(k,ic,arr,nm)=>arr.length?arr.map(x=>`<details class="bx" data-k="${k}" data-id="${esc(x.id)}"${opened.includes(k+x.id)?' open':''} ontoggle="btOpen(this,'${esc(id)}')"><summary><span class="i">${ic}</span><span class="t">${esc(nm(x))}</span><span class="material-icons ch">expand_more</span></summary><div class="bxb"><p class="mu" style="margin:8px 6px">Loading…</p></div></details>`).join(''):'<p class="mu" style="text-align:center;margin:28px 0">'+({v:'No video folders in this batch yet / इस बैच में अभी कोई वीडियो फ़ोल्डर नहीं है',p:'No PDF folders in this batch yet / इस बैच में अभी कोई PDF फ़ोल्डर नहीं है',m:'No mock test folders in this batch yet / इस बैच में अभी कोई मॉक टेस्ट फ़ोल्डर नहीं है'})[k]+'</p>';
  const panel={videos:()=>fold('v','📁',vf,x=>x.name),pdfs:()=>fold('p','📁',pf,x=>x.name),mocks:()=>fold('m','📝',mf,x=>x.examName||x.name),typing:()=>`<div style="margin-top:6px"><div id="ytypW"></div><p class="mu" style="font-size:12px;margin-top:8px">Official AHC RO/ARO 2026 Mains Typing: 20 Minutes • ~534–577 Words Legal English • 25 Net WPM &amp; 25/50 Marks Qualifying • Full Backspace Allowed • Computer, Laptop, Tablet &amp; Android OTG Keyboard Ready.</p></div>`};
- if(isAhc&&cur==='typing')setTimeout(()=>{if(typeof yTypMount==='function')yTypMount('ahc')},40);
+ if(isAhc&&cur==='typing')setTimeout(()=>{if(typeof yTypMount==='function')yTypMount('ahc',{batchId:id,batchTitle:String(b.title||'')})},40);
  let valid='';if(exp){const dl=Math.floor((exp-new Date())/864e5),soon=dl<=7,left=dl<=0?'ends today':dl==1?'1 day left':dl+' days left';valid=`<small class="${soon?'btsoon':'mu'}">Valid till ${exp.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${left}${soon?' — contact admin to renew / रिन्यू के लिए एडमिन से बात करें':''}</small>`}
  return wrap(back+`<h2 class="pageTitle">${esc(b.title)}</h2>`+welc+`<div class="bthd"><b>✅ Access granted</b>${valid}</div>`
   +`<div class="btabs" role="tablist">${T.map(t=>`<div class="btab${t[0]==cur?' on':''}" role="tab" data-t="${t[0]}" onclick="btTab('${esc(id)}','${t[0]}')">${t[1]}</div>`).join('')}</div>`
@@ -5436,7 +5451,7 @@ async function admPdfLogs(){
 }
 
 async function admAttempts(){
- let a;try{a=await list(db.collection('mockTestAttempts').orderBy('submittedAt','desc').limit(10))}catch(e){return `<p class="err">Could not load attempts: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`}
+ let a;try{a=await list(db.collection('mockTestAttempts').orderBy('submittedAt','desc').limit(25))}catch(e){return `<p class="err">Could not load attempts: ${esc(e.message)}</p><button class="s" onclick="route()">Retry</button>`}
  if(!a.length)return `<p class="mu">No mock test attempts yet.</p><button class="s" onclick="route()">🔄 Refresh</button>`;
  window._admMtMeta=window._admMtMeta||{};
  window._admFoldMap=window._admFoldMap||{};
@@ -5476,7 +5491,7 @@ async function admAttempts(){
    }catch(e){window._admStuName[em]=''}
   }));
  }
- return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu" style="font-size:12px">Latest ${a.length} attempts • only the latest 10 are kept</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
+ return `<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="mu" style="font-size:12px">Latest ${a.length} attempts (Mocks + Paid Typing)</span><button class="s" title="Refresh" onclick="route()">🔄</button></div>`
  +a.map(x=>{
   const sName=x.studentName||(x.studentEmail&&window._admStuName[x.studentEmail])||'';
   if(String(x.mockTestId||'').startsWith('typing_')){
@@ -6303,7 +6318,7 @@ async function pdfNativeLoad(url,gvUrl,ext){
  }
 }
 function pdfReload(){const c=window.CUR_PDF;if(c&&c.native&&document.getElementById('dlvc')){pdfNativeLoad(c.url,c.gv,!c.paid);return}const f=document.getElementById('pdfv');if(!f)return;window.pdfLoaded=false;const a=document.getElementById('pdfpg'),e=document.getElementById('pdfer');if(a)a.hidden=false;if(e)e.hidden=true;clearTimeout(window.pdfT);window.pdfT=setTimeout(()=>{if(!window.pdfLoaded){if(e)e.hidden=false;if(a)a.hidden=true}},20000);f.src=f.src}
-function btTab(id,t){ls.set('bt_'+id,t);document.querySelectorAll('.btab').forEach(e=>e.classList.toggle('on',e.dataset.t==t));document.querySelectorAll('.btp').forEach(e=>e.hidden=e.dataset.t!=t);if(t==='typing'&&typeof yTypMount==='function')yTypMount('ahc');else if(typeof YT!=='undefined'&&YT&&YT.iv)clearInterval(YT.iv);}
+function btTab(id,t){ls.set('bt_'+id,t);document.querySelectorAll('.btab').forEach(e=>e.classList.toggle('on',e.dataset.t==t));document.querySelectorAll('.btp').forEach(e=>e.hidden=e.dataset.t!=t);if(t==='typing'&&typeof yTypMount==='function'){const _bc=window._curBatchCtx||{};yTypMount('ahc',{batchId:id||_bc.bid||'',batchTitle:_bc.btitle||''});}else if(typeof YT!=='undefined'&&YT&&YT.iv)clearInterval(YT.iv);}
 function btInit(id){document.querySelectorAll('details.bx[open][data-k]').forEach(e=>btOpen(e,id,1))}
 async function btOpen(el,bid,silent){
  const key=el.dataset.k+el.dataset.id;
@@ -6332,7 +6347,7 @@ async function route(){
  window._scrollMem=window._scrollMem||{};
  if(_prevH)window._scrollMem[_prevH]=_curPos;
  window._lastHash=_curH;
- clearT();document.body.classList.remove('intest');{const _rp=document.getElementById('yshResumePop');if(_rp)_rp.remove();}if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
+ clearT();document.body.classList.remove('intest');{const _rp=document.getElementById('yshResumePop');if(_rp)_rp.remove();}if(location.hash!='#/ca')yCaStopSpeak();if(location.hash!='#/typing'&&!location.hash.startsWith('#/batch/')&&YT&&YT.iv){clearInterval(YT.iv);YT.run=false}if(typeof w5Cleanup=='function')w5Cleanup();const my=window.RT=(window.RT||0)+1;
  if(window.NEEDSETUP){setupView();return}
  {const p=document.getElementById('tsPill');if(p)p.style.display='none';}
  if(!location.hash.startsWith('#/tracker'))window.XTE=null;
