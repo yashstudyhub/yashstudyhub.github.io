@@ -2102,7 +2102,7 @@ function yTypSavePaidAttempt(st,p){
   const tid=cut('typing_'+(YT.batchId||YT.scope)+'_'+(p&&p.id?p.id:'p1'),100);
   const ttl=cut(((p&&p.title)||'Typing Passage')+' | '+st.netWpm+' Net WPM | '+st.acc+'% acc | '+st.marks+'/50 | '+(st.qual?'QUALIFIED':'BELOW GATE'),300);
   const scInt=Math.min(500,Math.max(0,Math.round((+st.marks||0)*10)));
-  const rec=Object.assign({studentEmail:auth.currentUser.email,mockTestId:tid,mockTestTitle:ttl,score:scInt,total:500,submittedAt:firebase.firestore.FieldValue.serverTimestamp()},nm?{studentName:nm}:{},{subject:cut(bLbl+' › Typing Test',100),folderId:cut(YT.batchId||YT.scope,100)});
+  const rec=Object.assign({studentEmail:auth.currentUser.email,mockTestId:tid,mockTestTitle:ttl,score:scInt,total:500,answers:[],submittedAt:firebase.firestore.FieldValue.serverTimestamp()},nm?{studentName:nm}:{},{subject:cut(bLbl+' › Typing Test',100),folderId:cut(YT.batchId||YT.scope,100)});
   db.collection('mockTestAttempts').add(rec).catch(()=>{});
  }catch(e){}
 }
