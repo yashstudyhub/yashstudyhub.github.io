@@ -749,6 +749,20 @@ input,textarea,select,[contenteditable="true"]{user-select:text!important;-webki
 .ytyp-ok{color:var(--okc);font-weight:600}.ytyp-bad{color:var(--bad);text-decoration:underline;font-weight:600}.ytyp-cur{background:var(--yw);border-radius:4px;padding:0 2px}
 .ytyp-kb{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(37,99,235,.1);color:var(--ac);border:1px solid rgba(37,99,235,.25)}
 .ytyp-kb.on{background:rgba(22,163,74,.14);color:#15803d;border-color:rgba(22,163,74,.38)}
+.ytyp-cbt-top{background:linear-gradient(90deg,#0f2557,#1e3a8a);color:#fff;border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ytyp-cbt-l b{display:block;font-size:13.5px;line-height:1.25}
+.ytyp-cbt-l small{font-size:11px;color:#cbd5e1}
+.ytyp-cbt-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ytyp-cbt-tm{background:#0b1736;border:1.5px solid #facc15;color:#fde047;padding:4px 11px;border-radius:8px;font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;min-width:78px;text-align:center}
+.ytyp-fsbtn{background:#16a34a;color:#fff;border:none;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.ytyp-fsbtn.on{background:#dc2626}
+.ytyp-exam-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:11.5px;color:var(--mu);margin:6px 0 8px}
+.ytyp-exam-strip b{color:var(--tx)}
+.ytyp-pane-hd{font-size:11px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.3px;margin:4px 0 2px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ytyp-wrap.ytyp-fs .ytyp-box{max-height:38vh}
+.ytyp-wrap.ytyp-fs #ytypIn{min-height:30vh}
+:root[data-theme="dark"] .ytyp-cbt-top{background:linear-gradient(90deg,#0b193d,#172e6e);border:1px solid rgba(147,197,253,.22)}
+
 .ytyp-res{margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2)}
 .ytyp-res.pass{border-color:#16a34a;background:rgba(22,163,74,.08)}
 .ytyp-res.fail{border-color:#ef4444;background:rgba(239,68,68,.07)}
@@ -2131,9 +2145,11 @@ function yTypStats(){
  const grossWpm=mins?+(usr.length/mins).toFixed(1):0;
  const netWpm=mins?+(Math.max(0,ok)/mins).toFixed(1):0;
  const acc=usr.length?Math.round(ok/usr.length*100):100;
- const marks=Math.min(50,Math.max(0,+(ok*0.1).toFixed(1)));
+ const omitted=Math.max(0,src.length-usr.length);
+ const totalMistakes=bad+omitted;
+ const marks=YT.scope==='ahc'?Math.min(50,Math.max(0,+(50-totalMistakes*0.1).toFixed(1))):Math.min(50,Math.max(0,+(ok*0.1).toFixed(1)));
  const qual=YT.scope==='ahc'?(netWpm>=25&&marks>=25):(netWpm>=25&&acc>=85);
- return {ok,bad,grossWpm,netWpm,wpm:Math.round(netWpm),acc,tot:usr.length,srcLen:src.length,keys:clean.length,marks,qual,errs,elSec};
+ return {ok,bad,omitted,totalMistakes,grossWpm,netWpm,wpm:Math.round(netWpm),acc,tot:usr.length,srcLen:src.length,keys:clean.length,marks,qual,errs,elSec};
 }
 function yTypIn(v){if(!YT||YT.done)return;const nv=yTypNorm(v);if(nv!==v){const ta=document.getElementById('ytypIn');if(ta)ta.value=nv}if(!YT.run&&nv.length)yTypStart();YT.typed=nv;const p=yTypCur();if(nv.trim().split(/\s+/).length>=p.text.trim().split(/\s+/).length&&nv.length>=p.text.length)return yTypFinish();yTypUpdate()}
 function yTypKey(e){
@@ -2160,7 +2176,29 @@ function yTypReset(l,m,nx,setIdx,setLvl,setMode){
  setTimeout(()=>{const ta=document.getElementById('ytypIn');if(ta)ta.focus()},40);
 }
 function yTypFont(d){yTypInit();YT.fs=Math.max(13,Math.min(22,(YT.fs||16)+d));const w=document.getElementById('ytypW');if(w)w.style.setProperty('--yt-fs',YT.fs+'px')}
-function yTypFull(){yTypInit();YT.full=!YT.full;yTypDraw();setTimeout(()=>{const ta=document.getElementById('ytypIn');if(ta)ta.focus()},40)}
+function yTypFull(){
+ yTypInit();YT.full=!YT.full;
+ try{
+  const docEl=document.documentElement;
+  if(YT.full){
+   const req=docEl.requestFullscreen||docEl.webkitRequestFullscreen||docEl.msRequestFullscreen;
+   if(req&&!document.fullscreenElement&&!document.webkitFullscreenElement)Promise.resolve(req.call(docEl)).catch(()=>{});
+  }else{
+   const ex=document.exitFullscreen||document.webkitExitFullscreen||document.msExitFullscreen;
+   if(ex&&(document.fullscreenElement||document.webkitFullscreenElement))Promise.resolve(ex.call(document)).catch(()=>{});
+  }
+ }catch(e){}
+ yTypDraw();setTimeout(()=>{const ta=document.getElementById('ytypIn');if(ta)ta.focus()},40);
+}
+if(typeof document!=='undefined'&&!window._yTypFsBound){
+ window._yTypFsBound=true;
+ const _onFs=()=>{
+  const inFs=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  if(!inFs&&typeof YT!=='undefined'&&YT&&YT.full){YT.full=false;try{yTypDraw()}catch(e){}}
+ };
+ document.addEventListener('fullscreenchange',_onFs);
+ document.addEventListener('webkitfullscreenchange',_onFs);
+}
 function yTypUpdate(){
  const box=document.getElementById('ytypP'),stEl=document.getElementById('ytypS');if(!box||!stEl||!YT)return;
  const p=yTypCur(),st=yTypStats(),ahc=YT.scope==='ahc';
@@ -2172,14 +2210,18 @@ function yTypUpdate(){
   box.innerHTML=src.map((w,i)=>{if(i<usr.length-1||(YT.done&&i<usr.length))return `<span class="${usr[i]===w?'ytyp-ok':'ytyp-bad'}">${esc(w)}</span>`;if(i===usr.length-1&&YT.typed.length)return `<span class="ytyp-cur" id="ytypCurW">${esc(w)}</span>`;return esc(w)}).join(' ');
   const cur=document.getElementById('ytypCurW');if(cur&&YT.run)cur.scrollIntoView({block:'nearest'});
  }
- stEl.innerHTML=`<div class="ytyp-kpi"><div class="ytyp-k"><b style="color:var(--ac)">${st.netWpm}</b><small>${ahc?'Net WPM (≥25)':'Net WPM'}</small></div><div class="ytyp-k"><b style="color:${st.acc>=90?'var(--okc)':'var(--bad)'}">${st.acc}%</b><small>Accuracy</small></div><div class="ytyp-k"><b>${st.tot} / ${st.srcLen}</b><small>Words Typed</small></div><div class="ytyp-k"><b style="color:${ahc?(st.marks>=25?'var(--okc)':'var(--tx)'):'var(--bad)'}">${ahc?(st.marks+' / 50'):st.bad}</b><small>${ahc?'AHC Est. Marks':'Errors'}</small></div></div>`;
+ if(ahc&&YT.mode==='exam'&&!YT.done){
+  stEl.innerHTML=`<div class="ytyp-exam-strip"><span>Words Typed: <b>${st.tot}</b> / ${st.srcLen} · Keystrokes: <b>${st.keys}</b></span><span>🎯 Real AHC Exam Mode: Live WPM &amp; Marks hidden until Submit</span></div>`;
+ }else{
+  stEl.innerHTML=`<div class="ytyp-kpi"><div class="ytyp-k"><b style="color:var(--ac)">${st.netWpm}</b><small>${ahc?'Net WPM (≥25)':'Net WPM'}</small></div><div class="ytyp-k"><b style="color:${st.acc>=90?'var(--okc)':'var(--bad)'}">${st.acc}%</b><small>Accuracy</small></div><div class="ytyp-k"><b>${st.tot} / ${st.srcLen}</b><small>Words Typed</small></div><div class="ytyp-k"><b style="color:${ahc?(st.marks>=25?'var(--okc)':'var(--tx)'):'var(--bad)'}">${ahc?(st.marks+' / 50'):st.bad}</b><small>${ahc?'AHC Est. Marks':'Errors'}</small></div></div>`;
+ }
 }
 function yTypDraw(){
  const el=document.getElementById('ytypW');if(!el)return;
  yTypInit();el.style.setProperty('--yt-fs',(YT.fs||16)+'px');
  const ahc=YT.scope==='ahc',best=J.get(ahc?'typBestAhc':'typBest',0),arr=yTypList(),p=yTypCur(),dn=J.get('typDone',{}),st=YT.done?yTypStats():null;
  const opts=arr.map((x,i)=>`<option value="${i}" ${i===(YT.idx%arr.length)?'selected':''}>${ahc&&dn[x.id]?'✓ ':''}${esc(x.title)} [${x.level} • ${x.words}w]</option>`).join('');
- const resHtml=YT.done&&st?`<div class="ytyp-res ${st.qual?'pass':'fail'}"><b>${ahc?(st.qual?'✅ QUALIFIED — AHC RO/ARO 2026 Standard! / उत्तीर्ण':'⚠️ NEEDS PRACTICE — Target: ≥25 Net WPM & ≥25/50 Marks'):(st.qual?'✅ Great Typing! / शानदार टाइपिंग!':'✅ Test Complete! Keep practising for higher speed & accuracy.')}</b><br><small class="mu">Net WPM: <b>${st.netWpm}</b> · Gross: <b>${st.grossWpm}</b> · Correct: <b style="color:var(--okc)">${st.ok}</b> · Errors: <b style="color:var(--bad)">${st.bad}</b> · Keystrokes: <b>${st.keys}</b> · Backspaces: <b>${YT.bs}</b>${ahc?` · Est. Marks: <b>${st.marks} / 50</b>`:''}</small>${ahc?`<div id="ytypSync" style="font-size:11.5px;font-weight:700;margin-top:5px;color:${YT._syncState==='saved'?'var(--okc,#15803d)':YT._syncState==='err'?'#b45309':'var(--mu)'}">${YT._syncMsg||(YT._syncState==='saving'?'☁️ Saving attempt…':'')}</div>`:''}${st.errs.length?`<div class="ytyp-merr"><b>Mistake Review (First ${st.errs.length} errors):</b><table><tr><th>#</th><th>Expected</th><th>You Typed</th></tr>${st.errs.map(r=>`<tr><td>${r.n}</td><td style="color:var(--okc);font-weight:700">${esc(r.exp)}</td><td style="color:var(--bad);font-weight:700">${esc(r.got)}</td></tr>`).join('')}</table></div>`:'<p style="color:var(--okc);font-weight:700;margin:6px 0 0;font-size:12px">🎯 Zero Mistakes! 100% Accuracy!</p>'}</div>`:'';
+ const resHtml=YT.done&&st?`<div class="ytyp-res ${st.qual?'pass':'fail'}"><b>${ahc?(st.qual?'✅ QUALIFIED — AHC RO/ARO 2026 Standard! / उत्तीर्ण':'⚠️ NEEDS PRACTICE — Target: ≥25 Net WPM & ≥25/50 Marks'):(st.qual?'✅ Great Typing! / शानदार टाइपिंग!':'✅ Test Complete! Keep practising for higher speed & accuracy.')}</b><br><small class="mu">Net WPM: <b>${st.netWpm}</b> · Gross: <b>${st.grossWpm}</b> · Correct: <b style="color:var(--okc)">${st.ok}</b> · Errors: <b style="color:var(--bad)">${st.bad}</b>${ahc?` · Omitted: <b style="color:var(--bad)">${st.omitted}</b>`:''} · Keystrokes: <b>${st.keys}</b> · Backspaces: <b>${YT.bs}</b>${ahc?` · Est. Marks: <b>${st.marks} / 50</b>`:''}</small>${ahc?`<div id="ytypSync" style="font-size:11.5px;font-weight:700;margin-top:5px;color:${YT._syncState==='saved'?'var(--okc,#15803d)':YT._syncState==='err'?'#b45309':'var(--mu)'}">${YT._syncMsg||(YT._syncState==='saving'?'☁️ Saving attempt…':'')}</div>`:''}${st.errs.length?`<div class="ytyp-merr"><b>Mistake Review (First ${st.errs.length} errors):</b><table><tr><th>#</th><th>Expected</th><th>You Typed</th></tr>${st.errs.map(r=>`<tr><td>${r.n}</td><td style="color:var(--okc);font-weight:700">${esc(r.exp)}</td><td style="color:var(--bad);font-weight:700">${esc(r.got)}</td></tr>`).join('')}</table></div>`:'<p style="color:var(--okc);font-weight:700;margin:6px 0 0;font-size:12px">🎯 Zero Mistakes! 100% Accuracy!</p>'}</div>`:'';
  const timers=ahc?[20,10,5,3,1]:[1,3,5,10,15];
  el.className='ytyp-wrap'+(YT.full?' ytyp-fs':'');
  el.innerHTML=`<div class="chips" style="margin-bottom:6px">
@@ -2192,13 +2234,19 @@ function yTypDraw(){
   <a class="chip ${YT.mode=='practice'?'on':''}" onclick="yTypReset('',0,0,undefined,undefined,'practice')">✨ Practice (Live Highlight)</a>
  </div>`:''}
  <div class="card" style="padding:12px">
+  ${ahc?`<div class="ytyp-cbt-top">
+   <div class="ytyp-cbt-l"><b>⚖️ AHC RO/ARO Stage-II Typing (CBT Screen)</b><small>👤 ${esc(J.get('stuName','')||(auth&&auth.currentUser&&auth.currentUser.displayName)||'Candidate')} · English Only · −0.1/mistake</small></div>
+   <div class="ytyp-cbt-r"><span id="ytypT" class="ytyp-cbt-tm">${fmtT(YT.left)}</span><button type="button" class="ytyp-fsbtn ${YT.full?'on':''}" onclick="yTypFull()" title="Toggle Laptop Fullscreen Mode">${YT.full?'✕ Exit Fullscreen':'⛶ Fullscreen'}</button></div>
+  </div>`:''}
   <div class="ytyp-bar">
-   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b id="ytypT" style="font-size:23px;color:var(--ac)">${fmtT(YT.left)}</b><span id="ytypKb" class="ytyp-kb ${YT.hw?'on':''}">${YT.hw?'⌨️ Hardware / OTG Keyboard Active':'⌨️ Laptop / Tablet / OTG Ready'}</span></div>
-   <div style="display:flex;align-items:center;gap:6px"><small class="mu">Best: <b>${best} WPM</b></small><button class="s" style="padding:4px 8px" onclick="yTypFont(-1)" title="Smaller text">A-</button><button class="s" style="padding:4px 8px" onclick="yTypFont(1)" title="Larger text">A+</button><button class="s" style="padding:4px 8px" onclick="yTypFull()" title="Fullscreen">${YT.full?'✕ Exit':'⛶ Full'}</button></div>
+   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${ahc?'':`<b id="ytypT" style="font-size:23px;color:var(--ac)">${fmtT(YT.left)}</b>`}<span id="ytypKb" class="ytyp-kb ${YT.hw?'on':''}">${YT.hw?'⌨️ Hardware / OTG Keyboard Active':'⌨️ Laptop / Tablet / OTG Ready'}</span></div>
+   <div style="display:flex;align-items:center;gap:6px"><small class="mu">Best: <b>${best} WPM</b></small><button type="button" class="s" style="padding:4px 8px" onclick="yTypFont(-1)" title="Smaller text">A-</button><button type="button" class="s" style="padding:4px 8px" onclick="yTypFont(1)" title="Larger text">A+</button>${ahc?'':`<button type="button" class="ytyp-fsbtn ${YT.full?'on':''}" style="padding:4px 9px" onclick="yTypFull()" title="Fullscreen">${YT.full?'✕ Exit':'⛶ Fullscreen'}</button>`}</div>
   </div>
   <select class="ytyp-sel" onchange="yTypReset('',0,0,+this.value)">${opts}</select>
   <div id="ytypS"></div>
+  ${ahc?`<div class="ytyp-pane-hd"><span>Upper Pane — Source Passage (${YT.mode==='exam'?'No Highlight · Manual Scroll':'Practice Highlight'})</span><span>Backspace ON</span></div>`:''}
   <div id="ytypP" class="ytyp-box" oncontextmenu="return false"></div>
+  ${ahc?`<div class="ytyp-pane-hd"><span>Lower Pane — Candidate Typing Box</span><span>Ctrl+Enter to Submit</span></div>`:''}
   <textarea id="ytypIn" rows="5" ${YT.done?'disabled':''} placeholder="Start typing here… Timer starts on first keystroke. (Backspace allowed • Ctrl+Enter to submit) / यहाँ टाइप शुरू करें…" oninput="yTypIn(this.value)" onkeydown="yTypKey(event)" onpaste="return false" ondrop="return false" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-gramm="false" enterkeyhint="enter">${esc(YT.typed)}</textarea>
   <div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px">
    <button class="s" onclick="yTypReset('',0,-1)">← Prev</button>
